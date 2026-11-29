@@ -126,10 +126,11 @@
 29. **Admin log-in failed: the password didn't match `ADMIN_PASSWORD_HASH`.** Five attempts answered 401 after about 2 s each, a real bcrypt comparison, so the hash was well formed. Checked without printing it: bcrypt `$2b$`, cost 12, 60 characters, no stray spaces or quotes, not the hash of the docs' placeholder; `ADMIN_EMAIL` was the user's address. The user set a new hash and logged in. A secure admin password reset (emailed link, plus a recovery command that needs the database) was proposed; it awaits the user's decision.
 30. **GitHub refused three dashboard requests (403) on 2026-11-27,** then answered again. Without `GITHUB_API_TOKEN`, GitHub allows 60 requests an hour per IP address, and Render's outgoing addresses are shared, so the limit can already be used up. A token (no scopes needed) raises it to 5,000.
 31. **The fallback model (`gemini-4-hydrogen`) didn't answer the health check once, right after a restart** (10:01:25 UTC on 2026-11-27); it is checked again after 5 minutes and wasn't reported again. The first model answered throughout.
+32. **The cancellation test never reached the API** (checked 2026-11-29). The API's logs, present throughout, show no customer request after 10:28 UTC on 2026-11-27 and no Stripe webhook after the five at 10:06. Even the account deletion at 10:26, which deletes the Stripe customer and so cancels its subscription, brought no webhook. So cancelling isn't verified, and Stripe may not be sending the subscription's later events to this endpoint. Stripe's own record of events and deliveries decides it: the endpoint's event deliveries in the dashboard, or a read-only key so the API can be queried.
 
 ## Needs the user
 
-- **Cancel a test subscription in the billing portal** (a new test account, card `4242 4242 4242 4242`), so the cancellation webhook and the dashboard locking again are seen live.
+- **Cancellation (finding 32):** check the webhook endpoint's event deliveries in Stripe after 10:06 UTC on 2026-11-27, or add a read-only Stripe key as a network secret for `api.stripe.com`; then repeat the cancel test on `new.biniyam.com`.
 - **`GITHUB_API_TOKEN` on Render** (a GitHub token with no scopes), so the dashboard's GitHub numbers aren't cut off by the shared limit (finding 30).
 - **Admin password reset:** approve or change the proposal (finding 29).
 - **Projects:** add the case studies in the admin; none is published now.
