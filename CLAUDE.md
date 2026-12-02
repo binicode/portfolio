@@ -486,9 +486,10 @@ and the plan before Phase 4 starts.
 
 ### Phase 4 --- Complete the MVP
 
-**Status:** in progress (step 4.6, deployment, on `rebuild/phase-4-live-checkout`), following
-`docs/rebuild/phase-3-plan.md` section 4. Progress, findings and test
-counts: `docs/rebuild/phase-4-mvp.md`.
+**Status:** done 2026-12-02 (all pull requests merged into `main`),
+following `docs/rebuild/phase-3-plan.md` section 4. Verified live on the
+staging address. Progress, findings, test counts and the leftovers that
+need the user: `docs/rebuild/phase-4-mvp.md`.
 
 **Model:** Sonnet 5.5, High; Opus 5.5, High for security-critical work.
 
@@ -499,6 +500,10 @@ only when it has been tested (unit, e2e, or a documented run in a real
 browser).
 
 ### Phase 5 --- UI/UX
+
+**Status:** in progress on `rebuild/phase-5-redesign`, following
+`PORTFOLIO-REDESIGN-HANDOVER.md` section 8, one gated step at a time.
+Records: `docs/rebuild/phase-5-*.md`.
 
 **Model:** Opus 5.5, High for design-system decisions; Sonnet 5.5,
 Medium / High for implementation.
