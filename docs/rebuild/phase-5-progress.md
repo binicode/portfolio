@@ -83,3 +83,35 @@ Two budgets are not met yet, both for known reasons that later steps remove: the
 - **Browser bar colour:** follows the device setting, not a visitor's override (`phase-5-design-system.md` section 2).
 - **Open Graph image** still shows the previous headline and palette; it is redone in the SEO pass of step 13.
 - Pages not yet rebuilt use the new roles through the legacy aliases; their layout and type are unchanged until their own step.
+
+## Step 2: header and navigation (2026-12-02)
+
+**Status:** committed as `50d2dae`; its look was then replaced by the reference redesign below (the structure stayed).
+
+- Header: name, Work, About, Contact and the main action; phones get the name, the main action and Menu, each 44px tall, and the bar fits a 320px screen (test).
+- SaaS left the main navigation; the Creator Dashboard is reached as a project.
+- Contact jumps to the closing block at the foot of every page.
+- Same-page links (`#contact`) are plain anchors: a router `Link` to `#contact` started a prefetch of the 404 page that never finished, which kept `networkidle` from settling (three e2e failures).
+- The scroll meters were removed; the phone menu dims only the page under the header.
+
+## Reference redesign: header, home and footer (2026-12-02)
+
+**Status:** built and verified locally on `rebuild/phase-5-handover`.
+**Brief:** the user's request of 2026-12-02 with a reference screenshot: recreate its visual direction closely (obsidian and deep teal, aqua, warm ivory, glass, atmospheric light, sculptural 3D architecture, light oversized headlines); navigation, hero, About, Selected projects, Capabilities, Contact, Footer; **the AI assistant is the main action**; the commerce project removed from the featured projects and not replaced; accurate content only.
+**Replaces:** step 1's identity (light and dark themes, Overpass, flat surfaces, orange lines). The system is in `phase-5-design-system.md`.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Identity | Dark only: obsidian, deep teal grounds, aqua for the action, warm ivory text; Plus Jakarta Sans 300–700 (23.9 KB) replaces Overpass (27.1 KB); light display headlines; pill buttons; glass panels without backdrop blur |
+| Theme switch | Removed with its pre-paint script and `theme.spec.ts`. It existed only on this branch (step 1), never on `main` |
+| Visuals | Three original 3D architectural renders (hero sculpture, About building, contact roof), made with three.js in a scratch folder (not a site dependency), saved as WebP. Real screenshots of the two products for the project cards |
+| Header | Monogram ("B", inline SVG) and name; Work, About, Contact centred; **"Talk to my AI"** on the right on every page; translucent, with the hero's light running up behind it |
+| Home | Hero ("Ideas into intelligent digital products.", lead from the user's own background, **"Talk to my AI assistant"** as the most prominent action, "Explore my work", location, scroll cue); 01 About (civil to software engineering; "Ask my AI about my background"); 02 Selected projects (Creator Dashboard, AI knowledge assistant; "View all projects"); 03 Capabilities (full-stack development, AI engineering, cloud architecture, system design, each a tile that opens the assistant with a question about it) |
+| Footer | 04 "Let’s connect" on every page ("Plan your project with my AI", LinkedIn), then name, LinkedIn, GitHub, Email (only when `NEXT_PUBLIC_CONTACT_EMAIL` is set, validated as a plain address), copyright, Privacy, Terms, Admin |
+| Assistant | The floating launcher button is removed: the header's button is always on screen. `ChatLauncher` still hosts the lazily loaded panel; focus returns to the opener, or to the header's button if the opener is gone. Every entry preloads the panel on hover or focus. The panel now sits in the bottom corner (it no longer clears a launcher) and never reaches under the header |
+| Removed from the home page | "Try before you hire" (sample dashboard), the GitHub activity list and the old selected-work rows: not in the requested structure. Their data sources stay (`lib/github-activity.ts` is unused for now) |
+| Commerce | No commerce or Shopify project anywhere on the home page (a test checks it). The work index lists whatever case studies the API publishes |
+| SEO | Title "Biniyam Abera \| Freelance full-stack and AI engineer"; Person JSON-LD with location, wider `knowsAbout` and the two certificates; new Open Graph image in the new look; `llms.txt` updated. Indexing stays off until launch |
+| Tests | `home.spec.ts` rewritten (h1, section order, the hero's main action on the first screen, each project and capability, no commerce project); journeys use "Talk to my AI" and the contact planner, and check focus return; axe runs once per page (one theme); QA journeys updated; new `config.test.ts` for the contact address |

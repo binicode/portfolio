@@ -1,121 +1,139 @@
 # Rebuild Phase 5: design system
 
-- **Date:** 2026-12-02 (step 1)
-- **Direction:** `phase-5-direction.md` section 4, "show the structure".
-- **Source of truth in code:** `client/src/app/globals.css` (tokens, base styles), `client/src/components/ui/button-styles.ts` (buttons), `client/src/lib/theme.ts` and `client/src/components/site/ThemeSwitch.tsx` (theme).
-- `client/DESIGN-SYSTEM.md` still describes the previous identity in most sections; it is rewritten in step 13. Where the two disagree, this file wins.
+- **Date:** 2026-12-02 (second version: the user's reference redesign).
+- **Brief:** the user's redesign request of 2026-12-02 with an attached reference screenshot: follow the reference closely (obsidian and deep teal, aqua accents, warm architectural ivory, subtle glass, atmospheric light, sculptural 3D architecture, oversized elegant sans headlines), with the AI assistant as the site's main action.
+- **Replaces:** the first version of this file (step 1: light and dark themes, Overpass, flat surfaces and an orange line colour). That identity was shipped only on this branch, never on `main`.
+- **Source of truth in code:** `client/src/app/globals.css` (tokens, utilities, section grounds), `client/src/components/ui/button-styles.ts` (buttons), `client/src/app/layout.tsx` (font, viewport).
+- `client/DESIGN-SYSTEM.md` still describes the previous identity in most sections; it is rewritten at the end of Phase 5. Where the two disagree, this file wins.
 
 ## 1. Colour roles
 
-Components use only the role names (Tailwind `bg-…`, `text-…`, `border-…`). Raw hex values exist only in `globals.css` and the Open Graph image.
+The site is **dark only**. Components use only the role names (Tailwind `bg-…`, `text-…`, `border-…`). Raw hex values exist only in `globals.css` (roles, the section grounds and the footer bar) and the Open Graph image.
 
-| Role (Tailwind name) | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `background` | `#FFFFFF` paper | `#111214` asphalt | The page |
-| `subtle` | `#F5F5F3` | `#1A1B1E` | Sunken areas: dashboard canvas, visitor messages, code, button hover |
-| `foreground` | `#141517` ink | `#EDEDEA` | Text |
-| `muted-foreground` | `#5E5E59` | `#A3A39E` | Secondary text |
-| `border` | `#E3E3E0` | `#2B2D31` | Dividers only (not control edges) |
-| `input` | `#85857F` | `#6E7279` | Control borders |
-| `primary` / `primary-foreground` | ink / white | `#EDEDEA` / `#111214` | The action (buttons) |
-| `primary-hover` | `#3A3C40` | `#FFFFFF` | Button hover |
-| `path` | `#EE5A12` | `#EE5A12` | **Lines only**: the hero's beam and column, load paths, chart lines, the focus ring, the current page, a hovered link's underline. Never text, never a fill behind text |
-| `destructive` | `#B42318` | `#FF8A7A` | Errors, always with words (and an icon where there is room) |
-| `success` | `#2E6B3A` | `#7BD88F` | Live status and positive changes, always with words |
-| `ring` | = `path` | = `path` | Focus outline, 2px, offset 3px |
+| Role (Tailwind name) | Value | Use |
+| --- | --- | --- |
+| `background` | `#050B0C` obsidian | The page |
+| `deep` | `#0A2326` deep teal | Section grounds (through `.ground-teal`) |
+| `surface` | `#0C1C1E` | Glass panels: project cards, capability tiles, the phone menu |
+| `subtle` | `#0B1618` | Sunken areas: dashboard canvas, visitor messages, code |
+| `foreground` | `#F1EEE6` warm ivory | Text |
+| `ivory` | `#E6D9BF` architectural ivory | Small warm details |
+| `muted-foreground` | `#9FB0AD` | Secondary text |
+| `border` | `#1D3436` | Dividers and panel edges only |
+| `input` | `#4F6F6E` | Control borders |
+| `primary` / `primary-foreground` | `#4FD1C1` aqua / `#04191A` | The action, links' icons, the accent word of the hero |
+| `primary-hover` | `#80E2D5` | Button hover |
+| `path` | = `primary` | Lines: the current page's underline, hovered link, chart lines |
+| `destructive` | `#FF8A7A` | Errors, always with words |
+| `success` | `#7BD88F` | Live status and positive changes, always with words |
+| `ring` | = `path` | Focus outline |
 
-There is no warning colour: a problem is an error; anything else is said in words.
+**Contrast** (WCAG 2 formula, computed for every pair on 2026-12-02; needs 4.5 for text, 3 for control edges):
 
-**Contrast** (WCAG 2 formula, computed for every pair on 2026-12-02):
+| Pair | on background | on deep | on surface | on subtle | on footer bar `#020909` |
+| --- | --- | --- | --- | --- | --- |
+| foreground | 17.1 | 14.1 | 15.1 | 15.9 | 17.3 |
+| foreground at 65% (the lowest used for text) | 7.4 | 6.7 | | | 7.4 |
+| ivory | 14.2 | 11.7 | 12.5 | 13.2 | 14.4 |
+| muted-foreground | 8.8 | 7.2 | 7.7 | 8.1 | 8.9 |
+| primary (as text or icon) | 10.6 | 8.8 | 9.3 | 9.8 | 10.7 |
+| destructive | 8.7 | 7.2 | 7.6 | 8.0 | 8.8 |
+| success | 11.4 | 9.4 | 10.0 | 10.6 | 11.5 |
+| input (control edge) | 3.6 | 3.0 | 3.2 | 3.4 | 3.7 |
+| primary-foreground on primary / primary-hover | 9.7 / 11.9 | | | | |
 
-| Pair | Light | Dark | Needs |
-| --- | --- | --- | --- |
-| foreground on background / subtle | 18.3 / 16.7 | 16.0 / 14.7 | 4.5 |
-| muted-foreground on background / subtle | 6.5 / 6.0 | 7.4 / 6.8 | 4.5 |
-| primary-foreground on primary / primary-hover | 18.3 / 11.1 | 16.0 / 18.7 | 4.5 |
-| destructive on background / subtle | 6.6 / 6.0 | 8.2 / 7.5 | 4.5 |
-| success on background / subtle | 6.4 / 5.9 | 10.8 / 9.9 | 4.5 |
-| input (control edge) on background / subtle | 3.7 / 3.4 | 3.9 / 3.6 | 3 |
-| path (meaningful line) on background / subtle | 3.4 / 3.2 | 5.5 / 5.0 | 3 |
-| foreground on the selection tint (path 24% into the page) | 13.6 | 11.9 | 4.5 |
+Text over the photographs (hero, contact) sits on a gradient of the page colour, and axe checks every page.
 
-**Legacy aliases.** The old role names still have consumers; each now points at a new role, so every page changed together in step 1. They are deleted as their last consumers are rebuilt (steps 2 to 12), then checked with `grep` in step 13.
+**Legacy aliases.** Old role names still have consumers on pages not yet rebuilt; each points at a new role and goes with its last consumer.
 
 | Old name | Now |
 | --- | --- |
-| `card` | `background` |
+| `card` | `surface` |
 | `raised`, `muted`, `secondary` | `subtle` |
 | `dim` | `muted-foreground` |
 | `chart-muted` | `input` |
-| `accent`, `accent-bright`, `accent-foreground` | `primary`, `primary-hover`, `primary-foreground` |
-| `signal`, `signal-bright` | `foreground` (they were used for text, which orange cannot be) |
-| `signal-foreground`, `success-foreground` | `background` |
-| `.theme-sand`, `.theme-deep`, `.theme-patina`, `.theme-ink`, `.theme-ember` | Paint the page colour; no longer invert a section |
+| `accent`, `accent-bright`, `accent-foreground`; `signal`, `signal-bright`, `signal-foreground` | `primary`, `primary-hover`, `primary-foreground` |
+| `.theme-sand`, `.theme-deep`, `.theme-patina`, `.theme-ink`, `.theme-ember` | Paint the page colour |
 
 ## 2. Theme
 
-- **Default:** the device's setting, through `@media (prefers-color-scheme: dark)` on `:root:not([data-theme="light"])`. Works without JavaScript.
-- **Override:** the header switch (`ThemeSwitch`, a client component) is one toggle named "Dark theme" with `aria-pressed`. Choosing the device's own setting clears the stored value, so the page follows the device again; choosing the other stores `theme` = `light` or `dark` in `localStorage`. Another open tab follows the change (`storage` event).
-- **Before the first paint:** `THEME_SCRIPT` (`lib/theme.ts`) runs inline in `<head>` and sets `<html data-theme>` from storage, accepting only the two known values; `<html>` has `suppressHydrationWarning` for that attribute. Pattern: the Next.js 16 guide "How to prevent flash before hydration" (bundled at `client/node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md`). The CSP already allows inline scripts (`script-src 'self' 'unsafe-inline'`); no header changed.
-- The dark roles are written twice (device and override). `light-dark()` would avoid the repeat but needs Safari 17.5 or later.
-- `viewport.themeColor` gives the browser bar paper or asphalt by device setting; `colorScheme` is `light dark`, and each theme block sets `color-scheme` so form controls and scrollbars match. Known gap: a visitor who overrides the device setting keeps the device's colour in the mobile browser bar.
-- The switch is rendered only once the page is interactive (its 40 × 40 px box is reserved, so nothing moves). Without JavaScript there is no dead control; the device setting applies.
+- One theme: `:root` sets `color-scheme: dark`; `viewport` sets `themeColor` `#050b0c` and `colorScheme` `dark`.
+- The step 1 theme switch, its pre-paint script and `theme.spec.ts` are removed (they were never on `main`).
 
 ## 3. Typography
 
-- **Overpass**, one family, variable 400 to 800, Google's Latin range, every OpenType feature kept (tabular figures included). Self-hosted through `next/font/local` with Arial fallback metrics and preload. File: `client/src/app/fonts/overpass-latin-wght400-800.woff2`, **27.1 KB**; licence `OFL-Overpass.txt` (no Reserved Font Name). Regenerate with `npm run fonts:subset`.
-- **Code** uses the system monospace (`font-mono`): no second download. Inter Tight and Geist Mono are removed.
+- **Plus Jakarta Sans**, one family, variable 300 to 700, Google's Latin range. Self-hosted through `next/font/local` with Arial fallback metrics and preload. File: `client/src/app/fonts/plus-jakarta-sans-latin-wght300-700.woff2`, **23.9 KB**; licence `OFL-PlusJakartaSans.txt`. Regenerate with `npm run fonts:subset`. Overpass is removed.
+- Headlines are **light (300)** and large, as in the reference; labels and buttons are 500 to 600.
 
-| Token | Size | Line height | Tracking | Weight (set where used) | Use |
-| --- | --- | --- | --- | --- | --- |
-| `text-display` | clamp(40px, 1rem + 5.6vw, 104px) | 0.98 | −0.04em | 800 | The home statement only |
-| `text-h1` | clamp(34px, 1.1rem + 3.2vw, 60px) | 1.02 | −0.035em | 800 | Page titles |
-| `text-h2` | clamp(28px, 1.1rem + 1.6vw, 40px) | 1.08 | −0.03em | 800 | Sections |
-| `text-h3` | 22px | 1.2 | −0.015em | 700 | Groups |
-| `text-lead` | 18 to 20px | 1.5 | | 400; 700 for row names | Lead paragraphs, product names in rows |
-| body | 17px, 18px from 1024px | 1.6 | | 400 | Running text |
-| `text-body-sm`, `label` | 15px | 1.4 to 1.5 | | 600 for labels | Small text and labels, sentence case |
-| `text-caption`, `text-micro` | 13px, 11px | | | | Legacy; chart ticks only, to be reviewed in step 9 |
+| Token | Size | Line height | Tracking | Use |
+| --- | --- | --- | --- | --- |
+| `text-display` | clamp(44px, 0.9rem + 5vw, 96px) | 1 | −0.035em | The home headline only |
+| `text-h1` | clamp(36px, 1.2rem + 3.4vw, 64px) | 1.04 | −0.03em | Page titles |
+| `text-h2` | clamp(32px, 1.25rem + 2vw, 48px) | 1.08 | −0.028em | Sections |
+| `text-h3` | 20px | 1.25 | −0.012em | Groups |
+| `text-lead` | 17 to 19px | 1.55 | | Lead paragraphs |
+| body | 16px, 17px from 1024px | 1.6 | | Running text |
+| `text-body-lg`, `text-body-sm` | 17px, 15px | 1.5 | | Card titles; small text |
+| `eyebrow` | 12px, 500, uppercase, 0.16em | 1.2 | | Section labels with their index ("01 / About me") and a 48px rule after, as in the reference |
 
-- Sizes mix `rem` and `vw`, so they grow with browser zoom (a `vw`-only size shrinks when zoomed).
-- At most three sizes in one view; measure under 70 characters (`max-w-[34rem]` for the hero lead).
-- Labels are sentence case at 15px semibold. No uppercase, no letter-spaced labels, no monospace labels.
+- Sizes mix `rem` and `vw`, so they grow with browser zoom.
+- Measure under 70 characters (`max-w-[32rem]` for the hero lead).
 
 ## 4. Space, layout and surfaces
 
 - **Spacing:** Tailwind's 4px base.
 - **Gutters:** 16px, 40px from 768px, 64px from 1280px (`--gutter`). `container-page` is up to 1440px wide including the gutters.
-- **Section rhythm:** `--section` clamp(72px, 3rem + 5vw, 128px).
-- **Breakpoints:** Tailwind's 640, 768, 1024, 1280; designed at 375 first.
-- **Radii:** `rounded-control` 6px (buttons, fields), `rounded-panel` 10px (panels such as the assistant). The older steps (`rounded-xs` … `rounded-2xl`) stay until their consumers are rebuilt.
-- **Surfaces:** flat. No glass, gradients, glows or lighting. `.bg-card` and `.bg-raised` no longer carry an image or shadow; `.btn-glaze` and the viewport frame (`.site-frame`) are removed.
-- **Elevation:** one shadow, `shadow-pop`, for layers that open or float (menu, assistant panel, the launcher), with a 1px `border` ring so it also reads on asphalt. `shadow-card` is `none`.
-- **Header:** solid page colour with a 1px rule; the desktop glass blur is removed.
+- **Section rhythm:** `--section` clamp(64px, 2.5rem + 3.5vw, 96px).
+- **Header:** 64px (`--header-h`), sticky, the page colour at 75% with a 12px backdrop blur, so the hero's light runs up behind it. The home hero starts under it (`-mt-[var(--header-h)]`).
+- **Radii:** buttons are pills (`rounded-full`); `rounded-control` 8px (fields); `rounded-panel` 14px (cards, tiles, images, the assistant).
+- **Section grounds** (`globals.css`): `.ground-hero` (obsidian, lit with deep teal from the top right), `.ground-teal` (deep teal light from the left), `.ground-dark` (obsidian with a faint teal haze). The footer bar is `#020909`.
+- **Glass** (`glass` utility): a translucent teal gradient, a hairline edge with a hint of aqua and a faint lit top edge. **No backdrop blur** on panels: they sit on solid grounds, so a blur would cost paint time and show nothing.
+- **Image fades:** `.fade-left` and `.fade-bottom` mask an image into the ground, so the 3D visuals have no hard edge.
+- **Elevation:** one shadow, `shadow-pop`, for layers that open (the phone menu, the assistant panel). The main action has an aqua glow (below).
 
-## 5. Motion
+## 5. Actions
 
-- Motion answers the visitor only: 150ms for hover and press, 200ms for something that opens, one curve (`--ease-out`).
-- Nothing animates on load or with scrolling. Removed in step 1: the pinned hero scene and orbit, the cursor readout, the scroll-linked section reveal (`.reveal`), the word reveal (`.reveal-word`; `RevealWords` now renders static text until its section is rebuilt), and the header rule's scroll fade. The header's scroll meters remain until step 2 removes them.
-- Buttons no longer scale on press or lift on hover.
-- Reduced motion: the remaining transitions are colour changes; view transitions already drop to 0s.
+| Class | Look | Where |
+| --- | --- | --- |
+| `.cta-pill` + `.cta-disc` | A pill with an aqua edge, the label, and an aqua disc holding an icon. Hover brightens the edge and adds an aqua glow; the icon nudges along. The label wraps inside the pill on the narrowest phones | "Plan your project with my AI" (contact) |
+| `.cta-pill-ai` | The same, filled with a soft aqua light and a glow: **the main action** | "Talk to my AI assistant" (hero) |
+| Header "Talk to my AI" | Outlined pill with a sparkle icon (from 768px), 44px tall on phones, 40px from 768px | Every public page; the assistant's permanent entry |
+| `buttonClasses` | `primary` aqua fill; `secondary` aqua outline (55%), brighter on hover; `ghost`; `danger`. Pills, semibold | "View all projects", the SaaS and admin screens |
+| Text links with an arrow | Semibold, the arrow in aqua | "Explore my work", "Ask my AI about my background", "Or message me on LinkedIn" |
 
-## 6. Components (step 1)
+**The assistant is the main action.** Every way into it is an `OpenChatButton` (`requestOpenChat`): the header, the hero, the About link, the AI project card, the four capability tiles (each places a question in the message box) and the contact planner. The floating launcher button is removed: the header's button is always on screen. `ChatLauncher` still hosts the lazily loaded panel, and returns focus to the button that opened it, or to the header's button when that one is gone. Hover or focus on any of these buttons starts loading the panel.
+
+## 6. Motion
+
+- Motion answers the visitor only: 150ms for hover and press, 200ms for something that opens, one curve (`--ease-out`). Card images scale 3% on hover (`motion-safe` only); arrows nudge 2px.
+- Nothing animates on load or with scrolling. Reduced motion: only colour changes remain.
+
+## 7. Imagery
+
+- The 3D architectural visuals (`client/src/assets/visuals/`: hero sculpture, About building, contact roof) are original renders made for this site with three.js in a scratch folder (the library is not a site dependency), saved as WebP. They are decorative (`alt=""`).
+- The project cards show real screenshots of the two products running on the site, with descriptive alt text.
+- The hero image loads eagerly with `fetchPriority="high"`; the rest load lazily.
+
+## 8. Components
 
 | Component | Kind | Notes |
 | --- | --- | --- |
-| `buttonClasses` (`ui/button-styles.ts`) | shared classes | Overpass bold, sentence case, 6px corners, flat. `primary` (and the legacy `accent`) ink fill; `secondary` outline in `input`; `ghost`; `danger` outline in `destructive`. Heights 40 / 44 / 48px |
-| `Hero` (`home/Hero.tsx`) | Server Component | Statement, lead, meta line, and "Running on this site" with two whole-row targets (Creator Dashboard link, AI knowledge assistant button) and "All work". The beam is a 3px `border-path` row across 12 columns on desktop; the column is the products' left border; on phones the products get a top and left border instead (a corner) |
-| `ThemeSwitch` (`site/ThemeSwitch.tsx`) | Client Component | Reason: reads and writes `localStorage` and `matchMedia`. About 1 KB of source; `useSyncExternalStore`, no dependency |
-| `THEME_SCRIPT` (`lib/theme.ts`) | inline script | See section 2 |
+| `SiteHeader` | Server Component | Monogram and name (shortened below 440px, monogram alone below 380px; the full name always for screen readers), Work, About, Contact centred from 768px, "Talk to my AI" on the right, Menu below 768px |
+| `LogoMark` | Server Component | A geometric "B", inline SVG, `aria-hidden` |
+| `Hero` | Server Component | Eyebrow, light display headline (one aqua line, as in the reference), lead, the main action, "Explore my work", location line, scroll cue to About (from 768px); the sculpture runs full height on the right from 768px and as a band under the text on phones |
+| `AboutSection`, `ProjectsSection`, `CapabilitiesSection` | Server Components | 01, 02 and 03 |
+| `SiteFooter` | Server Component | 04 "Let’s connect" (the header's Contact jumps here on every page; its index shows only on the home page, `.home-index`), then the bar: name, LinkedIn, GitHub, Email (only when `NEXT_PUBLIC_CONTACT_EMAIL` is set), copyright, Privacy, Terms, Admin |
+| `SectionEyebrow` | Server Component | The numbered eyebrow |
+| `OpenChatButton` | Client Component | Opens the assistant in a mode, optionally with a project type or a question; preloads the panel on hover or focus |
 
-## 7. Budgets per public page
+## 9. Budgets per public page
 
-From `phase-5-direction.md` 10.7; measured values are in `phase-5-progress.md` for each step.
+Measured values are in `phase-5-progress.md`.
 
 | Budget | Limit |
 | --- | --- |
 | JavaScript (gzip) | No more than the audit's 141 KB |
-| CSS (gzip) | 12 KB or less (audit: 17.1 KB) |
+| CSS (gzip) | 14 KB or less |
 | Fonts | 35 KB or less |
-| Home HTML (gzip) | 20 KB or less (audit: 32.5 KB) |
+| Home HTML (gzip) | 20 KB or less |
 | Lighthouse mobile | Performance 95+, LCP 2.0 s or less, TBT 200 ms or less, CLS 0.02 or less |

@@ -501,7 +501,7 @@ browser).
 
 ### Phase 5 --- UI/UX
 
-**Status:** in progress on `rebuild/phase-5-redesign`, following
+**Status:** in progress on `rebuild/phase-5-handover` (continued from `rebuild/phase-5-redesign`), following
 `PORTFOLIO-REDESIGN-HANDOVER.md` section 8, one gated step at a time.
 Records: `docs/rebuild/phase-5-*.md`.
 
