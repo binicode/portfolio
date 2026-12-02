@@ -170,7 +170,9 @@ The question for each: what does it do for a prospective client?
 | **Route view transitions** | Continuity between the work list and a case study | Answers a click, short | **Keep**, simplified |
 | **Netlify badge** | Netlify's | Covers the assistant button on every page; 51 to 417 ms of main thread on phones | **The user turns it off** if the Free plan allows (handover section 7 item 5) |
 
-## 8. Direction (decided)
+## 8. Direction (superseded)
+
+> **Superseded on 2026-12-02** by `phase-5-direction.md`, after the user supplied a reference image and asked for a new identity. Sections 8, 9 and 10 below are kept as the record of the earlier proposal; the findings (sections 1 to 7) and the needs (section 11) still apply.
 
 ### 8.1 What the site says
 
