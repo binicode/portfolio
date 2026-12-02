@@ -45,9 +45,17 @@ Checked with `curl -sI` through the session proxy:
 | `api.biniyam.com/health`, `biniyam-api.onrender.com/health` | 200 |
 | `portfolio-dser.netlify.app` | 200 |
 | `web.dev`, `tailwindcss.com`, `developer.mozilla.org` | reachable |
-| `www.w3.org` | **blocked** (not on the allowlist). Not needed yet: WCAG 2.2 is covered on MDN. Propose adding it in 8.3 only if a source there needs it |
+| `www.w3.org`, `www.nngroup.com`, `arxiv.org`, `en.wikipedia.org` | Blocked at first. Added to the `portfolio` environment on 2026-12-02 (the user approved the prompt) for the research's primary sources: WCAG 2.2, NN/g studies, papers on design homogenization, Wikipedia's guide to AI writing. All four now answer 200 |
 
-The `portfolio` environment's allowlist matches handover assumption 3. `api.render.com` is reachable through the saved network secret.
+Otherwise the `portfolio` environment's allowlist matches handover assumption 3. `api.render.com` is reachable through the saved network secret.
+
+## Tools, skills and plugins
+
+Researched in step 8.2; the full table, with publishers and reasons, is in `phase-5-research.md` section 4. In short:
+
+- **Already available:** Playwright and axe (project), Lighthouse 13.6.0 through `npx` (pinned), `web-features` for Baseline checks, `next analyze`, and the skills `frontend-design`, `humanizer`, `ui-ux-pro-max`, `run`, `code-review`, `security-review` and `simplify`.
+- **Recommended, needs the user:** Anthropic's Design plugin (structured design critique and UX-copy review). Plugin installs need the user's click on the install card.
+- **Not installed, with reasons:** UI Design Review (UXKIN), Axe MCP Server (Deque), A11y Enforcer, SEO Audit, AEOTester, Playwright MCP, `next-devtools-mcp`, Perplexity, Figma, and the `21st` skill (ruled out by `CLAUDE.md` section 15).
 
 ## Browser tooling
 

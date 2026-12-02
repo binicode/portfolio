@@ -577,8 +577,9 @@ The user prefers direct, honest, practical guidance.
     expressjs.com, mongoosejs.com, www.mongodb.com, docs.stripe.com,
     ai.google.dev, aistudio.google.com, docs.voyageai.com, tailwindcss.com,
     playwright.dev, zod.dev, developer.mozilla.org,
-    cheatsheetseries.owasp.org, web.dev, developers.google.com and
-    code.claude.com, plus the package registries. Check versions with
+    cheatsheetseries.owasp.org, web.dev, developers.google.com,
+    code.claude.com, www.w3.org, www.nngroup.com, arxiv.org and
+    en.wikipedia.org, plus the package registries. Check versions with
     `npm view <package> version`. In cloud sessions the page-fetch tool
     cannot reach these hosts; fetch them with `curl` (which goes through
     the environment's proxy) into a new scratch folder and read the text.
