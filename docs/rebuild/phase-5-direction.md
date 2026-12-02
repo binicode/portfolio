@@ -1,183 +1,168 @@
 # Rebuild Phase 5: visual identity and direction
 
-- **Date:** 2026-12-02
+- **Date:** 2026-12-02 (second version, same day)
 - **Branch:** `rebuild/phase-5-redesign`
-- **Brief:** the user's message of 2026-12-02 with a reference image: reconsider the identity from the reference without copying it; a hero with its impact and simplicity that says who Biniyam is, what he builds and why to look at the work; one coherent system across every page and feature; an exceptionally simple experience with projects reachable from the first screen and a dashboard focused on essentials.
-- **Replaces:** `phase-5-audit.md` sections 8 (direction), 9 (design-system plan) and 10 (sequence). The audit's findings (sections 1 to 7) and its content needs (section 11) still stand.
+- **Brief:** the user's second message of 2026-12-02: take full ownership of the UI/UX direction; don't assume the dark theme, the orange accent, the existing layouts or the user's earlier preferences are right; research best-in-class portfolio, SaaS dashboard and product design; then set the strongest direction. Objectives: a distinctive identity, a hero that says who, what and the value, projects easy to find from the home page, every feature easy to find, a simple dashboard, one system across portfolio, dashboard and SaaS, with typography, spacing, hierarchy, usability, accessibility, responsiveness and performance first.
+- **Replaces:** the first version of this file (commit `c6c5452`, dark default with orange actions, built from the user's reference image) and `phase-5-audit.md` sections 8 to 10. The audit's findings (sections 1 to 7) and its content needs (section 11) still stand.
 - **Status:** proposed; no project code changes until the user approves it.
-- **Specimen:** built outside the repository (static HTML with the real fonts) and shown to the user as screenshots: the hero at 1440, 768 and 375 px in both themes, and a system sheet (tokens, type, actions, form, case-study facts and request path, dashboard, admin row, assistant) in both themes.
+- **Specimen:** static pages with the real font, outside the repository, shown to the user as screenshots: the home page at 1440, 768 and 375 px in light and dark, and a system sheet (tokens, type, actions, form, dashboard, admin row, assistant) in both themes.
 
-## 1. The reference, read
+## 1. Who the site serves
 
-What makes it work, and is worth carrying over:
+| Visitor | What they came to do | What the design must make easy |
+| --- | --- | --- |
+| **Prospective client** (founder or small business with a product to build) | Decide in a minute whether to trust this person with it | Who he is, what he builds, proof they can try, how to start |
+| **Creator Dashboard subscriber** | Check their numbers; manage the subscription | The numbers at a glance; the one thing to do next; settings and billing one click away |
+| **Owner** (admin) | Publish projects, read enquiries | Dense, plain lists; one action per row |
 
-1. **One statement at an extreme scale.** Heavy, tightly set capitals fill the width; everything else is small. The scale contrast is what gives the impact.
-2. **Few elements, each sure of its job.** A name, a short navigation, one statement, one action.
-3. **A dark field with one hot colour that marks what matters.**
-4. **A theme switch** in the header.
+## 2. Research
 
-What is not carried over: the "NOT A TEMPLATE" sticker (a claim the page should prove, not make), a second accent colour (lime), the decorative background arcs, the slogan copy, and monospace capitals for labels.
-
-**The honest risk.** A near-black page with one vermilion or orange accent and small monospace labels is itself one of the clusters that marks generated design (`phase-5-research.md` 1.3, clusters 2 and 5). Following the reference's look alone would trade one generated look (today's cream and terracotta) for another. What keeps this direction specific is that every choice below is taken from the subject (civil engineering and its infrastructure), the content is this person's own, and decoration is cut wherever it doesn't carry information. Each section's default check (`phase-5-standards.md` section 10) tests this again.
-
-## 2. Research behind the choices
+### 2.1 What the evidence says
 
 | Question | Finding | Source |
 | --- | --- | --- |
-| Dark or light by default? | Light mode reads better for people with normal vision, and the gap grows as text gets smaller. NN/g doesn't recommend dark as the only mode, but strongly recommends letting people switch, above all in frequently used apps. | NN/g, "Dark Mode vs. Light Mode: Which Is Better?" (2020) |
-| Where can capitals be used? | All caps suit short, glanceable labels; they slow reading of headings and paragraphs (about 10%). | NN/g, on glanceable fonts and all-caps text |
-| What should a dashboard show first? | The few numbers a person checks most, readable at a glance on one screen; detail on demand. | NN/g, dashboards (at-a-glance, single-screen view) |
-| Which colour says "work in progress" in the built environment? | Orange diamond signs mark roadworks in the countries that follow the US MUTCD convention; fluorescent yellow-green is reserved for pedestrian and bicycle signs. Roadwork signs carry black legends on orange. | Wikipedia, "Roadworks"; MUTCD sign colours |
-| Which lettering belongs to civil infrastructure? | Highway Gothic, the FHWA road-sign alphabet, was designed for legibility at distance and speed. Overpass is "inspired by Highway Gothic" (Delve Fonts; OFL). | Wikipedia, "Highway Gothic"; Overpass README |
-| How should the fonts load? | Self-hosted woff2, preload the font used by the largest contentful paint, choose `font-display` with layout shift in mind. | web.dev, font best practices |
+| How fast is a site judged, and on what? | Within 17 to 50 ms visitors judge appeal, mostly on visual complexity; prototypicality (looking like what they expect for the category) matters as much by 500 ms. **Low complexity and high prototypicality were rated most appealing.** Builds on Lindgaard et al. (2006): first impressions within 500 ms are consistent | Tuch et al. (2012), *IJHCS* 70(11), Google Research (paper and blog summary, read through search results; the hosts are not reachable from this environment) |
+| What creates hierarchy? | Contrast, scale and grouping. No more than three type sizes per view; at most two large elements; about two primary and two secondary colours; don't rely on colour alone; check with a squint test | NN/g, "Visual Hierarchy in UX: Definition" (read in full) |
+| What should a dashboard be? | A single-screen, at-a-glance view, not an exploration tool. Encode quantities by length and 2D position (bars, lines); avoid pies, donuts, gauges and 3D; colour only as a secondary cue for categories | NN/g, "Dashboards: Making Charts and Graphs Easier to Understand" (read in full) |
+| Light or dark? | Light reads better for people with normal vision; NN/g recommends letting people choose, especially in frequently used apps | NN/g, dark mode (2020; already in `phase-5-research.md`) |
+| Capitals for headings? | Fine for short glanceable labels; slower for headings and text | NN/g (already in `phase-5-research.md`) |
+| Is there a best font? | No: across 16 fonts and 352 readers, each person's fastest and slowest font differed by about 35% in speed, with no single font best for all. Set a legible family well and respect the reader's settings | Wallace et al. (2022), *ACM TOCHI* (abstract and summaries) |
+| How do leading product teams get there? | Linear's 2024 redesign aimed at **hierarchy, balance and density**: a display cut of its typeface for headings, themes generated in a perceptual colour space (LCH) so light and dark match, and fewer icons; its 2026 refresh aimed at a calmer, more consistent interface. Stripe rebuilt its palette in CIELAB so every hue reaches the same contrast | Linear blog and changelog; Stripe, "Designing accessible color systems" (through search results; hosts not reachable here) |
+| What makes standout engineer portfolios? | They show the work itself (live demos), say who and what on the first screen, use writing as proof, stay restrained, and load fast; a speed test found showy sites slow on real phones | Portfolio roundups (Gleam Studio, Waida Studio, speed-tested review, 2026): opinion, not data |
+| Homepage, trust, navigation, motion | Already researched: say who and what at a glance and show real samples (NN/g homepage); credibility from design quality, disclosure, current content, links out; visible navigation on desktop; motion only in answer to the visitor | `phase-5-research.md` sections 1.4 and 2 |
 
-## 3. The identity
+Tools used: `ui-ux-pro-max` for checklists only (its portfolio pattern: neutral background so the work leads, minimal accent; empty states that offer the next action; line charts for trends with at least four points and a data-table fallback). `frontend-design` for the default check (section 9).
 
-### 3.1 What the site says
+### 2.2 What this means
 
-Unchanged from the audit: Biniyam Abera is a freelance full-stack engineer in Addis Ababa who builds web products end to end. He trained as a civil engineer, and works out how a system carries its load, and where it can fail, before he builds it. Two products he built run on this site, and a visitor can use both.
+1. **Familiar structure, distinctive detail.** Distinctiveness must not come from an unusual layout (it lowers prototypicality and appeal). It comes from the type, one signature device, the real products and the writing.
+2. **One job per colour.** Ink for text and actions, one signal colour for one meaning, green and red only for status.
+3. **Show, don't claim.** The two live products are the strongest proof; they belong on the first screen.
+4. **The dashboard answers "how am I doing?" in one look**, then offers the next step.
 
-### 3.2 The idea: the load path, drawn in work-zone orange
+## 3. The first proposal, re-examined
 
-In a structure, the load path is the route a force takes to the ground. In a web product, a request travels from the screen through the API to the data and out to the services. The site's one bold device is **an orange line that carries the eye along that path**:
-
-- **Hero:** the line leaves the end of the statement, runs to the edge and drops to the one action ("See the work"). It is the page's only decoration and it leads somewhere.
-- **Case studies and products:** the real request path of each project, drawn from its stack data, with the checks marked where they happen ("validated", "signed").
-- **Dashboard charts:** the trend line is the same orange.
-
-Orange always means the same two things: **the path, and the action**. Never a background wash, never a decorative fill, never one accented word in a headline.
-
-### 3.3 Typography: one family, two cuts
-
-- **Overpass** (Highway Gothic lineage, OFL) for everything a person reads:
-  - **Display: weight 900, capitals, tracking −0.045em, line height 0.86.** Only for the hero statement and one-word section titles ("Work", "About"): short, glanceable, per the NN/g caps evidence.
-  - **Headings: 800 and 700 in sentence case.** Body 400 at 17 px on phones, 18 px on desktop, line height 1.6, measure under 70 characters.
-  - Navigation and buttons 600 to 700, sentence case.
-- **Overpass Mono** only where the content is data: dates, figures in tables, request-path annotations, the location and time zone line. Never for buttons, navigation or section labels.
-- **Why one family:** the reference's force comes from a single typographic voice; Overpass carries display, headings and long text; and it saves the serif's 31.6 KB. The earlier plan's Source Serif 4 is dropped (it was never shipped).
-- **Measured subsets (Latin):** Overpass 400 to 900, 27.6 KB; Overpass Mono 400 to 500, ASCII, 12.2 KB; total 39.8 KB (today 36.2 KB). Self-hosted through `next/font/local`, which preloads and generates the fallback metrics; only Overpass is preloaded.
-
-### 3.4 Colour
-
-Two themes from one set of roles. Contrast computed with the WCAG formula; text pairs need 4.5:1, controls and chart lines 3:1.
-
-**Dark (default): asphalt, road-marking white, concrete grey, work-zone orange**
-
-| Role | Value | Contrast on `bg` |
+| First proposal | Decision | Why |
 | --- | --- | --- |
-| `bg` (asphalt) | `#101113` | |
-| `surface` | `#17191C` | |
-| `raised` | `#1F2226` | |
-| `line` (dividers only) | `#2B2F34` | |
-| `field` (control borders) | `#6B7178` | 3.8:1 (3.6 on surface) |
-| `text` (road-marking white) | `#EEECE6` | 16.0:1 |
-| `muted` (concrete) | `#A2A09A` | 7.2:1 (6.1 on raised) |
-| `accent` (work-zone orange) | `#FF6B1F` | 6.6:1, also usable as text |
-| `accent-hover` | `#FF8547` | |
-| `on-accent` (black legend) | `#101113` | 6.6:1 on orange, 7.8:1 on hover |
-| `error` | `#FF8A7A` | 8.3:1 |
-| `success` | `#7BD88F` | 10.9:1 |
+| Dark by default | **Follow the device; light when it has no dark preference.** A switch overrides it | Light reads better (NN/g); professional-services sites are mostly light, so it is the prototypical choice for this audience (Tuch); near-black with one hot accent is a known generated look |
+| Orange for buttons, links and headline words | **Ink is the action colour; orange marks only the path** (lines, diagram connections, chart lines, focus) | One colour, one meaning. Orange at that hue can't be text on a light page (2.9:1), and in a dashboard an orange button or text reads as a warning |
+| All-caps 900 display | **Sentence case, 800** | Capitals slow headings (NN/g); sentence case reads calmer and more confident |
+| Overpass plus Overpass Mono | **Overpass only** | Overpass has tabular figures (measured: 0000 and 1111 render at the same width with `tabular-nums`), so the mono is not needed; monospace data labels are a template tell |
+| "From structures to software." | **"Full-stack engineer. Trained as a civil engineer."** | Says who and what in plain words; "From X to Y" is a stock formula |
+| Orange line from headline to button | **Kept as the signature, as a beam and column** that frames the live products | Same idea, now leading to the proof rather than to a button |
 
-White on orange is 2.9:1 and fails, which matches the roadworks convention anyway: black on orange.
+## 4. The direction: show the structure
 
-**Light (the switch): paper, ink, the same orange**
+**The idea.** A civil engineer shows how a structure carries its load. This site shows how each product is built and lets you use it. The page stays quiet and conventional; the structure is drawn in one signal-orange line, and only the structure is.
 
-| Role | Value | Contrast on `bg` |
-| --- | --- | --- |
-| `bg` (paper) | `#F3F2EE` | |
-| `surface` | `#FFFFFF` | |
-| `raised` | `#EAE8E2` | |
-| `line` | `#D9D7D0` | |
-| `field` | `#8A8A84` | 3.1:1 (3.5 on surface) |
-| `text` (ink) | `#141517` | 16.3:1 |
-| `muted` | `#5C5B56` | 6.1:1 |
-| `accent` (fills only) | `#FF6B1F` | 2.5:1: never text or a chart line on paper |
-| `accent-text` (orange as text and lines) | `#B8430A` | 4.9:1 (5.5 on surface; 4.5 on raised, so not used there) |
-| `on-accent` | `#141517` | 6.4:1 on orange |
-| `error` | `#B42318` | 5.9:1 |
-| `success` | `#2E6B3A` | 5.7:1 |
+### 4.1 Hero
 
-Rules: green only for live and success states; error and success always with a word or icon, never colour alone; the orange button on paper is identified by its 6.4:1 label (the fill itself is 2.5:1 against paper, which WCAG 1.4.11 allows when the label identifies the control).
+- **Statement (h1):** "Full-stack engineer. Trained as a civil engineer." Two parallel lines, 104 px on wide screens, 40 px on phones, 800 weight, tight tracking.
+- **Beam and column:** an orange line runs under the statement across the page (the beam) and turns down into the "Running on this site" column (the column). On phones it frames the live products as a corner (top and left).
+- **Lead (who, what, value):** "I'm Biniyam Abera. I build SaaS products, AI features and online stores from the database to the interface, and I plan each one like a structure: for the load it will carry and the places it could fail." Then: "Freelance, working remotely from Addis Ababa (UTC+3)."
+- **Proof, on the first screen:** "Running on this site": Creator Dashboard ("Try it") and AI assistant ("Ask it"), each with one line, then "All work". On a 375 × 812 phone the first product is visible without scrolling.
+- **One primary action:** "Plan your project" in the header (ink), at every width. The hero's own starting points are the products.
 
-### 3.5 Theme switch
+### 4.2 Typography
 
-- **Dark is the default**: it is the identity the user chose. The header has a switch to light, and the choice is remembered on that device.
-- An inline script in `<head>` sets the theme before the first paint so there is no flash (the CSP already allows inline scripts, `lib/security-headers.ts`); without JavaScript the page stays dark.
-- The switch is a small client component (a button with `aria-pressed` and a visible label for screen readers); everything else stays a Server Component.
-- The browser theme colour and the Open Graph image follow the dark theme.
+- **Overpass, one family.** Inspired by Highway Gothic, the US road-sign lettering designed for legibility at distance and speed; and an overpass is a bridge. Variable 400 to 800, Latin subset **27.6 KB**, self-hosted through `next/font/local` with fallback metrics and preload. Code (case studies only) uses the system monospace, so no second download.
+- **Scale (at most three sizes per view):** display clamp(40 px, 7vw, 104 px) / 800 / −0.04em / 0.98; page title clamp(34, 4.4vw, 60) / 800; section heading clamp(28, 3vw, 40) / 800; group heading 22 / 700; lead 20; body 17 (phone) and 18 (desktop) / 1.6; small and labels 15 / 600 in sentence case. Measure under 70 characters. Figures in tables and stats use tabular numerals.
 
-### 3.6 Layout
+### 4.3 Colour
 
-- Left-aligned on a 12-column grid at desktop; page gutters 16, 40 and 64 px (phone, tablet, wide).
-- Rows and lists, separated by hairlines, instead of card grids. Cards only for objects (a dashboard panel, the assistant).
-- Radius 6 px on controls, 10 px on objects; no shadows except for layers that open (menu, assistant panel).
-- Phones are designed, not shrunk: the hero statement wraps to four lines, the action is full width, the orange line becomes the bar beside the introduction, and the selected-work links sit within the first two screens.
+Contrast computed with the WCAG formula. Text needs 4.5:1; controls and meaningful lines need 3:1.
 
-### 3.7 Motion and words
+| Role | Light | Dark | Notes |
+| --- | --- | --- | --- |
+| `bg` | `#FFFFFF` paper | `#111214` asphalt | |
+| `subtle` | `#F5F5F3` | `#1A1B1E` | Dashboard canvas, visitor messages, code |
+| `line` | `#E3E3E0` | `#2B2D31` | Dividers only |
+| `field` | `#85857F` (3.7:1) | `#6E7279` (3.9:1) | Control borders |
+| `text` | `#141517` ink (18.3:1) | `#EDEDEA` (16.0:1) | |
+| `muted` | `#5E5E59` (6.5:1) | `#A3A39E` (7.4:1) | |
+| `action` / `on-action` | ink / white (18.3:1) | `#EDEDEA` / `#111214` (16.0:1) | Primary buttons |
+| `signal` | `#EE5A12` (3.4:1; 3.2 on subtle) | `#EE5A12` (5.5:1) | **Lines only, never text or fills behind text:** the beam and column, load paths, chart lines, focus ring, current-page and link-hover underline |
+| `error` | `#B42318` (6.6:1) | `#FF8A7A` (8.2:1) | Always with an icon and words |
+| `success` | `#2E6B3A` (6.4:1) | `#7BD88F` (10.8:1) | Live status and positive changes, always with words |
 
-Unchanged from the audit: motion only in answer to the visitor (150 and 200 ms, ease-out; nothing on load, nothing tied to scrolling; none under reduced motion). Words say what something is and does, name the person, and a call to action says what happens.
+One orange value serves both themes because it sits between 3:1 on white and 3:1 on asphalt. There is no warning colour: a problem is an error, anything else is said in words.
 
-## 4. Simplification
+### 4.4 Theme
 
-The visitor's three questions (who, what, why look) are answered on the first screen, and every project is one click from it.
+- On first visit the site follows the device setting (`prefers-color-scheme`); a switch in the header overrides it and is remembered on that device.
+- An inline script in `<head>` applies a remembered choice before the first paint (the CSP allows inline scripts: `lib/security-headers.ts`); without JavaScript the device setting still applies through CSS.
+- The switch is a small client component (`aria-pressed`, an accessible name); everything else stays a Server Component.
 
-- **Navigation:** Work, About, Contact, the theme switch and "Plan your project" (desktop); the name, "Plan your project" and Menu (phone). **SaaS leaves the main navigation**: the Creator Dashboard is a project, so it is reached from Work and the home work list, and from the footer.
-- **Home, in order:**
-  1. **Hero:** location and role; the statement "From structures to software."; one sentence naming the person and what he builds; "See the work"; links straight to each project.
-  2. **Work:** one list of every project, live products first (each says "Live on this site"), case studies after. This merges the two renderings of the live products (audit 5.2).
-  3. **About:** the person and the background, short; GitHub activity folded in as the latest three items instead of its own section.
-  4. **Contact:** the planner and the direct contact (email when the user provides one; LinkedIn until then).
-- **Creator Dashboard:** the three headline numbers and one trend on the first screen, with the single next action for the state (subscribe, connect a source); repositories and activity below. Settings unchanged in function.
-- **Admin:** the same tokens, denser tables (15 px), unique page titles.
-- **Assistant:** panel on `surface`, the visitor's messages on `raised`, answers as plain text with their sources linked in orange; the launcher is an inverse pill (white on asphalt) so it doesn't compete with the page's one orange action.
+### 4.5 Layout, surfaces and motion
 
-## 5. How each area adapts
+- Left-aligned, 12 columns on desktop, page gutters 16, 40 and 64 px, content up to 1440 px.
+- Lists and rows separated by hairlines, not card grids. Panels only for objects (dashboard panels, the assistant). Radius 6 px on controls, 10 px on panels. One shadow, for layers that open (menu, assistant).
+- Motion only in answer to the visitor: 150 and 200 ms, ease-out; nothing on load or tied to scrolling; none under reduced motion.
+- Words: say what something is and does; a button says what happens; sentence case everywhere.
+
+## 5. Finding projects and features
+
+- **Header (desktop):** name; Work, About, Contact; theme switch; "Plan your project". **Phones:** name ("Biniyam" below 420 px), "Plan your project", Menu (44 px targets).
+- **SaaS leaves the main navigation:** the Creator Dashboard is a project, reached from the hero (first screen), the Work list and the footer. Subscribers reach "Log in" from the Creator Dashboard page and the footer.
+- **Home, in order:** hero with the live products → **Work** (every project as a row: name, one line, year and type, "Live on this site", "Try it" and "How it's built", and its **load path**: the real request route with the checks where they happen) → **About** (the person; GitHub activity folded in as the latest three items) → **Start a project** (the planner, plus direct contact).
+- **Work index:** the same rows as the home Work section, so a project looks the same everywhere.
+
+## 6. The dashboard
+
+- **First screen, in this order:** the one next action for the account's state (subscribe, connect a source, fix a failed payment); three headline numbers with their weekly change in words; one trend as a line chart. Repositories, videos and mentions come below.
+- Charts: lines and bars only, the signal colour for the main series, the latest value labelled, a data table available; no gauges or donuts (NN/g).
+- Empty and paywall states say what is missing and offer the action.
+- The canvas is `subtle` with plain `bg` panels, so the dashboard reads as a tool while using the same type, colours and controls as the portfolio.
+
+## 7. Every area
 
 | Area | What it becomes |
 | --- | --- |
-| Home | As in section 4. Today's pinned scene, orbit and sample dashboard go (audit section 7). |
-| Work index | The same list as the home work section, with year, role and stack per row. |
-| Case study | Summary first; facts column (year, role, stack, links); the request path drawn in orange; decisions, constraints and the result in the reading column. |
-| `/saas` | The dashboard demo stays and leads; the engineering facts stay; stock copy goes; the outline is fixed. |
-| Sign-in pages | One centred form column with the name and a single line of context; the teal marketing panel goes. |
-| Creator Dashboard | As in section 4; stat figures in Overpass 800 with tabular numerals; changes in `success` with the word ("this week"). |
-| Admin | As in section 4. |
-| Privacy, terms, 404, errors | Reading layout, same tokens; content unchanged. |
-| Assistant and planner | As in section 4; behaviour unchanged. |
+| Home | Sections 4 and 5. The pinned scene, orbit and home sample dashboard go (audit section 7) |
+| Work index | Section 5 |
+| Case study | Summary first; facts (year, role, stack, links); the load path; decisions, constraints and result in a reading column |
+| `/saas` | The live demo leads; the engineering facts stay; stock copy goes; the heading outline is fixed |
+| Sign-in pages | One form column with the name and one line of context; the teal marketing panel goes |
+| Creator Dashboard and settings | Section 6 |
+| Admin | Same tokens, denser tables (15 px), unique page titles |
+| Assistant and planner | Panel on `bg` with the one shadow; the visitor's messages on `subtle`; sources as links with a signal underline; launcher as an ink pill with a signal ring. Behaviour unchanged |
+| Privacy, terms, 404, errors | Reading layout; content unchanged |
 
-## 6. Removals and changes to approve
+## 8. Approving this direction approves
 
-Approving this direction approves:
+1. The theme follows the device, with a switch (new).
+2. Overpass replacing Inter Tight and Geist Mono.
+3. Ink as the action colour and orange as the signal line, replacing terracotta, sand and teal everywhere, including the dashboard, admin and assistant.
+4. SaaS out of the main navigation (reached from the hero, Work and the footer).
+5. GitHub activity folded into About.
+6. The removals already listed in the audit (section 11): the pinned hero scene and stack orbit, the cursor readout, word reveals, the viewport frame, scroll meters, column guides and side labels, glazed surfaces, the home sample dashboard (it stays on `/saas`), and monospace capitals.
 
-1. The dark default with a light switch (new: a theme switch did not exist).
-2. Overpass and Overpass Mono replacing Inter Tight and Geist Mono; Source Serif 4 and the teal palette from the earlier plan dropped.
-3. The orange accent replacing terracotta, teal and sand everywhere, including the dashboard, admin and assistant.
-4. SaaS out of the main navigation (still reached from Work, the home work list and the footer).
-5. GitHub activity folded into About (latest three items) instead of its own home section.
-6. Everything already listed in the audit (section 11, "Removals in this plan"): the pinned hero scene and stack orbit, the cursor readout, word reveals, the viewport frame, scroll meters, column guides and side labels, glazed surfaces, the home sample dashboard (it stays on `/saas`), and monospace capitals.
+## 9. Default check
 
-## 7. Design-system plan
+What a generator produces for "minimal developer portfolio, light": a centred "Hi, I'm … 👋", a gradient blob, Inter, a tech-logo wall, a grid of rounded project cards with screenshots, blue or purple accents, testimonials and a closing call-to-action band. This direction keeps none of these. What it shares with them is a light, calm page, deliberately, because that is what this audience expects (section 2.1). The remaining risk is looking plain; what carries recognition is the Overpass statement, the beam-and-column line and load paths, the live products on the first screen, and specific writing. Each section's own default check (`phase-5-standards.md` section 10) tests this again.
 
-Values are set and verified in step 1 and recorded in `phase-5-design-system.md`; `client/DESIGN-SYSTEM.md` is rewritten as sections land.
+## 10. Design-system plan
 
-1. **Colour roles** as in section 3.4, defined once for each theme on `[data-theme]`, exposed to Tailwind through `@theme`. Chart series: `accent` (dark) or `accent-text` (light) plus `muted` for comparison, both 3:1 or more.
-2. **Type scale:** display (clamp 46 to 140 px), h1, h2, h3, lead (20 px), body (17/18 px), small (15 px), data (Overpass Mono 13 px). Ratio near 1.25 below display.
+Values are set in step 1 and recorded in `phase-5-design-system.md`; `client/DESIGN-SYSTEM.md` is rewritten as sections land.
+
+1. **Roles** as in 4.3, defined on `:root` with `prefers-color-scheme` and on `[data-theme]`, exposed to Tailwind through `@theme`.
+2. **Type scale** as in 4.2.
 3. **Spacing:** 4 px base, named section and stack steps, the three gutters.
-4. **Radii and surfaces:** 6 px controls, 10 px objects; flat fills; one elevation for open layers.
+4. **Radii and surfaces:** 6 px controls, 10 px panels, flat fills, one elevation.
 5. **Motion tokens:** 150 and 200 ms, one ease-out curve.
-6. **Responsive rules:** 375 px first; breakpoints 640, 768, 1024, 1280 px; 16 px text fields on touch; the header action visible at every width; targets at least 24 px, and 44 px for primary touch targets (header action, Menu, form buttons; the specimen's 40 px header buttons grow on touch).
-7. **Budgets per public page:** JavaScript no more than today's 141 KB gzip; CSS at most 12 KB gzip (from 17.1); fonts at most 45 KB (39.8 measured); home HTML at most 20 KB gzip (from 32.5); Lighthouse mobile 95+ on every public page, LCP 2.0 s or less, TBT 200 ms or less, CLS 0.02 or less.
-8. **Components:** as in the audit (9.8), plus `ThemeSwitch` (client, small) and the pre-paint theme script; `LoadPath` (server-rendered, no JavaScript) and one `ProjectList` replacing both live-product renderings.
-9. **Migration:** new roles beside the old; the old theme classes re-pointed to the new palette in step 1 so every page changes together and nothing is half-styled; legacy tokens and CSS deleted only after `grep` shows no consumers.
+6. **Responsive:** 375 px first; breakpoints 640, 768, 1024, 1280; 16 px text fields; header action at every width; targets at least 24 px and 44 px for primary touch targets.
+7. **Budgets per public page:** JavaScript no more than today's 141 KB gzip; CSS at most 12 KB gzip (from 17.1); fonts at most 35 KB (27.6 measured, from 36.2); home HTML at most 20 KB gzip (from 32.5); Lighthouse mobile 95+ on every public page, LCP 2.0 s or less, TBT 200 ms or less, CLS 0.02 or less.
+8. **Components:** as in the audit (9.8), plus `ThemeSwitch` (client, small) and the pre-paint script, `LoadPath` (server-rendered, no JavaScript) and one `ProjectRow` used by the home page and the Work index.
+9. **Migration:** new roles beside the old; old theme classes re-pointed in step 1 so every page changes together; legacy tokens and CSS deleted only after `grep` shows no consumers.
 
-## 8. Sequence
+## 11. Sequence
 
-One section at a time, each proposed, built, verified against `phase-5-standards.md`, recorded in `phase-5-progress.md`, committed, pushed and shown to the user (standards section 10).
+One section at a time: proposed, built, verified against `phase-5-standards.md`, recorded in `phase-5-progress.md`, committed, pushed and shown to the user.
 
-1. **Foundation and home hero:** tokens for both themes, fonts, base styles site-wide, the theme switch and pre-paint script; then the new hero. Removes the pinned scene, orbit, cursor readout, column guides and side labels.
-2. **Header and navigation**, desktop and phone (SaaS out, Menu, frame and scroll meters removed).
-3. **Home work list** (one list, live products first, request paths).
-4. **Home about and contact, and the footer** (GitHub activity folded in; direct contact). Then a pull request is proposed for a Netlify Deploy Preview.
+1. **Foundation and home hero:** tokens for both themes, the font, base styles site-wide, theme switch and pre-paint script; then the new hero. Removes the pinned scene, orbit, cursor readout, column guides and side labels.
+2. **Header and navigation**, desktop and phone (SaaS out; frame and scroll meters removed).
+3. **Home Work list** with load paths.
+4. **Home About and Start a project, and the footer.** Then a pull request is proposed for a Netlify Deploy Preview.
 5. **Work index.**
 6. **Case study.**
 7. **`/saas`.**
@@ -185,9 +170,9 @@ One section at a time, each proposed, built, verified against `phase-5-standards
 9. **Creator Dashboard and settings.**
 10. **Admin pages.**
 11. **Privacy, terms, 404 and error pages.**
-12. **Assistant panel and planner look.**
+12. **Assistant panel and planner.**
 13. **Close:** legacy CSS and tokens removed, `DESIGN-SYSTEM.md` rewritten, budgets and Lighthouse on every page, `code-review`, `simplify`, `security-review`.
 
-## 9. Needs the user
+## 12. Needs the user
 
-Unchanged from the audit, section 11: a public email address, a photo (optional, recommended), the background in a few sentences, at least two real case studies, and turning off the Netlify badge if the Free plan allows.
+Unchanged (audit section 11): a public email address, a photo (optional), the background in a few sentences, at least two real case studies, and turning off the Netlify badge if the Free plan allows. Until they arrive, sections use the true content already on the site.
