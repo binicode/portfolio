@@ -90,7 +90,7 @@ How it is built: Next.js, Express, MongoDB, Stripe and TypeScript.
 - Verified payments: every Stripe webhook is signature-checked.
 - Server-side access: the API checks the subscription on every request, not just the interface.
 - Contained failures: if one data provider is down, the rest of the dashboard keeps working.
-- Sessions in httpOnly, SameSite=Strict, Secure cookies, out of reach of scripts.`,
+- Sessions in httpOnly, Secure, SameSite cookies (Lax for customers, so Stripe's return keeps them signed in; Strict for the admin), out of reach of scripts.`,
   },
   {
     sourceId: 'project-assistant',

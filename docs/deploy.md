@@ -28,7 +28,8 @@ where a provider pushes one, the step says so.
 - **Everything in US East.** The API, the database and the email service sit
   next to each other, and close to the AI providers.
 - **Same site for the API and the site.** The API is on `api.` of the same
-  domain because the session cookies are `SameSite=Strict`, shared with
+  domain because the session cookies are `SameSite` (`Strict` for the admin,
+  `Lax` for customers), shared with
   `COOKIE_DOMAIN=biniyam.com`.
 
 ## Limits that matter on the free plans

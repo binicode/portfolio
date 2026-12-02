@@ -25,7 +25,7 @@ const ENGINEERING = [
   { title: 'Verified payments', body: 'Every Stripe webhook is signature-checked.' },
   { title: 'Server-side access', body: 'The API checks the subscription on every request.' },
   { title: 'Contained failures', body: 'One provider down, the rest keep working.' },
-  { title: 'Script-proof sessions', body: 'httpOnly, SameSite=Strict, Secure cookies.' },
+  { title: 'Script-proof sessions', body: 'httpOnly, Secure, SameSite cookies.' },
 ];
 
 export default function SaasPage() {

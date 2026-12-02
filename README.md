@@ -89,7 +89,7 @@ step by step in [docs/deploy.md](docs/deploy.md). In general:
 
 The site and the API deploy separately. Put them on one domain, the site on
 `example.com` and the API on `api.example.com`: the session cookies are
-`SameSite=Strict`, so the two must be the same site, and `COOKIE_DOMAIN`
+`SameSite` (`Strict` for the admin, `Lax` for customers), so the two must be the same site, and `COOKIE_DOMAIN`
 shares the session with the site's server.
 
 ### Site: any Next.js host
