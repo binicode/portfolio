@@ -126,6 +126,7 @@ Text over the photographs (hero, contact) sits on a gradient of the page colour,
 | `SectionEyebrow` | Server Component | The numbered eyebrow |
 | `LiveSystemsList` | Server Component | The work page's products running on the site (data in `lib/systems.ts`, shared with the home page): screenshot, what it does, "Runs on", the way in |
 | Case study page | Server Component | Header on the lit ground (eyebrow, light h1, summary, "Ask my AI how it was built", links, `StackMap`); the write-up (`.case-study`: 18–20px, ivory at 85%, semibold section heads, aqua markers); `ProjectCta`, a glass panel with "Plan a similar project", after the write-up and sticky on the left from 1280px; a glass "Next case study" card |
+| `/saas` page | Server Component | Hero on the lit ground (product name as the eyebrow inside the h1, two-line light headline, "Create an account" and "Log in"); the demo in `PreviewWindow` (app window, surface title bar, aqua "Sample data" pill); "How it works" as four aqua nodes on one path (`.saas-step`); engineering facts on the teal ground; two glass closing panels, the second with the assistant pill |
 | `ProjectShowcase` | Server Component | Case-study glass cards, numbered with their year; all wide when there are one or two, otherwise the newest wide and the rest two or three to a row so none stands alone; `StackMap` and the view transitions to the case study |
 | `OpenChatButton` | Client Component | Opens the assistant in a mode, optionally with a project type or a question; preloads the panel on hover or focus |
 

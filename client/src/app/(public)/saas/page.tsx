@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
 import ButtonLink from '@/components/ui/ButtonLink';
 import OpenChatButton from '@/components/chat/OpenChatButton';
-import { buttonClasses } from '@/components/ui/button-styles';
 import DashboardPreview from '@/components/saas/DashboardPreview';
 import { PLANNER_NOTE } from '@/lib/site';
 import { pageOpenGraph } from '@/lib/open-graph';
@@ -28,65 +28,82 @@ const ENGINEERING = [
   { title: 'Script-proof sessions', body: 'httpOnly, Secure, SameSite cookies.' },
 ];
 
+/**
+ * The Creator Dashboard's page: what it is and the way in, the working demo
+ * on sample data, the four steps from sign-up to numbers, how it is built,
+ * then the two ways out: try it, or plan a product like it with the
+ * assistant.
+ */
 export default function SaasPage() {
   return (
     <>
-      <section aria-labelledby="saas-title" className="theme-patina overflow-hidden border-b border-border">
-        <div className="container-page pb-section pt-[clamp(3rem,7vw,6.5rem)]">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <h1 id="saas-title" className="lg:col-span-8">
-              <span className="label block text-signal">Creator Dashboard</span>
-              <span className="mt-5 block text-h1 font-medium">
-                Stars, subscribers, mentions. <em className="emph">One dashboard.</em>
-              </span>
-            </h1>
-            <div className="lg:col-span-4 lg:pb-1">
-              <p className="text-lead text-muted-foreground">GitHub, YouTube and Hacker News, side by side.</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/saas/signup">Create an account</ButtonLink>
-                <ButtonLink href="/saas/login" variant="secondary">
-                  Log in
-                </ButtonLink>
-              </div>
-              <p className="mt-4 text-body-sm text-muted-foreground">
-                Free to sign up. The subscription price shows at checkout.
-              </p>
+      <section
+        aria-labelledby="saas-title"
+        className="ground-hero -mt-[var(--header-h)] overflow-hidden border-b border-border pt-[var(--header-h)]"
+      >
+        <div className="container-page pb-section pt-12 md:pt-16">
+          {/* The product's name stays part of the h1, as the eyebrow. */}
+          <h1 id="saas-title">
+            <span className="eyebrow text-foreground/90">
+              <span>Creator Dashboard</span>
+            </span>{' '}
+            <span className="mt-6 block text-h1 font-light">
+              <span className="block">Stars, subscribers, mentions.</span>{' '}
+              <span className="block">One dashboard.</span>
+            </span>
+          </h1>
+          <p className="mt-6 max-w-[32rem] text-lead text-foreground/80">GitHub, YouTube and Hacker News, side by side.</p>
+          <div className="mt-9">
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/saas/signup" size="lg">
+                Create an account
+              </ButtonLink>
+              <ButtonLink href="/saas/login" variant="secondary" size="lg">
+                Log in
+              </ButtonLink>
             </div>
+            <p className="mt-4 text-body-sm text-foreground/70">
+              Free to sign up. The subscription price shows at checkout.
+            </p>
           </div>
 
           <DashboardPreview className="mt-14 lg:mt-20" />
         </div>
       </section>
 
-      <section aria-labelledby="steps-title" className="py-section">
-        <div className="container-page">
-          <h2 id="steps-title" className="text-h2 font-medium">
+      <section aria-labelledby="steps-title" className="ground-dark">
+        <div className="container-page py-section">
+          <h2 id="steps-title" className="text-h2 font-light">
             How it works
           </h2>
-          <ol className="mt-12 grid gap-px border-y border-foreground/80 bg-border sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+          {/* A real sequence, so it is numbered: four nodes on one aqua path, down the page on phones and across from 1024px. */}
+          <ol className="saas-steps mt-12 grid gap-9 lg:mt-16 lg:grid-cols-4 lg:gap-8">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="bg-background py-7 sm:pr-6 sm:even:pl-6 lg:pl-6 lg:first:pl-0">
-                <span className="label tabular-nums text-signal">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="mt-6 text-h3 font-semibold">{step.title}</h3>
-                <p className="mt-1.5 text-body-sm text-muted-foreground">{step.body}</p>
+              <li key={step.title} className="saas-step relative pl-10 lg:pl-0 lg:pt-12">
+                <span aria-hidden="true" className="saas-step-node" />
+                <span className="text-body-sm font-semibold tabular-nums text-primary">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-2 text-h3 font-semibold">{step.title}</h3>
+                <p className="mt-1.5 text-body-sm text-foreground/70">{step.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section aria-labelledby="engineering-title" className="pb-section">
-        <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <section aria-labelledby="engineering-title" className="ground-teal border-y border-border">
+        <div className="container-page grid gap-10 py-section lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <h2 id="engineering-title" className="text-h2 font-medium">
+            <h2 id="engineering-title" className="text-h2 font-light">
               Built the way yours should be.
             </h2>
           </div>
           <dl className="border-t border-border lg:col-span-7 lg:col-start-6">
             {ENGINEERING.map((item) => (
               <div key={item.title} className="grid gap-2 border-b border-border py-6 sm:grid-cols-[14rem_1fr] sm:gap-8">
-                <dt className="font-medium">{item.title}</dt>
-                <dd className="text-muted-foreground">{item.body}</dd>
+                <dt className="font-semibold">{item.title}</dt>
+                <dd className="text-foreground/75">{item.body}</dd>
               </div>
             ))}
           </dl>
@@ -94,21 +111,26 @@ export default function SaasPage() {
       </section>
 
       {/* Two audiences end here: people trying the product, and people who want one built. */}
-      <section aria-label="Get started" className="pb-section">
-        <div className="container-page">
-          <div className="grid border-y border-border lg:grid-cols-2">
-            <div className="py-12 lg:py-16 lg:pr-12">
-              <h2 className="text-title font-medium">Try it with your accounts.</h2>
-              <p className="mt-3 text-muted-foreground">Free to sign up. Subscribe when you want the numbers.</p>
-              <ButtonLink href="/saas/signup" className="mt-8">
+      <section aria-label="Get started" className="ground-dark">
+        <div className="container-page grid gap-5 py-section lg:grid-cols-2 lg:gap-6">
+          <div className="glass flex flex-col rounded-panel p-6 sm:p-8 lg:p-10">
+            <h2 className="text-title font-light">Try it with your accounts.</h2>
+            <p className="mt-3 text-foreground/75">Free to sign up. Subscribe when you want the numbers.</p>
+            <div className="mt-auto pt-8">
+              <ButtonLink href="/saas/signup" size="lg">
                 Create an account
               </ButtonLink>
             </div>
-            <div className="border-t border-border py-12 lg:border-l lg:border-t-0 lg:py-16 lg:pl-12">
-              <h2 className="text-title font-medium">Want a SaaS like this?</h2>
-              <p className="mt-3 text-muted-foreground">{PLANNER_NOTE}</p>
-              <OpenChatButton mode="discovery" build="saas" className={buttonClasses('accent', 'md', 'mt-8')}>
+          </div>
+          <div className="glass flex flex-col rounded-panel p-6 sm:p-8 lg:p-10">
+            <h2 className="text-title font-light">Want a SaaS like this?</h2>
+            <p className="mt-3 text-foreground/75">{PLANNER_NOTE}</p>
+            <div className="mt-auto pt-8">
+              <OpenChatButton mode="discovery" build="saas" className="cta-pill cta-pill-ai">
                 Plan a similar product
+                <span className="cta-disc">
+                  <ArrowRight aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+                </span>
               </OpenChatButton>
             </div>
           </div>

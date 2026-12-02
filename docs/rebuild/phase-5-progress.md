@@ -255,3 +255,51 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The page has no image, so
 ### Open points
 
 - The reading layout was judged with sample text; the first real case study published through the admin is the real check.
+
+## Step 7: Creator Dashboard page, `/saas` (2026-12-02)
+
+**Status:** built and verified locally on `rebuild/phase-5-handover`.
+**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the approved identity. The copy, the demo, the steps, the engineering list and both closing actions are kept; the dashboard itself (inside the demo) is restyled with the dashboard in step 9.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Hero | Runs under the translucent header on the lit ground. The h1 keeps the product's name (now as the eyebrow) and sets "Stars, subscribers, mentions. / One dashboard." light and full width, on two lines from 1024px (in seven columns it broke into three). Lead, then **"Create an account"** (aqua) and "Log in", then the note on price. On this page the product's own sign-up is the main action; the assistant stays in the header and closes the page |
+| Demo | The working dashboard on sample data in an app window: 14px radius, an aqua-tinted edge, a surface title bar with an aqua "Sample data" pill. `PreviewWindow` is shared with the locked dashboard, which gets the same window |
+| How it works | A real sequence, so numbered: four aqua nodes on one path, down the page on phones and across from 1024px (`.saas-step`, `globals.css`) |
+| Built the way yours should be | On the deep teal ground; the same four facts |
+| Closing | Two glass panels: "Try it with your accounts." with "Create an account", and "Want a SaaS like this?" with **"Plan a similar product"** as the assistant pill (the planner opens with a SaaS chosen) |
+| Comments | `PreviewWindow` and `DashboardPreview` no longer mention the home page poster: since the reference redesign the home page shows a screenshot, and `DashboardPoster` has no consumer (left in place; see open points) |
+| Tests | New `e2e/saas.spec.ts` (4 tests; the keyboard one desktop only): the h1 with the product name, the page's section and step order, "Create an account" and "Log in", the demo on sample data with a chart read out by keyboard, the planner opening with a SaaS chosen |
+
+### Verification
+
+Local production build against the mock API, 2026-12-02, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | SaaS, pages and home specs: 64 passed, 1 skipped |
+| axe (`/saas` in the suite) | No serious or critical violations |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px | None; no console errors |
+| Screenshots reviewed at each width | Fixed after review: the headline breaking into three lines beside the actions (now full width, actions below it) |
+| Keyboard | Skip link, header, "Create an account", "Log in", the two demo charts (arrow keys read each value), the demo's own link, the closing "Create an account" and "Plan a similar product", then the footer; every stop has a 2px ring |
+
+**Lighthouse 13.6.0**, `http://localhost:3100/saas` (local HTTP/1.1, indicative only):
+
+| Form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile, simulated throttling | 100 | 0.9 s | 0.9 s | 70 ms | 0 | 100 | 100 | 66 |
+| Desktop | 100 | 0.2 s | 0.2 s | 0 ms | 0 | 100 | 100 | 66 |
+
+SEO is only `is-crawlable` (the pre-launch `noindex`). The LCP element is the headline.
+
+**Bytes** (gzip): HTML 21.4 KB, JavaScript 154.8 KB (unchanged by this step: the demo's charts and the dashboard's client parts; budget 141), CSS 14.8 KB, fonts 23.9 KB.
+
+### Open points
+
+- `client/src/components/saas/DashboardPoster.tsx` is no longer rendered anywhere (the home page moved to a screenshot in the reference redesign). It is left for the dashboard step to remove or reuse, with the user's agreement.
+- The demo's dashboard keeps its current styling until step 9.
+- `/saas` JavaScript is 13.8 KB over the 141 KB budget, as before this step; the dashboard step is where it can come down.

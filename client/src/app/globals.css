@@ -773,6 +773,47 @@ body:has(#hero-title) .home-index {
   }
 }
 
+/* ---- SaaS page: how it works ----------------------------------------------- */
+
+/* Four steps on one aqua path: a node per step, joined by a line that runs
+   down the page on phones and across from 1024px. The line is each step's
+   ::before, from its node to the next step's; the last step has none. */
+.saas-step-node {
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--primary);
+  border-radius: 9999px;
+  background: var(--background);
+}
+
+.saas-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(0.4375rem - 0.5px);
+  top: 1.3rem;
+  bottom: -2.125rem;
+  width: 1px;
+  background: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+@media (width >= 64rem) {
+  .saas-step-node {
+    top: 0;
+  }
+
+  .saas-step:not(:last-child)::before {
+    left: 1.15rem;
+    right: -1.725rem;
+    top: calc(0.4375rem - 0.5px);
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+}
+
 /* ---- Long-form case study ------------------------------------------------- */
 
 /* Reading text at 18–20px in ivory at 85% (13.8:1 on the page), section
