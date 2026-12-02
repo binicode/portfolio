@@ -281,7 +281,7 @@ Local production build against the mock API, 2026-12-02, Chromium from Playwrigh
 | --- | --- |
 | Lint, `tsc --noEmit` | Clean |
 | Unit tests | 44 of 44 pass |
-| e2e, full suite, desktop and Pixel 7 | SaaS, pages and home specs: 64 passed, 1 skipped |
+| e2e, full suite, desktop and Pixel 7 | 143 passed, 13 skipped (the desktop-only and phone-only splits); 7 of them new for this page |
 | axe (`/saas` in the suite) | No serious or critical violations |
 | Horizontal overflow at 320, 375, 768, 1024, 1440px | None; no console errors |
 | Screenshots reviewed at each width | Fixed after review: the headline breaking into three lines beside the actions (now full width, actions below it) |
