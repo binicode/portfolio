@@ -29,8 +29,8 @@ function Chip({ tech, block = false }: { tech: StackItem; block?: boolean }) {
 
 /**
  * A project drawn as the system it is: its technologies placed on the four
- * layers the hero introduces (Interface → API → Data → Services), joined by
- * a rust request path, with real technology marks. Data-driven from the
+ * layers (Interface → API → Data → Services), joined by
+ * an aqua request path, with real technology marks. Data-driven from the
  * CMS stack, so every project gets an accurate visual with no screenshot.
  *
  * - `lanes`: layers stacked as rows (compact cards, case studies).

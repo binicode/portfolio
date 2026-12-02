@@ -1,38 +1,10 @@
-import Image, { type StaticImageData } from 'next/image';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
 import { buttonClasses } from '@/components/ui/button-styles';
-import dashboardShot from '@/assets/visuals/project-dashboard.webp';
-import assistantShot from '@/assets/visuals/project-assistant.webp';
+import { LIVE_SYSTEMS } from '@/lib/systems';
 import SectionEyebrow from './SectionEyebrow';
-
-type Featured = {
-  name: string;
-  body: string;
-  image: StaticImageData;
-  alt: string;
-  action: { kind: 'link'; href: string } | { kind: 'chat' };
-};
-
-// The products running on this site, each shown by a screenshot of itself.
-// (Case studies, when published, are listed on /projects.)
-const FEATURED: Featured[] = [
-  {
-    name: 'Creator Dashboard',
-    body: 'A subscription SaaS: sign-up, Stripe billing and a live data dashboard.',
-    image: dashboardShot,
-    alt: 'The Creator Dashboard with sample data: GitHub stars, YouTube subscribers and views, and Hacker News mentions, with charts.',
-    action: { kind: 'link', href: '/saas' },
-  },
-  {
-    name: 'AI knowledge assistant',
-    body: 'Answers questions about my work from my own notes, and shows its sources.',
-    image: assistantShot,
-    alt: 'The AI assistant’s panel: ask a question about my work, pick a suggested one, or plan a project.',
-    action: { kind: 'chat' },
-  },
-];
 
 // The title's link or button covers the whole card (::after), so the card
 // is one target with the title as its name.
@@ -57,7 +29,7 @@ export default function ProjectsSection() {
         </div>
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
-          {FEATURED.map((project, i) => (
+          {LIVE_SYSTEMS.map((project, i) => (
             <li
               key={project.name}
               className="glass group relative flex flex-col overflow-hidden rounded-panel transition-[border-color] duration-200 hover:border-primary/40"
@@ -91,7 +63,7 @@ export default function ProjectsSection() {
                 </h3>
                 {/* The arrow sits with the description, so the title has the full width. */}
                 <div className="mt-2 flex flex-1 gap-4">
-                  <p className="flex-1 text-body-sm text-muted-foreground">{project.body}</p>
+                  <p className="flex-1 text-body-sm text-muted-foreground">{project.summary}</p>
                   <ArrowUpRight
                     aria-hidden="true"
                     className="h-5 w-5 shrink-0 self-end text-primary transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

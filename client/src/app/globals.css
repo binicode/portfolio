@@ -582,10 +582,10 @@ body:has(#hero-title) .home-index {
     outline-offset: -2px;
   }
 
-  /* Project architecture maps (StackMap): a dot grid on the page ground with
-     a faint rust glow, layers joined by a rust request path. The path is a
-     pseudo-element from one layer's node to the next; it brightens when the
-     card around it is hovered. */
+  /* Project architecture maps (StackMap): a dot grid on the page ground,
+     layers joined by an aqua request path. The path is a pseudo-element
+     from one layer's node to the next; it brightens when the card around
+     it is hovered. */
   .stack-map {
     padding: 1rem 1.125rem 1.125rem;
     /* A recessed well inside its card, with a drafting dot grid (a pattern,
@@ -725,7 +725,7 @@ body:has(#hero-title) .home-index {
     border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
   }
 
-  /* Project cards on the home page and the work index. */
+  /* Case-study cards on the work index. */
   .work-card {
     transition: border-color 200ms var(--ease-out);
   }

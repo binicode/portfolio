@@ -112,7 +112,7 @@ Text over the photographs (hero, contact) sits on a gradient of the page colour,
 
 - The 3D architectural visuals (`client/src/assets/visuals/`: hero sculpture, About building, contact roof) are original renders made for this site with three.js in a scratch folder (the library is not a site dependency), saved as WebP. They are decorative (`alt=""`).
 - The project cards show real screenshots of the two products running on the site, with descriptive alt text.
-- The hero image is the LCP element at every width, so it is preloaded (`preload`, a `<link>` in the head); the rest load lazily.
+- The hero image is the LCP element at every width, so it is preloaded (`preload`, a `<link>` in the head); the rest load lazily. On the work page the first product screenshot is the LCP element and is preloaded the same way.
 
 ## 8. Components
 
@@ -124,6 +124,8 @@ Text over the photographs (hero, contact) sits on a gradient of the page colour,
 | `AboutSection`, `ProjectsSection`, `CapabilitiesSection` | Server Components | 01, 02 and 03 |
 | `SiteFooter` | Server Component | 04 "Let’s connect" (the header's Contact jumps here on every page; its index shows only on the home page, `.home-index`), then the bar: name, LinkedIn, GitHub, Email (only when `NEXT_PUBLIC_CONTACT_EMAIL` is set), copyright, Privacy, Terms, Admin |
 | `SectionEyebrow` | Server Component | The numbered eyebrow |
+| `LiveSystemsList` | Server Component | The work page's products running on the site (data in `lib/systems.ts`, shared with the home page): screenshot, what it does, "Runs on", the way in |
+| `ProjectShowcase` | Server Component | Case-study glass cards, numbered with their year; all wide when there are one or two, otherwise the newest wide and the rest two or three to a row so none stands alone; `StackMap` and the view transitions to the case study |
 | `OpenChatButton` | Client Component | Opens the assistant in a mode, optionally with a project type or a question; preloads the panel on hover or focus |
 
 ## 9. Budgets per public page

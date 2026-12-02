@@ -161,3 +161,51 @@ SEO is only `is-crawlable`: the deliberate pre-launch `noindex`. The hero image 
 - Pages not yet rebuilt (work index, case study, SaaS, auth, legal) use the new colours and font through the legacy aliases; their layouts follow in their own steps.
 - `client/DESIGN-SYSTEM.md` still describes the earlier identity; `phase-5-design-system.md` wins.
 
+
+## Step 5: work index, `/projects` (2026-12-02)
+
+**Status:** built and verified locally on `rebuild/phase-5-handover`.
+**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the identity of the approved home redesign; the AI assistant stays the main action; no commerce project added.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Structure | Page header ("Work", one-line lead, **"Ask my AI about my work"** as the main action), then **Live on this site** (always), then **Case studies** (only when the API publishes some, or says it is unavailable), then the footer's contact |
+| Live products | The two products that run on the site, one wide row each: the real screenshot, what it does, "Runs on" with its stack, and the way in ("Explore the dashboard" to `/saas`, "Try the assistant" opens the assistant). Before, the work page showed them only while no case study existed, so "View all projects" on the home page could lead to a page without them |
+| Shared data | `lib/systems.ts` (`LIVE_SYSTEMS`) now feeds both the home page's Selected projects and this list, so the two can't drift |
+| Case studies | Glass cards in the new look, numbered with their year (`01 / 2026`); the title link covers the card, "Live site" and "Source" stay separate links. With one or two case studies every card is wide; from three, the newest is wide and the rest go two or three to a row, chosen so that no card stands alone in a row. The architecture map (`StackMap`) and the view transitions to the case study are kept |
+| Removed | The "Case studies are coming" placeholder: the live products now fill the page whether or not case studies exist |
+| Commerce | Nothing added. The case studies are whatever the user publishes through the admin; the e2e fixtures ("Fixture Storefront", "Fixture Dashboard") are test data only |
+| SEO | Title "Work", a description naming both products, canonical `/projects`, Open Graph; one h1, then h2 per section, h3 per item |
+| Tests | New `e2e/work.spec.ts` (7 tests × 2 devices): h1 and section order, the header action opens the assistant from the first screen, both products with loaded screenshots, alt text and stack, each product's action, case studies in order and numbered, a card opens its case study while its external links stay separate (`target`, `rel`) |
+
+### Verification
+
+Local production build against the mock API, 2026-12-02, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | Work, home and pages specs: 66 passed |
+| axe (`/projects` in the suite) | No serious or critical violations |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px | None; no console errors |
+| Screenshots reviewed at each width | Fixed after review: a lone case-study card a third wide on desktop (now every card is wide when there are one or two) |
+| Keyboard | Skip link, header, "Ask my AI about my work", "Explore the dashboard", "Try the assistant", each case study and its external links, then the footer; every stop has a 2px ring (the card titles draw theirs around the whole card) |
+
+**Lighthouse 13.6.0**, `http://localhost:3100/projects` (local HTTP/1.1, indicative only):
+
+| Form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile, simulated throttling | 96 | 0.9 s | 2.8 s | 90 ms | 0 | 100 | 100 | 69 |
+| Mobile, applied (devtools) throttling | 97 | 1.9 s | 1.9 s | 110 ms | 0 | | | |
+| Desktop | 100 | 0.3 s | 0.6 s | 0 ms | 0 | 100 | 100 | 69 |
+
+SEO is only `is-crawlable` (the pre-launch `noindex`). The first product screenshot is now the mobile LCP element and is preloaded; as on the home page, the simulated 2.8 s models a slow HTTP/1.1 link, while the applied throttling paints it at 1.9 s.
+
+**Bytes** (gzip): HTML 17.2 KB, JavaScript 144.3 KB (home 143.7; budget 141, see the home entry), CSS 14.7 KB, fonts 23.9 KB.
+
+### Open points
+
+- The case-study cards were checked with the two fixtures only; the real list depends on what the user publishes.
