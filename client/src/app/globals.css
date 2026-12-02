@@ -698,75 +698,6 @@
   background-color: var(--primary-hover);
 }
 
-/* Striped scroll meter in the header (desktop). Orange stripes sit under a
-   cover of dim stripes that slides right with page progress: transform only. */
-.stripe-meter {
-  position: relative;
-  flex: 1;
-  min-width: 4rem;
-  height: 1.75rem;
-  overflow: hidden;
-  background-image: repeating-linear-gradient(90deg, var(--signal) 0 1px, transparent 1px 4px);
-}
-
-.stripe-meter-cover {
-  position: absolute;
-  inset: 0;
-  background-color: var(--background);
-  background-image: repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px 4px);
-}
-
-@supports (animation-timeline: scroll()) {
-  .stripe-meter-cover {
-    animation: meter-uncover linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-@keyframes meter-uncover {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-
-/* Header scroll meter (below desktop): a hairline that fills with page progress. */
-.scroll-meter {
-  display: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  .scroll-meter {
-    position: absolute;
-    z-index: 1;
-    inset: auto 0 0;
-    display: block;
-    height: 1px;
-    background-color: var(--signal);
-    transform-origin: left center;
-    animation: scroll-meter linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-/* Desktop shows the striped meter instead. */
-@media (min-width: 64rem) {
-  .scroll-meter {
-    display: none;
-  }
-}
-
-@keyframes scroll-meter {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 /* ---- Long-form case study ------------------------------------------------- */
 
 .case-study {
@@ -828,15 +759,6 @@
 
 /* ---- Header --------------------------------------------------------------- */
 
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--border);
-}
-
 /* Mobile menu (native popover), sits directly under the header. */
 .site-menu {
   position: fixed;
@@ -846,17 +768,27 @@
   overflow-y: auto;
 }
 
+/* The dim starts under the header, so Menu (which closes it) and "Plan
+   your project" stay at full strength. The fallback is for browsers where
+   ::backdrop does not inherit custom properties. */
 .site-menu::backdrop {
+  top: var(--header-h, 4rem);
   background-color: rgb(0 0 0 / 0.35);
+}
+
+/* Menu reads as pressed while its menu is open. */
+.site-menu-button:has(+ .site-menu:popover-open) {
+  border-color: var(--color-foreground);
+  background-color: var(--color-subtle);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-menu {
     transition:
       opacity 200ms var(--ease-out),
-      transform 260ms var(--ease-out),
-      overlay 260ms allow-discrete,
-      display 260ms allow-discrete;
+      transform 200ms var(--ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
     opacity: 0;
     transform: translateY(-8px);
   }

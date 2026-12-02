@@ -7,17 +7,10 @@ test.use({ reducedMotion: 'reduce' });
 
 const assistant = (page: Page) => page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
 
-// The planner opens from the header on wider screens and from the menu on phones.
-// Returns the button that opened it.
+// The planner opens from the header at every width. Returns the button.
 async function openPlanner(page: Page, isMobile: boolean) {
-  if (isMobile) {
-    await page.getByRole('button', { name: 'Menu' }).tap();
-    const plan = page.locator('#site-menu').getByRole('button', { name: 'Plan your project' });
-    await plan.tap();
-    return plan;
-  }
   const plan = page.getByRole('banner').getByRole('button', { name: 'Plan your project' });
-  await plan.click();
+  await (isMobile ? plan.tap() : plan.click());
   return plan;
 }
 
@@ -27,16 +20,19 @@ test.describe('navigation', () => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Primary' });
 
-    const stops: [string, RegExp, string | RegExp][] = [
-      ['Work', /\/projects$/, 'Work'],
-      ['SaaS', /\/saas$/, /One dashboard/],
-    ];
-    for (const [label, url, h1] of stops) {
-      await nav.getByRole('link', { name: label, exact: true }).click();
-      await expect(page).toHaveURL(url);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
-      await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current', 'page');
-    }
+    // The Creator Dashboard is a project: reached from the hero, the work
+    // list and the footer, not the header.
+    await expect(nav.getByRole('link', { name: 'SaaS', exact: true })).toHaveCount(0);
+
+    await nav.getByRole('link', { name: 'Work', exact: true }).click();
+    await expect(page).toHaveURL(/\/projects$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work');
+    await expect(nav.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute('aria-current', 'page');
+
+    // Contact jumps to the closing block of the page you are on.
+    await nav.getByRole('link', { name: 'Contact', exact: true }).click();
+    await expect(page).toHaveURL(/\/projects#contact$/);
+    await expect(page.locator('#contact')).toBeInViewport();
 
     await nav.getByRole('link', { name: 'About', exact: true }).click();
     await expect(page).toHaveURL(/\/#about$/);
@@ -46,15 +42,42 @@ test.describe('navigation', () => {
   test('phone: the menu opens, navigates and closes', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'desktop shows the links inline');
     await page.goto('/');
-    await page.getByRole('button', { name: 'Menu' }).tap();
+    const banner = page.getByRole('banner');
+    // The name (shortened on screen below 420px, whole for screen readers),
+    // the main action and Menu share the bar, each 44px tall.
+    await expect(banner.getByRole('link', { name: 'Biniyam Abera', exact: true })).toBeVisible();
+    const plan = banner.getByRole('button', { name: 'Plan your project' });
+    const menuButton = banner.getByRole('button', { name: 'Menu' });
+    for (const target of [plan, menuButton]) {
+      await expect(target).toBeInViewport({ ratio: 1 });
+      expect((await target.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    }
+
+    await menuButton.tap();
     const menu = page.locator('#site-menu');
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole('button', { name: 'Plan your project' })).toBeVisible();
-    await expect(menu.getByText('Free. 2 minutes. You keep the brief.')).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Contact' })).toBeVisible();
+    await expect(menu.getByRole('button', { name: 'Dark theme' })).toBeVisible();
 
     await menu.getByRole('link', { name: 'Work' }).tap();
     await expect(page).toHaveURL(/\/projects$/);
     await expect(menu).toBeHidden();
+  });
+
+  test('phone: the bar fits a 320px screen', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phone widths only');
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/');
+    const banner = page.getByRole('banner');
+    for (const target of [
+      banner.getByRole('link', { name: 'Biniyam Abera', exact: true }),
+      banner.getByRole('button', { name: 'Plan your project' }),
+      banner.getByRole('button', { name: 'Menu' }),
+    ]) {
+      await expect(target).toBeInViewport({ ratio: 1 });
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });
 
@@ -85,11 +108,10 @@ test('the planner runs from the first question to a brief', async ({ page, isMob
   await expect(dialog.getByText('A test project from the end-to-end suite.')).toBeVisible();
   await expect(dialog.getByRole('link', { name: /Copy brief and message me/ })).toBeVisible();
 
-  // Escape closes the panel and returns focus to the button that opened it
-  // (on phones that button sits in the menu, which is a separate check).
+  // Escape closes the panel and returns focus to the button that opened it.
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  if (!isMobile) await expect(plan).toBeFocused();
+  await expect(plan).toBeFocused();
   expect(errors).toEqual([]);
 });
 

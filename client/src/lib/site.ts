@@ -16,9 +16,22 @@ export const socials = [
   { label: 'GitHub', href: 'https://github.com/binicode' },
 ] as const;
 
+/**
+ * The header's links. The Creator Dashboard is a project, so it is reached
+ * from the hero, the work list and the footer rather than the header.
+ * Contact jumps to the closing block at the foot of every page.
+ */
 export const primaryNav = [
   { label: 'Work', href: '/projects' },
-  { label: 'SaaS', href: '/saas' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '#contact' },
+] as const;
+
+/** The footer's site links: the header's pages plus the product itself. */
+export const footerNav = [
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/projects' },
+  { label: 'Creator Dashboard', href: '/saas' },
   { label: 'About', href: '/#about' },
 ] as const;
 

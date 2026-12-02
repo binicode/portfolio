@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
 import { buttonClasses } from '@/components/ui/button-styles';
-import { contactHref, PLANNER_NOTE, primaryNav, site, socials } from '@/lib/site';
+import { contactHref, footerNav, PLANNER_NOTE, site, socials } from '@/lib/site';
 
 /** Every page ends here, so this is the site's closing call to action. */
 export default function SiteFooter() {
@@ -12,7 +12,8 @@ export default function SiteFooter() {
     <footer className="theme-ember border-t border-border">
       {/* Extra bottom padding keeps the last row clear of the fixed assistant button. */}
       <div className="container-page pb-24 pt-[calc(var(--section)*0.8)]">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+        {/* The header's "Contact" jumps here, on every page. */}
+        <div id="contact" className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <p className="text-h2 font-medium text-balance lg:col-span-8">Tell me what you’re building.</p>
           <div className="lg:col-span-4 lg:w-64 lg:justify-self-end">
             <div className="flex flex-wrap gap-3 lg:flex-col">
@@ -45,12 +46,7 @@ export default function SiteFooter() {
 
           <nav aria-label="Footer" className="lg:col-span-3">
             <ul className="space-y-3 text-caption font-medium">
-              <li>
-                <Link href="/" className="text-foreground underline-offset-[0.4em] hover:underline hover:decoration-signal">
-                  Home
-                </Link>
-              </li>
-              {primaryNav.map((item) => (
+              {footerNav.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-foreground underline-offset-[0.4em] hover:underline hover:decoration-signal">
                     {item.label}

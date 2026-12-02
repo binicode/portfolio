@@ -1,53 +1,81 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight } from 'lucide-react';
-import { primaryNav, contactHref, PLANNER_NOTE } from '@/lib/site';
-import { requestOpenChat } from '@/components/chat/chat-events';
-import { buttonClasses } from '@/components/ui/button-styles';
+import { primaryNav } from '@/lib/site';
+import ThemeSwitch from './ThemeSwitch';
 
 function isActive(pathname: string, href: string): boolean {
   if (href.includes('#')) return false;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+// A link to a place on the same page ("#contact") is a plain anchor: the
+// browser scrolls to it, and the router does not prefetch the current page
+// (which on the 404 page left a request open for good).
+type NavLinkProps = {
+  href: string;
+  className: string;
+  'aria-current'?: 'page';
+  onClick?: () => void;
+  children: ReactNode;
+};
+
+function NavLink({ href, ...rest }: NavLinkProps) {
+  return href.startsWith('#') ? <a href={href} {...rest} /> : <Link href={href} {...rest} />;
+}
+
+// The current page is marked by the path line under it; any other link
+// gets the same line on hover.
+const CURRENT = 'underline decoration-path decoration-2';
+const HOVER = 'hover:underline hover:decoration-path hover:decoration-2';
+
 /**
- * The only interactive part of the header: active-link state and the
- * mobile menu. The menu uses the native Popover API, so opening,
- * light-dismiss, Escape and focus return come from the browser.
+ * The header's links from 768px up. A Client Component only to mark the
+ * current page (`usePathname`).
  */
-export default function SiteNav() {
+export function DesktopNav() {
+  const pathname = usePathname();
+
+  return (
+    <ul className="hidden items-center gap-7 md:flex">
+      {primaryNav.map((item) => {
+        const active = isActive(pathname, item.href);
+        return (
+          <li key={item.href}>
+            <NavLink
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              className={`py-2 text-body-sm font-semibold underline-offset-[0.45em] ${active ? CURRENT : HOVER}`}
+            >
+              {item.label}
+            </NavLink>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * The phone menu, below 768px: a "Menu" button and a native popover under
+ * the header, so opening, light dismiss, Escape and focus return come from
+ * the browser (and work before the page is interactive). It holds the
+ * links and the theme switch; "Plan your project" stays in the header,
+ * beside the button.
+ */
+export function PhoneMenu() {
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
   const closeMenu = () => menuRef.current?.hidePopover();
 
   return (
     <>
-      <ul className="hidden items-center gap-5 md:flex">
-        {primaryNav.map((item) => {
-          const active = isActive(pathname, item.href);
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                className={`relative py-2 text-caption font-medium text-foreground underline-offset-[0.4em] transition-colors duration-150 hover:underline hover:decoration-signal ${
-                  active ? 'underline decoration-signal' : ''
-                }`}
-              >
-                {item.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
       <button
         type="button"
         popoverTarget="site-menu"
-        className="ml-auto inline-flex h-9 items-center border border-border px-3 text-caption font-medium text-foreground md:hidden"
+        className="site-menu-button inline-flex h-11 items-center rounded-control border border-input px-3 text-body-sm font-semibold max-[359px]:text-sm md:hidden"
       >
         Menu
       </button>
@@ -57,52 +85,29 @@ export default function SiteNav() {
         id="site-menu"
         popover="auto"
         aria-label="Site menu"
-        className="site-menu m-0 w-auto max-w-none border-0 border-b border-border bg-background p-0 text-foreground md:hidden"
+        className="site-menu m-0 w-auto max-w-none border-0 border-b border-border bg-background p-0 text-foreground shadow-pop md:hidden"
       >
-        <div className="container-page pb-8 pt-2">
-          <ul className="divide-y divide-border border-y border-border">
+        <div className="container-page pb-6 pt-2">
+          <ul className="divide-y divide-border border-b border-border">
             {primaryNav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href}>
-                  <Link
+                  <NavLink
                     href={item.href}
                     onClick={closeMenu}
                     aria-current={active ? 'page' : undefined}
-                    className="flex items-center justify-between py-4 text-2xl font-medium tracking-[-0.03em]"
+                    className={`flex min-h-14 items-center text-h3 font-bold underline-offset-[0.3em] ${active ? CURRENT : ''}`}
                   >
                     {item.label}
-                    {active && <span className="label text-signal">Current</span>}
-                  </Link>
+                  </NavLink>
                 </li>
               );
             })}
           </ul>
-          <div className="mt-6 grid gap-3">
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => {
-                closeMenu();
-                requestOpenChat('discovery');
-              }}
-              className={buttonClasses('accent', 'lg', 'w-full')}
-            >
-              Plan your project
-            </button>
-            <a
-              href={contactHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-              className={buttonClasses('secondary', 'lg', 'w-full')}
-            >
-              Message me on LinkedIn
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+          <div className="pt-1">
+            <ThemeSwitch variant="row" />
           </div>
-          <p className="mt-3 text-body-sm text-muted-foreground">{PLANNER_NOTE}</p>
         </div>
       </div>
     </>

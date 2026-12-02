@@ -98,10 +98,7 @@ test('visitor browses home, work, a case study and SaaS', async ({ page, media, 
 
 test('"Plan your project" opens the assistant in planning mode', async ({ page, media, isMobile }) => {
   await page.goto('/');
-  if (isMobile) await page.getByRole('button', { name: 'Menu' }).tap();
-  const plan = isMobile
-    ? page.locator('#site-menu').getByRole('button', { name: 'Plan your project' })
-    : page.getByRole('banner').getByRole('button', { name: 'Plan your project' });
+  const plan = page.getByRole('banner').getByRole('button', { name: 'Plan your project' });
   await expectHitTarget(plan);
   await (isMobile ? plan.tap() : plan.click());
   const dialog = page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
