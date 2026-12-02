@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import OpenChatButton from '@/components/chat/OpenChatButton';
+import { buttonClasses } from '@/components/ui/button-styles';
 import SiteNav from './SiteNav';
+import ThemeSwitch from './ThemeSwitch';
 
 export default function SiteHeader() {
   return (
-    <header className="site-header theme-deep sticky top-[var(--frame)] z-40 bg-background" style={{ viewTransitionName: 'site-header' }}>
+    <header className="site-header sticky top-0 z-40 bg-background" style={{ viewTransitionName: 'site-header' }}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
@@ -21,15 +23,19 @@ export default function SiteHeader() {
         <span aria-hidden="true" className="stripe-meter hidden lg:block">
           <span className="stripe-meter-cover" />
         </span>
-        {/* The one call to action on every page: plan a project with the
-            assistant (it stays on the site; LinkedIn is in the footer and
-            at the end of planning). The wrapper carries the responsive
-            visibility: .btn-bracket's own display would otherwise win over
-            the layered `hidden` utility. */}
-        <div className="ml-auto hidden md:block lg:ml-0">
-          <OpenChatButton mode="discovery" className="btn-bracket">
-            Plan your project
-          </OpenChatButton>
+        {/* The theme switch, then the one call to action on every page: plan
+            a project with the assistant (it stays on the site; LinkedIn is in
+            the footer and at the end of planning). Phones reach the planner
+            through the menu. */}
+        <div className="flex items-center gap-3 md:ml-auto lg:ml-0">
+          <ThemeSwitch />
+          {/* The wrapper carries the visibility: the button's own display
+              utility would otherwise compete with `hidden`. */}
+          <div className="hidden md:block">
+            <OpenChatButton mode="discovery" className={buttonClasses('primary', 'sm')}>
+              Plan your project
+            </OpenChatButton>
+          </div>
         </div>
       </nav>
       <span aria-hidden="true" className="scroll-meter" />

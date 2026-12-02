@@ -6,7 +6,7 @@ import { attachFullPage, collectPageErrors } from './support';
 // Project data comes from e2e/fixtures/projects.json, through the stand-in
 // in e2e/mock-api.
 const pages = [
-  { path: '/', h1: 'Your product, built to hold up.' },
+  { path: '/', h1: 'Full-stack and AI engineer. Trained as a civil engineer.' },
   { path: '/projects', h1: 'Work' },
   { path: '/projects/fixture-storefront', h1: 'Fixture Storefront' },
   { path: '/saas', h1: /Stars, subscribers, mentions\. One dashboard\./ },

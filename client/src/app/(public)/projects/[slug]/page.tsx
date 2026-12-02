@@ -115,7 +115,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <div className="container-page mt-12 lg:mt-16">
         <div className="grid gap-12 border-t border-foreground/80 pt-10 lg:grid-cols-12 lg:gap-8">
         <aside className="lg:col-span-3">
-          <div className="lg:sticky lg:top-[calc(var(--header-h)+var(--frame)+2rem)]">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 text-body-sm lg:grid-cols-1">
             <div>
               <dt className="label text-muted-foreground">Year</dt>

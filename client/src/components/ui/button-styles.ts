@@ -1,30 +1,33 @@
 export type ButtonVariant = 'accent' | 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
-// Rectangular buttons with uppercase mono labels, in the reference's style.
-// Colour carries purpose (DESIGN-SYSTEM.md, "Calls to action"):
-//   accent    terracotta: start working with me (plan a project, the assistant)
-//   primary   sand on teal, Deep Teal on sand: the main action of a product flow
-// Filled buttons carry the glaze (.btn-glaze in globals.css); hover is a
-// step to a lighter fill, never a fade.
-//   secondary outline: the alternative route next to either
+// Buttons (docs/rebuild/phase-5-design-system.md, Components): Overpass bold
+// in sentence case, 6px corners, flat fills. Ink is the one action colour,
+// so the label always says what happens:
+//   primary   ink fill: the main action of a view
+//   accent    the same ink fill (the old name, kept until its consumers are rebuilt)
+//   secondary outline in the control-border colour: the alternative next to it
+//   ghost     text only, for toolbars
+//   danger    outline in the error colour
+// Hover is a step in colour (150ms), never movement.
 const BASE =
-  'group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-xs font-mono uppercase tracking-[0.04em] whitespace-nowrap ' +
-  'transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-out)] ' +
-  'active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45';
+  'group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-bold whitespace-nowrap ' +
+  'transition-[background-color,color,border-color] duration-150 ease-[var(--ease-out)] ' +
+  'disabled:pointer-events-none disabled:opacity-45';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  accent: 'btn-glaze bg-accent text-accent-foreground hover:bg-accent-bright',
-  primary: 'btn-glaze bg-primary text-primary-foreground hover:bg-primary-hover',
-  secondary: 'border border-foreground/25 text-foreground hover:border-signal hover:bg-signal/[0.06] hover:text-signal-bright',
-  ghost: 'text-foreground hover:bg-foreground/[0.06]',
-  danger: 'border border-destructive/40 text-destructive hover:bg-destructive/[0.08]',
+  accent: 'bg-primary text-primary-foreground hover:bg-primary-hover',
+  primary: 'bg-primary text-primary-foreground hover:bg-primary-hover',
+  secondary: 'border border-input text-foreground hover:border-foreground hover:bg-subtle',
+  ghost: 'text-foreground hover:bg-subtle',
+  danger: 'border border-destructive text-destructive hover:bg-destructive/[0.08]',
 };
 
+// Heights 40, 44 and 48px: 44 and up for a main touch target.
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-4 text-micro',
-  md: 'h-11 px-5 text-xs',
-  lg: 'h-12 px-6 text-xs',
+  sm: 'h-10 px-4 text-body-sm',
+  md: 'h-11 px-5 text-base',
+  lg: 'h-12 px-6 text-base',
 };
 
 export function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className = ''): string {

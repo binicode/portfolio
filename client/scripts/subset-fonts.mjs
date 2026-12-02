@@ -2,14 +2,13 @@
 //
 // Run: npm run fonts:subset
 //
-// Both families are OFL with no Reserved Font Name (licences alongside the
-// files). Each is downloaded from the Google Fonts CSS2 API and reduced to
-// what the design uses:
-//   - Inter Tight: Google's "latin" range, weight 400–600 (headings + body).
-//   - Geist Mono: printable ASCII plus a few symbols, weight 400–500
-//     (uppercase micro labels, coordinates).
-// If the design starts using a weight outside these ranges, widen them here,
-// rerun, and update the matching `weight` values in src/app/layout.tsx.
+// Overpass is OFL with no Reserved Font Name (licence alongside the file). It
+// is downloaded from the Google Fonts CSS2 API and reduced to what the design
+// uses: Google's "latin" range, weight 400–800, every OpenType feature kept
+// (tabular figures among them). Code uses the system monospace, so no second
+// family is shipped.
+// If the design starts using a weight outside this range, widen it here,
+// rerun, and update the matching `weight` value in src/app/layout.tsx.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import subsetFont from 'subset-font';
@@ -19,21 +18,13 @@ const LATIN = [
   [0x20, 0xff], [0x131], [0x152, 0x153], [0x2bb, 0x2bc], [0x2c6], [0x2da], [0x2dc], [0x304], [0x308],
   [0x329], [0x2000, 0x206f], [0x20ac], [0x2122], [0x2191], [0x2193], [0x2212], [0x2215], [0xfeff], [0xfffd],
 ];
-// Labels are short, set in uppercase and written by us: ASCII is enough.
-const LABELS = [[0x20, 0x7e], [0xa0], [0xa9], [0xb7], [0x2011], [0x2013, 0x2014], [0x2019], [0x2026], [0x2190, 0x2193], [0x2197]];
 
 const FONTS = [
   {
-    family: 'Inter Tight',
-    out: 'inter-tight-latin-wght400-600.woff2',
+    family: 'Overpass',
+    out: 'overpass-latin-wght400-800.woff2',
     ranges: LATIN,
-    axes: { wght: { min: 400, max: 600, default: 400 } },
-  },
-  {
-    family: 'Geist Mono',
-    out: 'geist-mono-ascii-wght400-500.woff2',
-    ranges: LABELS,
-    axes: { wght: { min: 400, max: 500, default: 400 } },
+    axes: { wght: { min: 400, max: 800, default: 400 } },
   },
 ];
 

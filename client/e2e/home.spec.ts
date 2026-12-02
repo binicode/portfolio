@@ -1,54 +1,48 @@
 import { expect, test } from '@playwright/test';
 import { expectHitTarget } from './support';
 
+const STATEMENT = 'Full-stack and AI engineer. Trained as a civil engineer.';
+
 test('home page renders its one h1', async ({ page }) => {
   await page.goto('/');
   const h1 = page.getByRole('heading', { level: 1 });
   await expect(h1).toHaveCount(1);
-  await expect(h1).toHaveText('Your product, built to hold up.');
+  await expect(h1).toHaveText(STATEMENT);
 });
 
-// The hero is a pinned, scroll-driven scene only where scroll-driven
-// animations are supported and motion is allowed. The click bug this guards
-// against (an invisible frame layered over the intro took the buttons'
-// clicks) only exists in that mode, so these tests turn reduced motion off
-// and check that the scene is really active before clicking.
-test.describe('hero buttons take clicks', () => {
-  test.use({ reducedMotion: 'no-preference' });
-
-  test.beforeEach(async ({ page }) => {
+// The hero's own starting points are the products running on the site.
+test.describe('the hero leads to the live products', () => {
+  test('the first product is on the first screen', async ({ page }) => {
     await page.goto('/');
-    const sceneActive = await page.evaluate(() => {
-      const stage = document.querySelector('.hs-stage');
-      return (
-        CSS.supports('animation-timeline: view()') &&
-        stage !== null &&
-        getComputedStyle(stage).position === 'sticky'
-      );
-    });
-    expect(sceneActive, 'the pinned scroll scene is active').toBe(true);
+    const hero = page.getByRole('region', { name: STATEMENT });
+    await expect(hero.getByRole('heading', { name: 'Running on this site' })).toBeVisible();
+    await expect(hero.getByRole('link', { name: /^Creator Dashboard/ })).toBeInViewport({ ratio: 1 });
   });
 
-  test('"Plan your project" opens the assistant', async ({ page, isMobile }) => {
-    const hero = page.getByRole('region', { name: 'Your product, built to hold up.' });
-    const plan = hero.getByRole('button', { name: 'Plan your project' });
+  test('"Creator Dashboard" opens the SaaS page', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const dashboard = page.getByRole('region', { name: STATEMENT }).getByRole('link', { name: /^Creator Dashboard/ });
+    await expectHitTarget(dashboard);
+    await (isMobile ? dashboard.tap() : dashboard.click());
+    await expect(page).toHaveURL(/\/saas$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/One dashboard/);
+  });
 
-    await expectHitTarget(plan);
-    await (isMobile ? plan.tap() : plan.click());
-
+  test('"AI knowledge assistant" opens the assistant', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const ask = page.getByRole('region', { name: STATEMENT }).getByRole('button', { name: /^AI knowledge assistant/ });
+    await expectHitTarget(ask);
+    await (isMobile ? ask.tap() : ask.click());
     const dialog = page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('heading', { name: 'Portfolio assistant' })).toBeVisible();
   });
 
-  test('"See the work" scrolls to the work section', async ({ page, isMobile }) => {
-    const hero = page.getByRole('region', { name: 'Your product, built to hold up.' });
-    const seeWork = hero.getByRole('link', { name: 'See the work' });
-
-    await expectHitTarget(seeWork);
-    await (isMobile ? seeWork.tap() : seeWork.click());
-
-    await expect(page).toHaveURL(/#work$/);
-    await expect(page.locator('#work')).toBeInViewport();
+  test('"All work" opens the work index', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const all = page.getByRole('region', { name: STATEMENT }).getByRole('link', { name: 'All work', exact: true });
+    await (isMobile ? all.tap() : all.click());
+    await expect(page).toHaveURL(/\/projects$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work');
   });
 });

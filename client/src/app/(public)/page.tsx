@@ -9,7 +9,7 @@ import ProjectShowcase from '@/components/work/ProjectShowcase';
 import DashboardPoster from '@/components/saas/DashboardPoster';
 import OpenChatButton from '@/components/chat/OpenChatButton';
 import JsonLdScript from '@/components/site/JsonLd';
-import HeroSystem from '@/components/home/HeroSystem';
+import Hero from '@/components/home/Hero';
 import RevealWords from '@/components/ui/RevealWords';
 import { LIVE_SYSTEMS } from '@/lib/systems';
 import type { Project } from '@/types/project';
@@ -87,7 +87,7 @@ function Systems({ id }: { id: string }) {
             </h2>
             <p className="mt-5 max-w-[28rem] text-muted-foreground">Two live products, built end to end.</p>
           </div>
-          <DashboardPoster className="reveal lg:col-span-7" />
+          <DashboardPoster className="lg:col-span-7" />
         </div>
 
         <ul className="mt-16 grid gap-px border-y border-border bg-border lg:mt-24 lg:grid-cols-2">
@@ -211,7 +211,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd />
-      <HeroSystem />
+      <Hero />
       {hasProjects && <SelectedWork projects={projects} />}
       <Systems id={hasProjects ? 'systems' : 'work'} />
       <About />

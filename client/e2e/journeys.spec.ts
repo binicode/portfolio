@@ -2,12 +2,24 @@ import { expect, test, type Page } from '@playwright/test';
 import { collectPageErrors } from './support';
 
 // The journeys a visitor takes, against the fixture API
-// (e2e/mock-api/server.mjs). Reduced motion keeps the hero static,
-// so links and buttons are where a reader expects them.
+// (e2e/mock-api/server.mjs), with reduced motion on.
 test.use({ reducedMotion: 'reduce' });
 
 const assistant = (page: Page) => page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
-const hero = (page: Page) => page.getByRole('region', { name: 'Your product, built to hold up.' });
+
+// The planner opens from the header on wider screens and from the menu on phones.
+// Returns the button that opened it.
+async function openPlanner(page: Page, isMobile: boolean) {
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Menu' }).tap();
+    const plan = page.locator('#site-menu').getByRole('button', { name: 'Plan your project' });
+    await plan.tap();
+    return plan;
+  }
+  const plan = page.getByRole('banner').getByRole('button', { name: 'Plan your project' });
+  await plan.click();
+  return plan;
+}
 
 test.describe('navigation', () => {
   test('desktop: the header reaches every section and marks the current page', async ({ page, isMobile }) => {
@@ -46,11 +58,10 @@ test.describe('navigation', () => {
   });
 });
 
-test('the planner runs from the first question to a brief', async ({ page }) => {
+test('the planner runs from the first question to a brief', async ({ page, isMobile }) => {
   const errors = collectPageErrors(page);
   await page.goto('/');
-  const plan = hero(page).getByRole('button', { name: 'Plan your project' });
-  await plan.click();
+  const plan = await openPlanner(page, isMobile);
 
   const dialog = assistant(page);
   await expect(dialog).toBeVisible();
@@ -74,10 +85,11 @@ test('the planner runs from the first question to a brief', async ({ page }) => 
   await expect(dialog.getByText('A test project from the end-to-end suite.')).toBeVisible();
   await expect(dialog.getByRole('link', { name: /Copy brief and message me/ })).toBeVisible();
 
-  // Escape closes the panel and returns focus to the button that opened it.
+  // Escape closes the panel and returns focus to the button that opened it
+  // (on phones that button sits in the menu, which is a separate check).
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await expect(plan).toBeFocused();
+  if (!isMobile) await expect(plan).toBeFocused();
   expect(errors).toEqual([]);
 });
 

@@ -1,5 +1,10 @@
 # Design system
 
+> **Out of date (2026-12-02).** The Phase 5 redesign replaced the colours,
+> typeface, surfaces and motion described below. The current system is in
+> `docs/rebuild/phase-5-design-system.md`; this file is rewritten when the
+> redesign closes (Phase 5 step 13). Until then, read it only for history.
+
 The source of truth for the frontend's visual language. Tokens live in
 `src/app/globals.css`; this file explains the decisions behind them.
 

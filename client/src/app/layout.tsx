@@ -4,28 +4,18 @@ import { clientEnv } from '@/lib/config';
 import { indexingAllowed } from '@/lib/indexing';
 import { OG_IMAGE, pageOpenGraph } from '@/lib/open-graph';
 import { site } from '@/lib/site';
+import { THEME_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
-// Two self-hosted subsets (OFL, licences in ./fonts), regenerated with
-// `npm run fonts:subset` (scripts/subset-fonts.mjs):
-// - Inter Tight: tight grotesk for headings and body. Latin, weight 400–600. ~27 KB.
-// - Geist Mono: uppercase micro labels and coordinates. ASCII, weight 400–500. ~9 KB.
+// One self-hosted family (OFL, licence in ./fonts), regenerated with
+// `npm run fonts:subset` (scripts/subset-fonts.mjs): Overpass, Latin,
+// weight 400–800, about 27 KB. Code uses the system monospace.
 const sans = localFont({
-  src: './fonts/inter-tight-latin-wght400-600.woff2',
+  src: './fonts/overpass-latin-wght400-800.woff2',
   variable: '--font-sans-face',
-  weight: '400 600',
+  weight: '400 800',
   display: 'swap',
   adjustFontFallback: 'Arial',
-});
-
-const mono = localFont({
-  src: './fonts/geist-mono-ascii-wght400-500.woff2',
-  variable: '--font-mono-face',
-  weight: '400 500',
-  display: 'swap',
-  // Labels are small and below the headline; no need to compete with it.
-  preload: false,
-  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -55,9 +45,14 @@ export const metadata: Metadata = {
   },
 };
 
+// The browser's own colours follow the device's theme, like the page does
+// until the visitor overrides it (lib/theme.ts).
 export const viewport: Viewport = {
-  themeColor: '#032c2c',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#111214' },
+  ],
+  colorScheme: 'light dark',
 };
 
 export default function RootLayout({
@@ -66,7 +61,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    // The theme script may set data-theme before React hydrates, so React
+    // accepts the DOM's attributes on <html>.
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );
