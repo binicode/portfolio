@@ -29,8 +29,7 @@ export default function Hero() {
           alt=""
           fill
           sizes="(min-width: 768px) 66vw, 100vw"
-          loading="eager"
-          fetchPriority="high"
+          preload
           className="fade-bottom object-cover object-[35%_center]"
         />
       </div>

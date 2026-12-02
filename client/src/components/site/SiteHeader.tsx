@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Sparkles } from 'lucide-react';
 import { site } from '@/lib/site';
 import OpenChatButton from '@/components/chat/OpenChatButton';
-import { ASSISTANT_ENTRY_ID } from '@/components/chat/load-panel';
+import { ASSISTANT_ENTRY_ID } from '@/components/chat/chat-events';
 import LogoMark from './LogoMark';
 import { DesktopNav, PhoneMenu } from './SiteNav';
 

@@ -1,8 +1,8 @@
 'use client';
 
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { OPEN_CHAT_EVENT, type AssistantMode, type OpenChatDetail } from './chat-events';
-import { ASSISTANT_ENTRY_ID, loadPanel } from './load-panel';
+import { ASSISTANT_ENTRY_ID, OPEN_CHAT_EVENT, type AssistantMode, type OpenChatDetail } from './chat-events';
+import { loadPanel } from './load-panel';
 
 const ChatPanel = lazy(loadPanel);
 
