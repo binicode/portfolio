@@ -19,6 +19,23 @@ test.describe('the hero leads to the live products', () => {
     await expect(hero.getByRole('link', { name: /^Creator Dashboard/ })).toBeInViewport({ ratio: 1 });
   });
 
+  test('each row is announced as words: name, description, action', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.getByRole('region', { name: STATEMENT });
+    await expect(
+      hero.getByRole('link', {
+        name: 'Creator Dashboard A subscription SaaS: sign-up, Stripe billing and a live data dashboard. Try it',
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      hero.getByRole('button', {
+        name: 'AI knowledge assistant Answers questions about my work from my own notes, and shows its sources. Ask it',
+        exact: true,
+      }),
+    ).toBeVisible();
+  });
+
   test('"Creator Dashboard" opens the SaaS page', async ({ page, isMobile }) => {
     await page.goto('/');
     const dashboard = page.getByRole('region', { name: STATEMENT }).getByRole('link', { name: /^Creator Dashboard/ });
