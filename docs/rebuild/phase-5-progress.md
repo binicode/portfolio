@@ -115,3 +115,49 @@ Two budgets are not met yet, both for known reasons that later steps remove: the
 | Commerce | No commerce or Shopify project anywhere on the home page (a test checks it). The work index lists whatever case studies the API publishes |
 | SEO | Title "Biniyam Abera \| Freelance full-stack and AI engineer"; Person JSON-LD with location, wider `knowsAbout` and the two certificates; new Open Graph image in the new look; `llms.txt` updated. Indexing stays off until launch |
 | Tests | `home.spec.ts` rewritten (h1, section order, the hero's main action on the first screen, each project and capability, no commerce project); journeys use "Talk to my AI" and the contact planner, and check focus return; axe runs once per page (one theme); QA journeys updated; new `config.test.ts` for the contact address |
+
+### Verification
+
+Local production build (`next build`, `next start`) against the mock API, 2026-12-02, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass (3 new for the contact address) |
+| e2e, full suite, desktop and Pixel 7 | 110 passed, 12 skipped (the desktop-only and phone-only splits). After the last fixes: home, journeys, axe and pages 103 passed, 5 skipped; then home, pages and journeys 77 passed |
+| axe, 12 pages, desktop and phone | No serious or critical violations |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px | None; no console errors |
+| Screenshots reviewed at each width | Fixed after review: the contact pill clipped at 320px (the label now wraps inside it), "AI / engineer" splitting in the hero label, the second project title wrapping (the arrow moved beside the description), the capability tiles cramped at 1024px (2 × 2 until 1280px), the About link centred and wrapped at 768px (text column widened), the footer bar squeezed at 768px (row from 1024px) |
+| Keyboard | Skip link, name, Work, About, Contact, "Talk to my AI", then the page; the assistant keeps focus inside while open and returns it to the opener (tests) |
+| Contrast | Every pair passes (table in `phase-5-design-system.md`) |
+
+**Lighthouse 13.6.0**, `http://localhost:3100/`, 3 runs each (local HTTP/1.1, so indicative only):
+
+| Form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile, simulated throttling (median) | 95 | 0.9 s | 2.9 s | 80 ms | 0 | 100 | 100 | 69 |
+| Mobile, applied (devtools) throttling, 2 runs | 96, 98 | 1.7 to 1.8 s | 1.8 s | 130 to 170 ms | 0 | | | |
+| Desktop (median) | 100 | 0.3 s | 0.6 s | 0 ms | 0 | 100 | 100 | 69 |
+| `/projects`, `/saas`, mobile | 100 | 0.9 s | 0.9 s | 50 to 70 ms | 0 | 100 | 100 | 66 |
+
+SEO is only `is-crawlable`: the deliberate pre-launch `noindex`. The hero image is now the mobile LCP element (in step 1 it was text). Lighthouse's simulation puts it at 2.9 s because it models every request sharing a slow HTTP/1.1 link with the page's JavaScript; with the same throttling applied for real, the image paints at 1.8 s. Preloading it (Next.js `preload`) did not move the simulated figure. The real number comes from the Deploy Preview (HTTP/2) and then field data.
+
+**Bytes per page** (gzip, measured from the loaded page):
+
+| Page | HTML | JavaScript | CSS | Fonts |
+| --- | --- | --- | --- | --- |
+| Home | 14.2 KB (step 1: 23.9) | 143.7 KB (step 1: 140.1; budget 141) | 14.7 KB (budget 14) | 23.9 KB (step 1: 27.1) |
+| `/projects` | 14.6 KB | 143.7 KB | 14.7 KB | 23.9 KB |
+| `/saas` | 21.4 KB | 154.8 KB | 14.7 KB | 23.9 KB |
+| `/saas/login` | 6.0 KB | 158.3 KB | 14.7 KB | 23.9 KB |
+
+- **JavaScript:** the first measurement was 155.6 KB: the header (a Server Component) imported a constant from the module holding the panel's dynamic import, which made the whole assistant panel load on every page. Fixed by moving the constant to `chat-events.ts`. The remaining +3.6 KB over step 1 is next/image's client component, now on every page through the contact image. Over the budget by 2.7 KB.
+- **CSS** is 0.7 KB over: the step 1 utilities for pages not yet rebuilt are still in the stylesheet.
+
+### Open points
+
+- **`NEXT_PUBLIC_CONTACT_EMAIL`:** the footer's Email link appears only once the user sets it in Netlify (the address must not go in the public repository).
+- **Removed from the home page** by the requested structure: the GitHub activity list and "Try before you hire". `lib/github-activity.ts` and the sample dashboard remain for other pages or a return.
+- Pages not yet rebuilt (work index, case study, SaaS, auth, legal) use the new colours and font through the legacy aliases; their layouts follow in their own steps.
+- `client/DESIGN-SYSTEM.md` still describes the earlier identity; `phase-5-design-system.md` wins.
+

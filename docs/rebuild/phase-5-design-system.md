@@ -101,7 +101,7 @@ Text over the photographs (hero, contact) sits on a gradient of the page colour,
 | `buttonClasses` | `primary` aqua fill; `secondary` aqua outline (55%), brighter on hover; `ghost`; `danger`. Pills, semibold | "View all projects", the SaaS and admin screens |
 | Text links with an arrow | Semibold, the arrow in aqua | "Explore my work", "Ask my AI about my background", "Or message me on LinkedIn" |
 
-**The assistant is the main action.** Every way into it is an `OpenChatButton` (`requestOpenChat`): the header, the hero, the About link, the AI project card, the four capability tiles (each places a question in the message box) and the contact planner. The floating launcher button is removed: the header's button is always on screen. `ChatLauncher` still hosts the lazily loaded panel, and returns focus to the button that opened it, or to the header's button when that one is gone. Hover or focus on any of these buttons starts loading the panel.
+**The assistant is the main action.** Every way into it is an `OpenChatButton` (`requestOpenChat`): the header, the hero, the About link, the AI project card, the four capability tiles (each places a question in the message box) and the contact planner. The floating launcher button is removed: the header's button is always on screen. `ChatLauncher` still hosts the lazily loaded panel, and returns focus to the button that opened it, or to the header's button when that one is gone. Hover or focus on any of these buttons starts loading the panel. `load-panel.ts` (the panel's dynamic import) may only be imported by Client Components: when the server-rendered header imported a constant from it, the panel's chunk became a client reference of every page and loaded up front (+11.9 KB); shared constants live in `chat-events.ts`.
 
 ## 6. Motion
 
@@ -112,7 +112,7 @@ Text over the photographs (hero, contact) sits on a gradient of the page colour,
 
 - The 3D architectural visuals (`client/src/assets/visuals/`: hero sculpture, About building, contact roof) are original renders made for this site with three.js in a scratch folder (the library is not a site dependency), saved as WebP. They are decorative (`alt=""`).
 - The project cards show real screenshots of the two products running on the site, with descriptive alt text.
-- The hero image loads eagerly with `fetchPriority="high"`; the rest load lazily.
+- The hero image is the LCP element at every width, so it is preloaded (`preload`, a `<link>` in the head); the rest load lazily.
 
 ## 8. Components
 
