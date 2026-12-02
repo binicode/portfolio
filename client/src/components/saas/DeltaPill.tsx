@@ -4,7 +4,7 @@ import { formatChange } from './insights';
 const TREND = {
   up: { pill: 'bg-success/12 text-success', word: 'up' },
   down: { pill: 'bg-destructive/12 text-destructive', word: 'down' },
-  flat: { pill: 'bg-muted text-muted-foreground', word: 'unchanged' },
+  flat: { pill: 'bg-subtle text-muted-foreground', word: 'unchanged' },
 } as const;
 
 /**
@@ -18,7 +18,7 @@ export default function DeltaPill({ change, context }: { change: number; context
   return (
     <span
       title={`${delta.text} vs ${context}`}
-      className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-micro font-medium tabular-nums ${style.pill}`}
+      className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-micro font-medium tabular-nums ${style.pill}`}
     >
       {delta.trend !== 'flat' && (
         <Triangle aria-hidden="true" strokeWidth={0} className={`size-2 fill-current ${delta.trend === 'down' ? 'rotate-180' : ''}`} />

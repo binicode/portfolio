@@ -20,7 +20,7 @@ export default function SaasNav({ email, subscriptionStatus }: SaasNavProps) {
       <DashboardNavLinks items={LINKS} variant="bar" />
 
       <div className="flex min-w-0 items-center gap-3">
-        <Badge variant={subscriptionStatus === 'active' ? 'success' : 'muted'}>
+        <Badge variant={subscriptionStatus === 'active' ? 'signal' : 'muted'}>
           {subscriptionStatus === 'active' ? 'Pro' : 'Free'}
         </Badge>
         <span className="max-w-[12rem] truncate text-sm text-muted-foreground" title={email}>

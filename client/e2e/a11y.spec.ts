@@ -43,6 +43,28 @@ for (const path of pages) {
   });
 }
 
+test('axe: the signed-in dashboard (before subscribing) and settings', async ({ page }) => {
+  // An account through the fixture API: register, then confirm with the
+  // emailed token and the same password, which sets the session cookie.
+  const api = `http://localhost:${process.env.E2E_API_PORT ?? 4100}`;
+  const email = `axe-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
+  const password = 'fixture-password-1';
+  expect((await page.request.post(`${api}/api/saas/auth/register`, { data: { email, password } })).ok()).toBe(true);
+  const link = await page.request.get(`${api}/__test/last-link?email=${encodeURIComponent(email)}&kind=verify`);
+  const { token } = (await link.json()) as { token: string };
+  expect((await page.request.post(`${api}/api/saas/auth/verify-email`, { data: { token, password } })).ok()).toBe(true);
+
+  for (const path of ['/saas/dashboard', '/saas/dashboard/settings']) {
+    await page.goto(path);
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await page.waitForLoadState('networkidle');
+    const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    expect(
+      results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${path}: ${v.id}`),
+    ).toEqual([]);
+  }
+});
+
 test('the assistant panel passes axe when open', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' }).click();

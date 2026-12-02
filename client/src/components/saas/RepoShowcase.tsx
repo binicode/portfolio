@@ -24,7 +24,7 @@ function Arrow({ show }: { show: boolean }) {
     <ArrowUpRight
       aria-hidden="true"
       strokeWidth={2}
-      className="size-3.5 shrink-0 translate-y-0.5 text-muted-foreground opacity-0 transition duration-200 ease-out group-hover:translate-y-0 group-hover:text-signal-bright group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+      className="size-3.5 shrink-0 translate-y-0.5 text-muted-foreground opacity-0 transition duration-200 ease-out group-hover:translate-y-0 group-hover:text-primary-hover group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
     />
   );
 }
@@ -71,7 +71,7 @@ export default function RepoShowcase({ stats, links, className = '' }: { stats: 
   const githubProblem = sourceProblem('github', stats.sources.github);
 
   return (
-    <section id="repositories" aria-labelledby="repos-title" className={`dash-card @container min-w-0 scroll-mt-6 rounded-xl border border-border bg-card p-4 sm:p-5 ${className}`}>
+    <section id="repositories" aria-labelledby="repos-title" className={`dash-card @container min-w-0 scroll-mt-6 rounded-panel border border-border bg-surface p-4 sm:p-5 ${className}`}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
         <div>
           <h2 id="repos-title" className="text-body-lg font-medium">
@@ -122,13 +122,13 @@ export default function RepoShowcase({ stats, links, className = '' }: { stats: 
               className="repo-feature grid gap-4 rounded-lg p-4 @lg:grid-cols-[minmax(0,1fr)_auto] @lg:items-end sm:p-5"
             >
               <div className="min-w-0">
-                <p className="text-xs font-medium text-signal-bright">Most starred</p>
+                <p className="text-xs font-medium text-primary-hover">Most starred</p>
                 <p className="mt-1 flex items-center gap-2">
                   <span className="truncate text-lg font-medium tracking-[-0.01em]">{feature.name}</span>
                   <Arrow show={links} />
                 </p>
                 {feature.description && <p className="mt-1 line-clamp-2 max-w-[42rem] text-sm text-muted-foreground">{feature.description}</p>}
-                <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-micro text-muted-foreground tabular-nums">
+                <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-muted-foreground tabular-nums">
                   <Meta repo={feature} stars={false} />
                   {feature.pushedAt && <span>pushed {formatTimeAgo(feature.pushedAt, now)}</span>}
                 </p>
@@ -140,7 +140,7 @@ export default function RepoShowcase({ stats, links, className = '' }: { stats: 
                 </p>
                 <p className="mt-1.5 text-xs text-muted-foreground">{Math.round(share * 100)}% of all your stars</p>
                 <span aria-hidden="true" className="mt-2 block h-1 w-36 overflow-hidden rounded-full bg-foreground/10 @lg:ml-auto">
-                  <span className="block h-full rounded-full bg-signal" style={{ width: `${Math.max(2, Math.round(share * 100))}%` }} />
+                  <span className="block h-full rounded-full bg-primary" style={{ width: `${Math.max(2, Math.round(share * 100))}%` }} />
                 </span>
               </div>
             </Tile>
@@ -155,7 +155,7 @@ export default function RepoShowcase({ stats, links, className = '' }: { stats: 
                   <Arrow show={links} />
                 </p>
                 {repo.description && <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted-foreground">{repo.description}</p>}
-                <p className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 font-mono text-micro text-muted-foreground tabular-nums">
+                <p className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-micro text-muted-foreground tabular-nums">
                   <Meta repo={repo} />
                 </p>
               </Tile>

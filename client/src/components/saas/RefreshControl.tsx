@@ -61,7 +61,7 @@ export default function RefreshControl({ fetchedAt }: { fetchedAt: string }) {
         type="button"
         onClick={refresh}
         disabled={refreshing}
-        className="label inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-foreground transition-colors duration-150 hover:border-foreground/40 disabled:cursor-progress disabled:opacity-60"
+        className="label inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3.5 text-foreground transition-colors duration-150 hover:border-foreground/40 disabled:cursor-progress disabled:opacity-60"
       >
         <RefreshCw aria-hidden="true" className={`size-3.5 ${refreshing ? 'motion-safe:animate-spin' : ''}`} strokeWidth={2} />
         Refresh

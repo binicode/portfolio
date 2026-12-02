@@ -196,6 +196,34 @@ test('sign up, confirm the email, log out, log back in', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Unlock your dashboard');
 });
 
+test('before subscribing: the sample dashboard leads to settings, not sign-up, and settings names its panels', async ({ page, isMobile }) => {
+  const email = newEmail();
+  await signUp(page, email, 'fixture-password-1');
+  await confirmEmail(page, email, 'fixture-password-1');
+
+  await expect(page.getByRole('button', { name: 'Continue to checkout' })).toBeVisible();
+  if (!isMobile) {
+    // Coming back to the dashboard, the first Tab offers a way past the sidebar.
+    await page.goto('/saas/dashboard');
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+  }
+  const sample = page.locator('#demo');
+  await expect(sample).toContainText('Sample data');
+  await expect(sample.getByRole('link', { name: 'Try it with your accounts' })).toHaveCount(0);
+  const choose = sample.getByRole('link', { name: 'Choose what to track' });
+  await choose.scrollIntoViewIfNeeded();
+  await (isMobile ? choose.tap() : choose.click());
+  await expect(page).toHaveURL(/\/saas\/dashboard\/settings$/);
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
+  // No billing account before the first checkout, so no Billing panel.
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Sources', 'Delete account']);
+  await expect(page.getByRole('region', { name: 'Sources' }).getByLabel('GitHub username')).toBeVisible();
+});
+
 test('a signed-in customer coming back from another site, as from Stripe, is still signed in', async ({ page }) => {
   // Stripe's Checkout and billing portal send customers back with a link
   // from their own site. A data: page is another site to the browser too.

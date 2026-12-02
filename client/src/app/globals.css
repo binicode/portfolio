@@ -511,7 +511,10 @@ body:has(#hero-title) .home-index {
     bottom: calc(100% + 0.5rem);
     z-index: 10;
     width: max-content;
-    max-width: 15rem;
+    /* A tip grows from its slot toward the chart's middle, so it has at
+       least half the chart; on phones that is under 15rem, and a wider tip
+       ran past the screen's edge (a sideways scroll on the live dashboard). */
+    max-width: min(15rem, calc(50vw - 1.5rem));
     padding: 0.4rem 0.6rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-xs);

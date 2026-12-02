@@ -31,7 +31,7 @@ export default function DashboardNavLinks({ items, variant }: { items: Dashboard
                 className={
                   variant === 'sidebar'
                     ? `side-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-body-sm ${
-                        active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+                        active ? 'bg-subtle text-foreground' : 'text-muted-foreground hover:bg-subtle/60 hover:text-foreground'
                       }`
                     : `label relative inline-block py-2 transition-colors duration-150 ${
                         active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -39,12 +39,12 @@ export default function DashboardNavLinks({ items, variant }: { items: Dashboard
                 }
               >
                 {variant === 'sidebar' && item.icon && (
-                  <span aria-hidden="true" className={active ? 'text-signal' : ''}>
+                  <span aria-hidden="true" className={active ? 'text-primary' : ''}>
                     {item.icon}
                   </span>
                 )}
                 {item.label}
-                {variant === 'bar' && active && <span aria-hidden="true" className="absolute inset-x-0 bottom-0.5 h-px bg-signal" />}
+                {variant === 'bar' && active && <span aria-hidden="true" className="absolute inset-x-0 bottom-0.5 h-px bg-primary" />}
               </Link>
             </li>
           );

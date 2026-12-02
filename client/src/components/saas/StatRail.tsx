@@ -17,9 +17,9 @@ const STATUS_FILL: Record<RepoStatusKey, string> = {
 
 function Cell({ icon, label, value, title, children, className = '' }: { icon: ReactNode; label: string; value: ReactNode; title?: string; children?: ReactNode; className?: string }) {
   return (
-    <div className={`flex min-w-0 flex-col bg-card px-4 py-3.5 sm:px-5 sm:py-4 ${className}`}>
+    <div className={`flex min-w-0 flex-col bg-surface px-4 py-3.5 sm:px-5 sm:py-4 ${className}`}>
       <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <span aria-hidden="true" className="text-signal">
+        <span aria-hidden="true" className="text-primary">
           {icon}
         </span>
         {label}
@@ -52,7 +52,7 @@ export default function StatRail({ stats }: { stats: AggregatorStats }) {
       <h2 id="rail-title" className="sr-only">
         Audience
       </h2>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border @md:grid-cols-3 @3xl:grid-cols-5">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-border bg-border @md:grid-cols-3 @3xl:grid-cols-5">
         <Cell icon={<Star className={ICON} strokeWidth={2} />} label="GitHub stars" value={github ? formatFigure(github.totalStars) : dash} title={github ? formatCount(github.totalStars) : undefined}>
           {github ? `on ${formatCount(github.publicRepos)} public repositories` : noGithub}
         </Cell>

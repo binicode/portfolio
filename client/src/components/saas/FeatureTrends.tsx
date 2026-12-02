@@ -62,15 +62,15 @@ function Feature({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`dash-card flex min-w-0 scroll-mt-6 flex-col rounded-xl border border-border bg-card p-4 sm:p-5 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`dash-card flex min-w-0 scroll-mt-6 flex-col rounded-panel border border-border bg-surface p-4 sm:p-5 ${className}`}>
       <div className="flex items-center justify-between gap-3">
         <h2 id={`${id}-title`} className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
-          <span aria-hidden="true" className="text-signal">
+          <span aria-hidden="true" className="text-primary">
             {icon}
           </span>
           <span className="min-w-0">{source}</span>
         </h2>
-        {range && <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">{range}</span>}
+        {range && <span className="shrink-0 rounded-md bg-subtle px-2 py-0.5 text-xs text-muted-foreground">{range}</span>}
       </div>
       {figure && <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">{figure}</div>}
       <div className="mt-5 flex-1">{children}</div>

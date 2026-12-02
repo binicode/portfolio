@@ -29,10 +29,13 @@ export default function DashboardBody({
   stats,
   account,
   variant = 'live',
+  demoCta = { href: '/saas/signup', label: 'Try it with your accounts' },
 }: {
   stats: AggregatorStats;
   account: DashboardAccount;
   variant?: DashboardVariant;
+  /** The account card's way in on the demo: sign-up for visitors; a signed-in reader is sent elsewhere. */
+  demoCta?: { href: string; label: string };
 }) {
   const live = variant === 'live';
 
@@ -48,7 +51,7 @@ export default function DashboardBody({
           <AccountCard
             account={account}
             stats={stats}
-            cta={live ? { href: '/saas/dashboard/settings', label: 'Manage sources' } : { href: '/saas/signup', label: 'Try it with your accounts' }}
+            cta={live ? { href: '/saas/dashboard/settings', label: 'Manage sources' } : demoCta}
           />
           <ActivityFeed stats={stats} limit={5} links={live} />
         </div>
