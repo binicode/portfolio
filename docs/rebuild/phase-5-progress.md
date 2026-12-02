@@ -209,3 +209,49 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The first product screens
 ### Open points
 
 - The case-study cards were checked with the two fixtures only; the real list depends on what the user publishes.
+
+## Step 6: case study, `/projects/[slug]` (2026-12-02)
+
+**Status:** built and verified locally on `rebuild/phase-5-handover`.
+**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the approved identity. No case study is published yet, so the page was built and checked with the e2e fixtures and, for the reading layout, a longer sample write-up in a scratch copy of the mock API (never in the repository).
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Header | Runs under the translucent site header on the lit ground, like the work index: "All work", the eyebrow "Case study / year", the title (light h1), the summary, **"Ask my AI how it was built"** as the main action (it places the question in the message box), "Live site" and "Source code", and the architecture map on the right from 1024px |
+| Write-up | 18–20px reading text in ivory at 85%, the first paragraph larger and full ivory, section heads semibold at 1.35 times the reading size, aqua list markers, a measure under 70 characters; a write-up that opens with a heading starts at the top of the column |
+| Planner | "Need something like this?" is one glass panel with **"Plan a similar project"** (the planner opens with the type chosen from the project's stack). It comes after the write-up, and from 1280px sits sticky on the left. It used to be rendered twice (one copy hidden per width); now once. "Ask how it was built" moved to the header, so the panel has one action |
+| Removed | The Year, Built with and Links list beside the write-up: the year is in the eyebrow, the stack in the map (which has a text description for screen readers) and the links in the header |
+| Next case study | A glass card with the next title and an arrow pointing on, not out (it is an internal link) |
+| SEO | Unchanged: per-page title, description, canonical, `article` Open Graph, `CreativeWork` JSON-LD |
+| Tests | New `e2e/case-study.spec.ts` (6 tests × 2 devices): title, eyebrow, write-up headings and list, the map; "All work"; the AI action fills the message box; external links open safely in a new tab; "Plan a similar project" opens the planner with the type chosen; "Next case study" moves on |
+
+### Verification
+
+Local production build against the mock API, 2026-12-02, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | Case study and work specs: 26 passed |
+| axe (both fixtures' pages in the suite) | No serious or critical violations |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px | None; no console errors |
+| Screenshots reviewed at each width | Fixed after review: the sticky planner panel too narrow at 1024 to 1440px (its button label wrapped; the panel now sits beside the write-up only from 1280px, four columns wide), and a gap above a write-up that opens with a heading |
+| Keyboard | Skip link, header, "All work", "Ask my AI how it was built", "Live site", "Source code", "Plan a similar project", "Next case study", then the footer; every stop has a 2px ring |
+
+**Lighthouse 13.6.0**, `http://localhost:3100/projects/fixture-storefront` (local HTTP/1.1, indicative only):
+
+| Form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile, simulated throttling | 99 | 0.9 s | 0.9 s | 100 ms | 0 | 100 | 100 | 66 |
+| Desktop | 100 | 0.2 s | 0.2 s | 0 ms | 0 | 100 | 100 | 66 |
+
+SEO is only `is-crawlable` (the pre-launch `noindex`). The page has no image, so the LCP element is text.
+
+**Bytes** (gzip): HTML 13.1 KB, JavaScript 143.7 KB (budget 141, see the home entry), CSS 14.7 KB, fonts 23.9 KB.
+
+### Open points
+
+- The reading layout was judged with sample text; the first real case study published through the admin is the real check.
