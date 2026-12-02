@@ -188,7 +188,7 @@ Local production build against the mock API, 2026-12-02, Chromium from Playwrigh
 | --- | --- |
 | Lint, `tsc --noEmit` | Clean |
 | Unit tests | 44 of 44 pass |
-| e2e, full suite, desktop and Pixel 7 | Work, home and pages specs: 66 passed |
+| e2e, full suite, desktop and Pixel 7 | 124 passed, 12 skipped (the desktop-only and phone-only splits); 14 of them new for this page |
 | axe (`/projects` in the suite) | No serious or critical violations |
 | Horizontal overflow at 320, 375, 768, 1024, 1440px | None; no console errors |
 | Screenshots reviewed at each width | Fixed after review: a lone case-study card a third wide on desktop (now every card is wide when there are one or two) |
