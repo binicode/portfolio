@@ -204,6 +204,10 @@ Render sets `PORT` itself.
    - **Events:** `checkout.session.completed`,
      `customer.subscription.created`, `customer.subscription.updated`,
      `customer.subscription.deleted`.
+     Pick these exact names: the `subscription_schedule.*` events look alike
+     but aren't sent for ordinary subscriptions, and without
+     `customer.subscription.deleted` a cancelled customer keeps access.
+     After saving, check the destination's event list once more.
    - The endpoint's signing secret is `STRIPE_WEBHOOK_SECRET`.
 3. **Customer portal settings** (`dashboard.stripe.com/settings/billing/portal`,
    in the sandbox): allow updating payment methods, viewing invoices and
