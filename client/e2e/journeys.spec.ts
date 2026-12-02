@@ -144,6 +144,21 @@ test('sign up, confirm the email, log out, log back in', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Unlock your dashboard');
 });
 
+test('a signed-in customer coming back from another site, as from Stripe, is still signed in', async ({ page }) => {
+  // Stripe's Checkout and billing portal send customers back with a link
+  // from their own site. A data: page is another site to the browser too.
+  const email = newEmail();
+  const password = 'fixture-password-1';
+  await signUp(page, email, password);
+  await confirmEmail(page, email, password);
+
+  const dashboard = new URL('/saas/dashboard', page.url()).toString();
+  await page.goto(`data:text/html,<a href="${dashboard}">Back to the site</a>`);
+  await page.getByRole('link', { name: 'Back to the site' }).click();
+  await expect(page).toHaveURL(/\/saas\/dashboard$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Unlock your dashboard');
+});
+
 test('an unconfirmed account can’t log in, and confirming needs its password', async ({ page }) => {
   const email = newEmail();
   await signUp(page, email, 'fixture-password-1');

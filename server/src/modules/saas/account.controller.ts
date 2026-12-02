@@ -33,7 +33,7 @@ export const deleteAccount = async (req: Request, res: Response) => {
 
   res.clearCookie(
     SAAS_AUTH_COOKIE_NAME,
-    clearSessionCookieOptions({ production: env.NODE_ENV === 'production', domain: env.COOKIE_DOMAIN }),
+    clearSessionCookieOptions({ kind: 'customer', production: env.NODE_ENV === 'production', domain: env.COOKIE_DOMAIN }),
   );
   res.status(200).json({ success: true });
 };

@@ -111,6 +111,8 @@ test('new customer signs up, signs out and signs back in', async ({ page, media,
   const session = cookies.find((cookie) => cookie.name === 'saas_token');
   diag.note('sessionCookie', session && { httpOnly: session.httpOnly, sameSite: session.sameSite, secure: session.secure });
   expect(session?.httpOnly).toBe(true);
+  // Lax, so a customer coming back from Stripe is still signed in (the admin's stays Strict).
+  expect(session?.sameSite).toBe('Lax');
   expect(await page.evaluate(() => document.cookie)).not.toContain('saas_token');
 
   // The same address again is refused with a readable message.

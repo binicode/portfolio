@@ -17,7 +17,7 @@ import type { AuthResult } from './saas.types.js';
 import { clearSessionCookieOptions, sessionCookieOptions } from '../../core/config/session-cookie.js';
 import { errorFields, log } from '../../core/logger.js';
 
-const cookieSettings = () => ({ production: env.NODE_ENV === 'production', domain: env.COOKIE_DOMAIN });
+const cookieSettings = () => ({ kind: 'customer' as const, production: env.NODE_ENV === 'production', domain: env.COOKIE_DOMAIN });
 
 const emailSchema = z.email({ error: 'Enter a valid email address.' });
 // bcrypt reads the first 72 bytes; the upper limit keeps hashing cheap.
