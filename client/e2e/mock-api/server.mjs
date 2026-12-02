@@ -42,7 +42,7 @@ function redeemLink(token, kind) {
 
 const LINK_INVALID = 'This link has expired or was already used.';
 const LOGIN_REFUSED = 'Invalid email or password. Just signed up? Confirm your email first.';
-const CLEAR_COOKIE = { 'Set-Cookie': `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0` };
+const CLEAR_COOKIE = { 'Set-Cookie': `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0` };
 
 function cors(req, res) {
   const origin = req.headers.origin;
@@ -98,7 +98,7 @@ function signIn(email) {
   const id = randomUUID();
   sessions.set(id, email);
   // Same attributes as the real API in development (secure only in production).
-  return { 'Set-Cookie': `${SESSION_COOKIE}=${id}; Path=/; HttpOnly; SameSite=Strict; Max-Age=604800` };
+  return { 'Set-Cookie': `${SESSION_COOKIE}=${id}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800` };
 }
 
 /** Returns [status, body] for a GET path. */
