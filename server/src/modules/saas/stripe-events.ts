@@ -98,6 +98,15 @@ export interface WebhookStore {
 
 export type WebhookOutcome = 'applied' | 'skipped' | 'ignored' | 'duplicate';
 
+/**
+ * What the API logs for each webhook: the event id (to find it in Stripe's
+ * dashboard), its type and what it did. Nothing about the customer, their
+ * subscription or the payment.
+ */
+export function webhookLogFields(event: Pick<Stripe.Event, 'id' | 'type'>, outcome: WebhookOutcome) {
+  return { event: event.id, type: event.type, outcome };
+}
+
 export async function handleStripeEvent(event: Stripe.Event, store: WebhookStore): Promise<WebhookOutcome> {
   if (!(await store.claim(event.id))) return 'duplicate';
   try {

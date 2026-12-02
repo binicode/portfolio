@@ -3,7 +3,8 @@ import { Schema, model } from 'mongoose';
 import { AppError } from '../../core/middleware/errorHandler.js';
 import { verifyWebhookSignature } from './stripe.service.js';
 import { SaasUserModel } from './saas-user.model.js';
-import { handleStripeEvent, subscriptionUpdateFilter, type WebhookStore } from './stripe-events.js';
+import { handleStripeEvent, subscriptionUpdateFilter, webhookLogFields, type WebhookStore } from './stripe-events.js';
+import { log } from '../../core/logger.js';
 
 /**
  * Event ids already processed. Stripe retries a delivery for up to three
@@ -59,6 +60,7 @@ export const postStripeWebhook = async (req: Request, res: Response) => {
 
   const event = verifyWebhookSignature(req.body as Buffer, signature);
   const outcome = await handleStripeEvent(event, mongoStore);
+  log.info('Stripe webhook', webhookLogFields(event, outcome));
 
   res.status(200).json({ received: true, outcome });
 };
