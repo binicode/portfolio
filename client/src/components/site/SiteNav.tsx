@@ -4,7 +4,6 @@ import { useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { primaryNav } from '@/lib/site';
-import ThemeSwitch from './ThemeSwitch';
 
 function isActive(pathname: string, href: string): boolean {
   if (href.includes('#')) return false;
@@ -26,20 +25,20 @@ function NavLink({ href, ...rest }: NavLinkProps) {
   return href.startsWith('#') ? <a href={href} {...rest} /> : <Link href={href} {...rest} />;
 }
 
-// The current page is marked by the path line under it; any other link
-// gets the same line on hover.
-const CURRENT = 'underline decoration-path decoration-2';
-const HOVER = 'hover:underline hover:decoration-path hover:decoration-2';
+// The current page is marked by an aqua line under it; any other link
+// brightens on hover.
+const CURRENT = 'text-foreground underline decoration-path decoration-2';
+const HOVER = 'text-foreground/80 hover:text-foreground';
 
 /**
- * The header's links from 768px up. A Client Component only to mark the
- * current page (`usePathname`).
+ * The header's links from 768px up, centred. A Client Component only to
+ * mark the current page (`usePathname`).
  */
 export function DesktopNav() {
   const pathname = usePathname();
 
   return (
-    <ul className="hidden items-center gap-7 md:flex">
+    <ul className="hidden items-center gap-9 md:flex">
       {primaryNav.map((item) => {
         const active = isActive(pathname, item.href);
         return (
@@ -47,7 +46,7 @@ export function DesktopNav() {
             <NavLink
               href={item.href}
               aria-current={active ? 'page' : undefined}
-              className={`py-2 text-body-sm font-semibold underline-offset-[0.45em] ${active ? CURRENT : HOVER}`}
+              className={`py-2 text-[0.875rem] font-medium underline-offset-[0.5em] transition-colors duration-150 ${active ? CURRENT : HOVER}`}
             >
               {item.label}
             </NavLink>
@@ -62,8 +61,7 @@ export function DesktopNav() {
  * The phone menu, below 768px: a "Menu" button and a native popover under
  * the header, so opening, light dismiss, Escape and focus return come from
  * the browser (and work before the page is interactive). It holds the
- * links and the theme switch; "Plan your project" stays in the header,
- * beside the button.
+ * links; "Talk to my AI" stays in the header, beside the button.
  */
 export function PhoneMenu() {
   const pathname = usePathname();
@@ -75,7 +73,7 @@ export function PhoneMenu() {
       <button
         type="button"
         popoverTarget="site-menu"
-        className="site-menu-button inline-flex h-11 items-center rounded-control border border-input px-3 text-body-sm font-semibold max-[359px]:text-sm md:hidden"
+        className="site-menu-button inline-flex h-11 items-center rounded-full border border-input px-4 text-[0.875rem] font-semibold md:hidden"
       >
         Menu
       </button>
@@ -85,10 +83,10 @@ export function PhoneMenu() {
         id="site-menu"
         popover="auto"
         aria-label="Site menu"
-        className="site-menu m-0 w-auto max-w-none border-0 border-b border-border bg-background p-0 text-foreground shadow-pop md:hidden"
+        className="site-menu m-0 w-auto max-w-none border-0 border-b border-border bg-surface p-0 text-foreground shadow-pop md:hidden"
       >
         <div className="container-page pb-6 pt-2">
-          <ul className="divide-y divide-border border-b border-border">
+          <ul className="divide-y divide-border">
             {primaryNav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -97,7 +95,7 @@ export function PhoneMenu() {
                     href={item.href}
                     onClick={closeMenu}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-14 items-center text-h3 font-bold underline-offset-[0.3em] ${active ? CURRENT : ''}`}
+                    className={`flex min-h-14 items-center text-h3 font-light underline-offset-[0.3em] ${active ? CURRENT : ''}`}
                   >
                     {item.label}
                   </NavLink>
@@ -105,9 +103,6 @@ export function PhoneMenu() {
               );
             })}
           </ul>
-          <div className="pt-1">
-            <ThemeSwitch variant="row" />
-          </div>
         </div>
       </div>
     </>

@@ -4,16 +4,15 @@ import { clientEnv } from '@/lib/config';
 import { indexingAllowed } from '@/lib/indexing';
 import { OG_IMAGE, pageOpenGraph } from '@/lib/open-graph';
 import { site } from '@/lib/site';
-import { THEME_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
 // One self-hosted family (OFL, licence in ./fonts), regenerated with
-// `npm run fonts:subset` (scripts/subset-fonts.mjs): Overpass, Latin,
-// weight 400–800, about 27 KB. Code uses the system monospace.
+// `npm run fonts:subset` (scripts/subset-fonts.mjs): Plus Jakarta Sans,
+// Latin, weight 300–700, about 24 KB. Code uses the system monospace.
 const sans = localFont({
-  src: './fonts/overpass-latin-wght400-800.woff2',
+  src: './fonts/plus-jakarta-sans-latin-wght300-700.woff2',
   variable: '--font-sans-face',
-  weight: '400 800',
+  weight: '300 700',
   display: 'swap',
   adjustFontFallback: 'Arial',
 });
@@ -45,14 +44,10 @@ export const metadata: Metadata = {
   },
 };
 
-// The browser's own colours follow the device's theme, like the page does
-// until the visitor overrides it (lib/theme.ts).
+// The site is dark only: the browser's own colours match the page.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#111214' },
-  ],
-  colorScheme: 'light dark',
+  themeColor: '#050b0c',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({
@@ -61,12 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // The theme script may set data-theme before React hydrates, so React
-    // accepts the DOM's attributes on <html>.
-    <html lang="en" className={sans.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
+    <html lang="en" className={sans.variable}>
       <body>{children}</body>
     </html>
   );

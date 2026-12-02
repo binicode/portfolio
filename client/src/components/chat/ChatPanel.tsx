@@ -189,7 +189,7 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
         // close button leave, and focus returns to the opener (ChatLauncher).
         if (e.key === 'Tab') trapFocus(e, panelRef.current);
       }}
-      className="theme-ink animate-fade-in fixed bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem)] right-3 z-40 flex h-[min(34rem,calc(100dvh-7rem))] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-xl border border-border shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)] sm:right-6 sm:w-[24rem]"
+      className="theme-ink animate-fade-in fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-40 flex h-[min(34rem,calc(100dvh-6rem))] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-panel border border-border shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)] sm:right-6 sm:w-[24rem]"
     >
       <div className="border-b border-border px-5 pb-3 pt-2.5">
         <div className="flex items-center justify-between">

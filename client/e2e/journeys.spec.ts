@@ -7,9 +7,11 @@ test.use({ reducedMotion: 'reduce' });
 
 const assistant = (page: Page) => page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
 
-// The planner opens from the header at every width. Returns the button.
+// The planner opens from the closing contact section, on every page. Returns the button.
 async function openPlanner(page: Page, isMobile: boolean) {
-  const plan = page.getByRole('banner').getByRole('button', { name: 'Plan your project' });
+  const plan = page
+    .getByRole('region', { name: 'Have an idea worth building?' })
+    .getByRole('button', { name: 'Plan your project with my AI' });
   await (isMobile ? plan.tap() : plan.click());
   return plan;
 }
@@ -20,8 +22,8 @@ test.describe('navigation', () => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Primary' });
 
-    // The Creator Dashboard is a project: reached from the hero, the work
-    // list and the footer, not the header.
+    // The Creator Dashboard is a project: reached from the home page's
+    // selected projects and the work list, not the header.
     await expect(nav.getByRole('link', { name: 'SaaS', exact: true })).toHaveCount(0);
 
     await nav.getByRole('link', { name: 'Work', exact: true }).click();
@@ -43,12 +45,12 @@ test.describe('navigation', () => {
     test.skip(!isMobile, 'desktop shows the links inline');
     await page.goto('/');
     const banner = page.getByRole('banner');
-    // The name (shortened on screen below 420px, whole for screen readers),
+    // The name (shortened on screen below 440px, whole for screen readers),
     // the main action and Menu share the bar, each 44px tall.
     await expect(banner.getByRole('link', { name: 'Biniyam Abera', exact: true })).toBeVisible();
-    const plan = banner.getByRole('button', { name: 'Plan your project' });
+    const talk = banner.getByRole('button', { name: 'Talk to my AI' });
     const menuButton = banner.getByRole('button', { name: 'Menu' });
-    for (const target of [plan, menuButton]) {
+    for (const target of [talk, menuButton]) {
       await expect(target).toBeInViewport({ ratio: 1 });
       expect((await target.boundingBox())?.height).toBeGreaterThanOrEqual(44);
     }
@@ -57,7 +59,6 @@ test.describe('navigation', () => {
     const menu = page.locator('#site-menu');
     await expect(menu).toBeVisible();
     await expect(menu.getByRole('link', { name: 'Contact' })).toBeVisible();
-    await expect(menu.getByRole('button', { name: 'Dark theme' })).toBeVisible();
 
     await menu.getByRole('link', { name: 'Work' }).tap();
     await expect(page).toHaveURL(/\/projects$/);
@@ -71,7 +72,7 @@ test.describe('navigation', () => {
     const banner = page.getByRole('banner');
     for (const target of [
       banner.getByRole('link', { name: 'Biniyam Abera', exact: true }),
-      banner.getByRole('button', { name: 'Plan your project' }),
+      banner.getByRole('button', { name: 'Talk to my AI' }),
       banner.getByRole('button', { name: 'Menu' }),
     ]) {
       await expect(target).toBeInViewport({ ratio: 1 });
@@ -118,13 +119,30 @@ test('the planner runs from the first question to a brief', async ({ page, isMob
 test('the assistant keeps keyboard focus inside while open', async ({ page, isMobile }) => {
   test.skip(isMobile, 'keyboard journey');
   await page.goto('/');
-  await page.getByRole('button', { name: /Ask the assistant/ }).click();
+  const talk = page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' });
+  await talk.click();
   const dialog = assistant(page);
   await expect(dialog).toBeVisible();
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab');
     expect(await dialog.evaluate((panel) => panel.contains(document.activeElement)), `focus after ${i + 1} tabs`).toBe(true);
   }
+  // Closing returns focus to the header's button.
+  await dialog.getByRole('button', { name: 'Close assistant' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(talk).toBeFocused();
+});
+
+test('phone: the header opens the assistant, and closing it returns there', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'touch journey');
+  await page.goto('/');
+  const talk = page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' });
+  await talk.tap();
+  const dialog = assistant(page);
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close assistant' }).tap();
+  await expect(dialog).toBeHidden();
+  await expect(talk).toBeFocused();
 });
 
 const MOCK_API = `http://localhost:${process.env.E2E_API_PORT ?? 4100}`;

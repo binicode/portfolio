@@ -20,7 +20,7 @@ test.beforeEach(async ({ diag }) => {
 });
 
 async function openAssistant(page: Page) {
-  await page.getByRole('button', { name: /^(Ask the assistant|Ask AI)$/ }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' }).click();
   const dialog = page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
   await expect(dialog).toBeVisible();
   return dialog;

@@ -5,9 +5,9 @@
 
 export const site = {
   name: 'Biniyam Abera',
-  role: 'Freelance full-stack engineer',
+  role: 'Freelance full-stack and AI engineer',
   description:
-    'Freelance full-stack engineer building SaaS, AI features and online stores with Next.js, Node.js and MongoDB. Try the live products, then plan yours.',
+    'Freelance full-stack and AI engineer with a civil engineering background, building SaaS platforms and AI applications with Next.js, Node.js and MongoDB.',
   githubUsername: 'binicode',
 } as const;
 
@@ -18,21 +18,13 @@ export const socials = [
 
 /**
  * The header's links. The Creator Dashboard is a project, so it is reached
- * from the hero, the work list and the footer rather than the header.
- * Contact jumps to the closing block at the foot of every page.
+ * from the home page's projects and the work page rather than the header.
+ * Contact jumps to the closing section at the foot of every page.
  */
 export const primaryNav = [
   { label: 'Work', href: '/projects' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '#contact' },
-] as const;
-
-/** The footer's site links: the header's pages plus the product itself. */
-export const footerNav = [
-  { label: 'Home', href: '/' },
-  { label: 'Work', href: '/projects' },
-  { label: 'Creator Dashboard', href: '/saas' },
-  { label: 'About', href: '/#about' },
 ] as const;
 
 export const contactHref = socials[0].href;

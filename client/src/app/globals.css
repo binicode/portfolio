@@ -1,22 +1,12 @@
 @import "tailwindcss";
 
 /*
- * Design system: "show the structure" (docs/rebuild/phase-5-direction.md;
- * values and reasons in docs/rebuild/phase-5-design-system.md).
- *
- * The page is quiet: paper or asphalt, ink text, ink actions. One
- * signal-orange line, --path, draws the structure and nothing else: the
- * hero's beam and column, load paths, chart lines, the focus ring, the
- * current page and a hovered link's underline. Orange is never text and
- * never a fill behind text (3.4:1 on white).
- *
- * The theme follows the device (prefers-color-scheme). The header switch
- * stores an override that an inline script in <head> sets as
- * <html data-theme> before the first paint (app/layout.tsx).
+ * Design system (docs/rebuild/phase-5-design-system.md): obsidian and deep
+ * teal, warm architectural ivory for text, one aqua accent for the action,
+ * links, focus and the lit edges of the 3D visuals. The site is dark only.
  *
  * Components use only the role names in @theme inline. Names marked
- * "legacy" alias the new roles until their last consumers are rebuilt
- * (Phase 5 steps 2–12), then go.
+ * "legacy" alias the roles until their last consumers are rebuilt.
  */
 
 @theme inline {
@@ -33,6 +23,9 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-deep: var(--deep);
+  --color-ivory: var(--ivory);
 
   /* Legacy aliases. */
   --color-card: var(--card);
@@ -54,33 +47,33 @@
   --shadow-card: var(--elevation-card);
   --shadow-pop: var(--elevation-pop);
 
-  /* Overpass, one family (app/layout.tsx). Code, the only monospace text,
-     uses the system's monospace: no second download. */
+  /* Plus Jakarta Sans, one variable file (app/layout.tsx). Code, the only
+     monospace text, uses the system's monospace: no second download. */
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @theme {
-  /* At most three sizes in one view. Sizes mix rem and vw, so they still
-     grow when the visitor zooms. Weights are set where the size is used:
-     800 for display and headings, 700 for group headings. */
-  --text-display: clamp(2.5rem, 1rem + 5.6vw, 6.5rem); /* the hero statement: 40–104px */
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.04em;
-  --text-h1: clamp(2.125rem, 1.1rem + 3.2vw, 3.75rem); /* page title: 34–60px */
-  --text-h1--line-height: 1.02;
-  --text-h1--letter-spacing: -0.035em;
-  --text-h2: clamp(1.75rem, 1.1rem + 1.6vw, 2.5rem); /* section: 28–40px */
+  /* Light, oversized headlines; weights are set where a size is used:
+     300 for display and headings, 500–600 for labels and buttons. Sizes mix
+     rem and vw, so they still grow when the visitor zooms. */
+  --text-display: clamp(2.75rem, 0.9rem + 5vw, 6rem); /* the hero statement: 44–96px, 64px at 1024 */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.25rem, 1.2rem + 3.4vw, 4rem); /* page title: 36–64px */
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 1.25rem + 2vw, 3rem); /* section: 32–48px */
   --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.03em;
+  --text-h2--letter-spacing: -0.028em;
   --text-title: clamp(1.5rem, 1.15rem + 1.4vw, 2.5rem);
-  --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.03em;
-  --text-h3: 1.375rem; /* group heading: 22px */
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.015em;
-  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem); /* 18–20px */
-  --text-lead--line-height: 1.5;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+  --text-h3: 1.25rem; /* group heading: 20px */
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.012em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* 17–19px */
+  --text-lead--line-height: 1.55;
 
   /* Small and UI text, one named step per role. */
   --text-body-lg: 1.0625rem; /* 17px */
@@ -103,10 +96,10 @@
   --text-figure-lg--line-height: 0.95;
   --text-figure-lg--letter-spacing: -0.04em;
 
-  /* Controls 6px, panels 10px. The older steps stay until their consumers
-     are rebuilt. */
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  /* Buttons are pills (rounded-full); fields 8px; panels and images 14px.
+     The older steps stay until their consumers are rebuilt. */
+  --radius-control: 8px;
+  --radius-panel: 14px;
   --radius-xs: 2px;
   --radius-sm: 3px;
   --radius-md: 4px;
@@ -125,7 +118,7 @@
 /* Layout values. Gutters 16, 40 and 64px; content up to 1440px. */
 :root {
   --gutter: 1rem;
-  --section: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --section: clamp(4rem, 2.5rem + 3.5vw, 6rem);
   --header-h: 4rem;
 }
 
@@ -141,31 +134,35 @@
   }
 }
 
-/* Colour roles. Contrast against the page, WCAG formula: text 4.5:1 or
-   more, control borders and meaningful lines 3:1 or more. */
+/* Colour roles. Contrast against the page (obsidian), WCAG formula: text
+   4.5:1 or more, control borders and meaningful lines 3:1 or more. Every
+   pair is in docs/rebuild/phase-5-design-system.md. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --background: #ffffff; /* paper */
-  --subtle: #f5f5f3; /* sunken areas: dashboard canvas, visitor messages, code */
-  --foreground: #141517; /* ink, 18.3:1 */
-  --muted-foreground: #5e5e59; /* 6.5:1 */
-  --border: #e3e3e0; /* dividers only */
-  --input: #85857f; /* control borders, 3.7:1 */
-  --primary: #141517; /* the action: ink */
-  --primary-hover: #3a3c40;
-  --primary-foreground: #ffffff;
-  --path: #ee5a12; /* lines only: 3.4:1, 3.2:1 on subtle */
-  --destructive: #b42318; /* 6.6:1, always with words */
-  --success: #2e6b3a; /* 6.4:1, always with words */
+  --background: #050b0c; /* obsidian */
+  --deep: #0a2326; /* deep teal: section grounds */
+  --surface: #0c1c1e; /* glass panels: cards, tiles, menu */
+  --subtle: #0b1618; /* sunken areas: dashboard canvas, visitor messages, code */
+  --foreground: #f1eee6; /* warm ivory, 17.1:1 */
+  --ivory: #e6d9bf; /* architectural ivory, for small warm details, 14.2:1 */
+  --muted-foreground: #9fb0ad; /* 8.8:1 */
+  --border: #1d3436; /* dividers and panel edges only */
+  --input: #4f6f6e; /* control borders, 3.6:1 */
+  --primary: #4fd1c1; /* aqua: the action */
+  --primary-hover: #80e2d5;
+  --primary-foreground: #04191a; /* on aqua, 9.7:1 */
+  --path: #4fd1c1; /* lines: current page, hovered link, charts */
+  --destructive: #ff8a7a; /* 8.7:1, always with words */
+  --success: #7bd88f; /* 11.4:1, always with words */
   --ring: var(--path);
 
   --elevation-card: none;
   /* The one shadow, for layers that open (menu, assistant). */
-  --elevation-pop: 0 0 0 1px var(--border), 0 18px 40px -18px rgb(20 21 23 / 0.28);
+  --elevation-pop: 0 0 0 1px var(--border), 0 24px 60px -20px rgb(0 0 0 / 0.85);
 
   /* Legacy aliases (see the header comment). */
-  --card: var(--background);
+  --card: var(--surface);
   --raised: var(--subtle);
   --muted: var(--subtle);
   --dim: var(--muted-foreground);
@@ -173,48 +170,9 @@
   --accent: var(--primary);
   --accent-bright: var(--primary-hover);
   --accent-foreground: var(--primary-foreground);
-  --signal: var(--foreground);
-  --signal-bright: var(--foreground);
-  --signal-foreground: var(--background);
-}
-
-/* Dark: asphalt. The same roles twice, once for a device set to dark that
-   the visitor has not overridden, once for the switch. (light-dark() would
-   avoid the repeat, but Safari before 17.5 ignores it.) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --background: #111214; /* asphalt */
-    --subtle: #1a1b1e;
-    --foreground: #ededea; /* 16.0:1 */
-    --muted-foreground: #a3a39e; /* 7.4:1 */
-    --border: #2b2d31;
-    --input: #6e7279; /* 3.9:1 */
-    --primary: #ededea;
-    --primary-hover: #ffffff;
-    --primary-foreground: #111214;
-    --destructive: #ff8a7a; /* 8.2:1 */
-    --success: #7bd88f; /* 10.8:1 */
-    --elevation-pop: 0 0 0 1px var(--border), 0 18px 40px -18px rgb(0 0 0 / 0.7);
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --background: #111214;
-  --subtle: #1a1b1e;
-  --foreground: #ededea;
-  --muted-foreground: #a3a39e;
-  --border: #2b2d31;
-  --input: #6e7279;
-  --primary: #ededea;
-  --primary-hover: #ffffff;
-  --primary-foreground: #111214;
-  --destructive: #ff8a7a;
-  --success: #7bd88f;
-  --elevation-pop: 0 0 0 1px var(--border), 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  --signal: var(--primary);
+  --signal-bright: var(--primary-hover);
+  --signal-foreground: var(--primary-foreground);
 }
 
 /* Legacy section themes. They used to turn a section teal; every section now
@@ -241,16 +199,16 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
-    /* 17px on phones, 18px from 1024px: Overpass is open and reads best a
-       step above 16px. */
-    font-size: 1.0625rem;
+    /* 16px on phones, 17px from 1024px: Plus Jakarta Sans has a tall
+       x-height, so it reads at these sizes without growing. */
+    font-size: 1rem;
     line-height: 1.6;
     font-kerning: normal;
   }
 
   @media (min-width: 64rem) {
     body {
-      font-size: 1.125rem;
+      font-size: 1.0625rem;
     }
   }
 
@@ -273,9 +231,9 @@
     border-radius: var(--radius-xs);
   }
 
-  /* A tint of the path colour, so selected text keeps its own contrast. */
+  /* A tint of the accent, so selected text keeps its own contrast. */
   ::selection {
-    background-color: color-mix(in srgb, var(--path) 24%, var(--background));
+    background-color: color-mix(in srgb, var(--path) 30%, var(--background));
     color: var(--foreground);
   }
 
@@ -332,6 +290,136 @@
   font-style: normal;
   font-weight: 600;
   color: inherit;
+}
+
+/* ---- Identity: eyebrows, glass, the call to action ------------------- */
+
+/* Section eyebrow: tracked uppercase, an optional index ("01 / About me")
+   and a hairline after it. */
+@utility eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  &::after {
+    content: "";
+    flex: none;
+    width: 3rem;
+    height: 1px;
+    background-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+  }
+}
+
+/* Glass panel: a translucent teal surface, a hairline edge with a hint of
+   aqua and a faint lit top edge. No backdrop blur: panels sit on solid
+   grounds, so a blur would cost paint time and show nothing. */
+@utility glass {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--surface) 70%, #24484a), var(--surface) 55%);
+  border: 1px solid color-mix(in srgb, var(--primary) 12%, var(--border));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* The pill call to action: the label, then an aqua disc holding an icon.
+   Hover brightens the edge and adds an aqua glow; the icon nudges along. */
+@layer components {
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 3.5rem;
+    padding: 0.3125rem 0.3125rem 0.3125rem 1.625rem;
+    border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--background) 55%, transparent);
+    max-width: 100%;
+    color: var(--foreground);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    /* One line wherever it fits; on the narrowest phones the label wraps
+       inside the pill rather than pushing the disc off screen. */
+    text-wrap: balance;
+    transition:
+      border-color 150ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
+  }
+
+  .cta-pill:hover {
+    border-color: var(--primary);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent),
+      0 12px 40px -12px color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+
+  .cta-disc {
+    display: inline-flex;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .cta-disc > svg {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .cta-pill:hover .cta-disc > svg {
+    transform: translateX(2px);
+  }
+
+  /* The main action: the assistant. Filled with a soft aqua light, so it
+     leads every other control on the page. */
+  .cta-pill-ai {
+    border-color: color-mix(in srgb, var(--primary) 80%, transparent);
+    background-image: linear-gradient(100deg, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--primary) 4%, transparent));
+    box-shadow: 0 10px 36px -14px color-mix(in srgb, var(--primary) 55%, transparent);
+  }
+}
+
+/* Section grounds: obsidian with deep-teal light, as in the reference. */
+.ground-hero {
+  background:
+    radial-gradient(55% 70% at 80% 0%, color-mix(in srgb, var(--deep) 90%, #1b5e60) 0%, transparent 70%),
+    linear-gradient(100deg, #020607 30%, #04262a 100%);
+}
+
+.ground-teal {
+  background: linear-gradient(90deg, #04171a 0%, #08272a 55%, #051a1c 100%);
+}
+
+.ground-dark {
+  background: linear-gradient(180deg, #03100f 0%, #020b0c 100%);
+}
+
+/* The closing section is 04 on the home page and unnumbered elsewhere: the
+   footer is shared, so the index shows only beside the home hero. */
+.home-index {
+  display: none;
+}
+
+body:has(#hero-title) .home-index {
+  display: inline;
+}
+
+/* A visual that fades into the ground on its left, and (with .fade-bottom
+   on the image) at the bottom, so the 3D render has no edge. */
+.fade-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+}
+
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 22%);
 }
 
 /* ---- Drawing devices ---------------------------------------------------- */
@@ -683,19 +771,6 @@
     transform: none !important;
     transition-duration: 0ms;
   }
-}
-
-/* The assistant launcher, fixed on every screen: an ink control, lifted by
-   the one shadow because it floats over the page. */
-.launcher {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  box-shadow: var(--elevation-pop);
-  transition: background-color 150ms var(--ease-out);
-}
-
-.launcher:hover {
-  background-color: var(--primary-hover);
 }
 
 /* ---- Long-form case study ------------------------------------------------- */

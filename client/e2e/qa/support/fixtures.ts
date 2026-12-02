@@ -89,7 +89,7 @@ export async function settle(page: Page): Promise<void> {
 /**
  * A full-page capture draws fixed overlays where the first screen was, as a
  * box over the long image. For these shots only: the site's frame borders
- * the whole page, and fixed overlays (the assistant launcher) are hidden.
+ * the whole page, and fixed overlays are hidden.
  * Viewport shots show them as they are.
  */
 async function fullPageShot(page: Page, file: string): Promise<void> {

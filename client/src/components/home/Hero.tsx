@@ -1,70 +1,90 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight, MessageSquareText } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
-
-// One row per product running on this site: the whole row is the target.
-// Name and action share the first line; the description runs under both.
-// In the DOM the action comes last, so a screen reader hears what the
-// product is before what the row does; the spaces between the parts keep
-// the row's accessible name in separate words.
-const ROW = 'group grid w-full grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-4 text-left';
-const ROW_NAME =
-  'text-lead font-bold tracking-[-0.015em] decoration-path decoration-2 underline-offset-[0.18em] group-hover:underline';
-const ROW_TEXT = 'col-span-2 text-muted-foreground';
-const ROW_ACTION = 'col-start-2 row-start-1 self-baseline font-semibold underline underline-offset-[0.2em]';
+import sculpture from '@/assets/visuals/hero-sculpture.webp';
 
 /**
- * The home hero (docs/rebuild/phase-5-direction.md, 4.1): who, what and
- * the value in a statement and a lead, then the products running on this
- * site, so the first thing to do is try one. An orange beam runs under the
- * statement and turns down into the column that holds the products; on
- * phones it frames them as a corner. Server-rendered: the only script is
- * the assistant button's.
+ * The home hero: an editorial headline on the left, a sculpture of glass
+ * bands and concrete (rendered for this site) fading in from the right. The
+ * main action is the AI assistant; the work is the second way in.
+ *
+ * The section starts under the translucent header, so its light runs up
+ * behind it. Server-rendered: the only script is the assistant button's.
+ * From 768px the render sits behind the text's right side; on phones it
+ * follows the text as its own band.
  */
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="container-page pb-16 pt-10 sm:pt-16 lg:pb-24 lg:pt-24">
-      <h1 id="hero-title" className="text-display font-extrabold">
-        <span className="block">Full-stack and AI engineer.</span>{' '}
-        <span className="block">Trained as a civil engineer.</span>
-      </h1>
+    <section
+      aria-labelledby="hero-title"
+      className="ground-hero relative -mt-[var(--header-h)] flex flex-col overflow-hidden pt-[var(--header-h)] md:block"
+    >
+      <div
+        aria-hidden="true"
+        className="fade-left pointer-events-none relative order-last h-[22rem] sm:h-[28rem] md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[66%]"
+      >
+        <Image
+          src={sculpture}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 66vw, 100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="fade-bottom object-cover object-[35%_center]"
+        />
+      </div>
 
-      <div className="mt-6 grid lg:mt-9 lg:grid-cols-12">
-        <span aria-hidden="true" className="hidden border-t-[3px] border-path lg:col-span-12 lg:row-start-1 lg:block" />
-
-        <div className="max-w-[34rem] lg:col-span-7 lg:row-start-2 lg:pr-10 lg:pt-7">
-          <p className="text-lead">
-            I’m Biniyam Abera. I build SaaS platforms, AI applications and the integrations between them, and I plan
-            each one like a structure: for the load it will carry and the places it could fail.
+      <div className="container-page relative flex flex-col md:min-h-[min(48rem,calc(100svh-var(--header-h)))] md:justify-center md:py-20">
+        <div className="pt-12 md:max-w-[52%] md:pt-0">
+          <p className="eyebrow text-foreground/90">Full-stack developer / AI&nbsp;engineer</p>
+          <h1 id="hero-title" className="mt-7 text-display font-light md:w-max">
+            <span className="block">Ideas into</span> <span className="block text-primary">intelligent</span>{' '}
+            <span className="block">
+              digital products<span className="text-primary">.</span>
+            </span>
+          </h1>
+          <p className="mt-7 max-w-[32rem] text-lead text-foreground/80">
+            I’m Biniyam Abera, a full-stack and AI engineer trained as a civil engineer. I build SaaS platforms,
+            AI applications and the integrations between them.
           </p>
-          <p className="mt-4 text-muted-foreground">
-            Six years managing construction projects before software. Freelance, working remotely from Addis Ababa
-            (UTC+3).
-          </p>
-        </div>
 
-        <div className="mt-8 border-l-[3px] border-t-[3px] border-path pl-4 pt-4 sm:pl-5 lg:col-span-5 lg:row-start-2 lg:mt-0 lg:border-t-0 lg:pl-7 lg:pt-6">
-          <h2 className="font-semibold text-muted-foreground">Running on this site</h2>
-          <ul className="mt-1">
-            <li className="border-b border-border">
-              <Link href="/saas" className={ROW}>
-                <span className={ROW_NAME}>Creator Dashboard</span>{' '}
-                <span className={ROW_TEXT}>A subscription SaaS: sign-up, Stripe billing and a live data dashboard.</span>{' '}
-                <span className={ROW_ACTION}>Try it</span>
-              </Link>
-            </li>
-            <li className="border-b border-border">
-              <OpenChatButton mode="chat" className={ROW}>
-                <span className={ROW_NAME}>AI knowledge assistant</span>{' '}
-                <span className={ROW_TEXT}>Answers questions about my work from my own notes, and shows its sources.</span>{' '}
-                <span className={ROW_ACTION}>Ask it</span>
-              </OpenChatButton>
-            </li>
-          </ul>
-          <Link href="/projects" className="link mt-4 inline-block font-semibold">
-            All work
-          </Link>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <OpenChatButton mode="chat" className="cta-pill cta-pill-ai">
+              Talk to my AI assistant
+              <span className="cta-disc">
+                <MessageSquareText aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+              </span>
+            </OpenChatButton>
+            <Link
+              href="/projects"
+              className="group inline-flex min-h-11 items-center gap-2 font-semibold text-foreground/90 transition-colors hover:text-foreground"
+            >
+              Explore my work
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+              />
+            </Link>
+          </div>
+
+          <p className="mt-12 border-l border-foreground/40 pl-4 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-foreground/80 md:mt-16">
+            Addis Ababa, Ethiopia <span aria-hidden="true">·</span> Working globally
+          </p>
         </div>
       </div>
+
+      <a
+        href="#about"
+        className="absolute bottom-8 right-[var(--gutter)] hidden items-center gap-3 text-[0.8125rem] text-foreground/80 transition-colors hover:text-foreground md:flex"
+      >
+        Scroll
+        <span aria-hidden="true" className="relative flex h-7 w-[1.125rem] justify-center rounded-full border border-foreground/60">
+          <span className="mt-1.5 h-1.5 w-px rounded-full bg-foreground" />
+        </span>
+        <span className="sr-only">to About</span>
+      </a>
     </section>
   );
 }

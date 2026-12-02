@@ -2,11 +2,11 @@
 //
 // Run: npm run fonts:subset
 //
-// Overpass is OFL with no Reserved Font Name (licence alongside the file). It
-// is downloaded from the Google Fonts CSS2 API and reduced to what the design
-// uses: Google's "latin" range, weight 400–800, every OpenType feature kept
-// (tabular figures among them). Code uses the system monospace, so no second
-// family is shipped.
+// Plus Jakarta Sans is OFL with no Reserved Font Name (licence alongside the
+// file). It is downloaded from the Google Fonts CSS2 API and reduced to what
+// the design uses: Google's "latin" range, weight 300–700, every OpenType
+// feature kept (tabular figures among them). Code uses the system
+// monospace, so no second family is shipped.
 // If the design starts using a weight outside this range, widen it here,
 // rerun, and update the matching `weight` value in src/app/layout.tsx.
 import { writeFileSync } from 'node:fs';
@@ -21,10 +21,10 @@ const LATIN = [
 
 const FONTS = [
   {
-    family: 'Overpass',
-    out: 'overpass-latin-wght400-800.woff2',
+    family: 'Plus Jakarta Sans',
+    out: 'plus-jakarta-sans-latin-wght300-700.woff2',
     ranges: LATIN,
-    axes: { wght: { min: 400, max: 800, default: 400 } },
+    axes: { wght: { min: 300, max: 700, default: 400 } },
   },
 ];
 
@@ -37,7 +37,7 @@ const textFor = (ranges) => {
 for (const font of FONTS) {
   // A modern browser user agent makes the CSS API return woff2 files.
   const css = await fetch(
-    `https://fonts.googleapis.com/css2?family=${font.family.replace(/ /g, '+')}:wght@100..900&display=swap`,
+    `https://fonts.googleapis.com/css2?family=${font.family.replace(/ /g, '+')}:wght@200..800&display=swap`,
     { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36' } },
   ).then((r) => r.text());
 

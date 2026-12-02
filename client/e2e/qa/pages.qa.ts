@@ -11,7 +11,7 @@ import { apiHasDatabase } from './support/api';
 test.use({ reducedMotion: 'reduce' });
 
 const pages = [
-  { path: '/', name: 'home', h1: 'Full-stack and AI engineer. Trained as a civil engineer.' },
+  { path: '/', name: 'home', h1: 'Ideas into intelligent digital products.' },
   { path: '/projects', name: 'work-index', h1: 'Work' },
   { path: '/saas', name: 'saas-landing', h1: /Stars, subscribers, mentions\. One dashboard\./ },
   { path: '/saas/signup', name: 'saas-signup', h1: 'Create an account' },
