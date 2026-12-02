@@ -4,6 +4,7 @@
 - **Branch:** `rebuild/phase-5-redesign`
 - **Brief:** the user's second message of 2026-12-02: take full ownership of the UI/UX direction; don't assume the dark theme, the orange accent, the existing layouts or the user's earlier preferences are right; research best-in-class portfolio, SaaS dashboard and product design; then set the strongest direction. Objectives: a distinctive identity, a hero that says who, what and the value, projects easy to find from the home page, every feature easy to find, a simple dashboard, one system across portfolio, dashboard and SaaS, with typography, spacing, hierarchy, usability, accessibility, responsiveness and performance first.
 - **Replaces:** the first version of this file (commit `c6c5452`, dark default with orange actions, built from the user's reference image) and `phase-5-audit.md` sections 8 to 10. The audit's findings (sections 1 to 7) and its content needs (section 11) still stand.
+- **Content:** the user supplied their background, a photo, a public email address and three case-study drafts on 2026-12-02 (section 12); the hero and About below use them.
 - **Status:** proposed; no project code changes until the user approves it.
 - **Specimen:** static pages with the real font, outside the repository, shown to the user as screenshots: the home page at 1440, 768 and 375 px in light and dark, and a system sheet (tokens, type, actions, form, dashboard, admin row, assistant) in both themes.
 
@@ -57,10 +58,11 @@ Tools used: `ui-ux-pro-max` for checklists only (its portfolio pattern: neutral 
 
 ### 4.1 Hero
 
-- **Statement (h1):** "Full-stack engineer. Trained as a civil engineer." Two parallel lines, 104 px on wide screens, 40 px on phones, 800 weight, tight tracking.
+- **Statement (h1):** "Full-stack and AI engineer. Trained as a civil engineer." (the user's own title: full-stack software developer and AI engineer). Two parallel lines, 104 px on wide screens, 40 px on phones, 800 weight, tight tracking.
 - **Beam and column:** an orange line runs under the statement across the page (the beam) and turns down into the "Running on this site" column (the column). On phones it frames the live products as a corner (top and left).
-- **Lead (who, what, value):** "I'm Biniyam Abera. I build SaaS products, AI features and online stores from the database to the interface, and I plan each one like a structure: for the load it will carry and the places it could fail." Then: "Freelance, working remotely from Addis Ababa (UTC+3)."
-- **Proof, on the first screen:** "Running on this site": Creator Dashboard ("Try it") and AI assistant ("Ask it"), each with one line, then "All work". On a 375 × 812 phone the first product is visible without scrolling.
+- **Lead (who, what, value):** "I'm Biniyam Abera. I build SaaS platforms, AI applications and the integrations between them, and I plan each one like a structure: for the load it will carry and the places it could fail." Then: "Six years managing construction projects before software. Freelance, working remotely from Addis Ababa (UTC+3)."
+- **Proof, on the first screen:** "Running on this site": Creator Dashboard ("Try it") and AI knowledge assistant ("Ask it"), each with one line, then "All work". On a 375 × 812 phone the first product is visible without scrolling.
+- **The photo is not in the hero.** A variant with the portrait beside the statement was built and compared: the statement dropped to four lines, the live products were pushed down, the crop turned the softbox edges into stray black wedges, and the view had three large elements against NN/g's two. The portrait gets full strength in About instead.
 - **One primary action:** "Plan your project" in the header (ink), at every width. The hero's own starting points are the products.
 
 ### 4.2 Typography
@@ -104,7 +106,7 @@ One orange value serves both themes because it sits between 3:1 on white and 3:1
 
 - **Header (desktop):** name; Work, About, Contact; theme switch; "Plan your project". **Phones:** name ("Biniyam" below 420 px), "Plan your project", Menu (44 px targets).
 - **SaaS leaves the main navigation:** the Creator Dashboard is a project, reached from the hero (first screen), the Work list and the footer. Subscribers reach "Log in" from the Creator Dashboard page and the footer.
-- **Home, in order:** hero with the live products → **Work** (every project as a row: name, one line, year and type, "Live on this site", "Try it" and "How it's built", and its **load path**: the real request route with the checks where they happen) → **About** (the person; GitHub activity folded in as the latest three items) → **Start a project** (the planner, plus direct contact).
+- **Home, in order:** hero with the live products → **Work** (every project as a row: name, one line, year and type, "Live on this site", "Try it" and "How it's built", and its **load path**: the real request route with the checks where they happen) → **About** (the black-and-white portrait beside the user's background: Adama Science and Technology University, six years of project management at Skyrise Construction PLC after site engineering at Bahet Construction PLC, the Meta and IBM certificates, what he builds now; GitHub activity folded in as the latest three items) → **Start a project** (the planner, plus direct contact).
 - **Work index:** the same rows as the home Work section, so a project looks the same everywhere.
 
 ## 6. The dashboard
@@ -173,6 +175,18 @@ One section at a time: proposed, built, verified against `phase-5-standards.md`,
 12. **Assistant panel and planner.**
 13. **Close:** legacy CSS and tokens removed, `DESIGN-SYSTEM.md` rewritten, budgets and Lighthouse on every page, `code-review`, `simplify`, `security-review`.
 
-## 12. Needs the user
+## 12. Content from the user (2026-12-02)
 
-Unchanged (audit section 11): a public email address, a photo (optional), the background in a few sentences, at least two real case studies, and turning off the Netlify badge if the Free plan allows. Until they arrive, sections use the true content already on the site.
+| Content | Where it goes | Notes |
+| --- | --- | --- |
+| **Background** | About section; the hero's meta line; the assistant's knowledge base (`server/src/modules/ai-chat/knowledge-base.content.ts`) updated to the same facts in step 4 | Used in the user's words, lightly edited for the web; nothing added |
+| **Photo** (black and white, profile, 1333 × 2000) | About, beside the background; a candidate for the Open Graph image (decided at the SEO pass) | No EXIF or location data (checked). Kept in `client/src/assets/` so it survives the container. Grayscale WebP at 800 × 1000 is 11 KB; served through `next/image` with fixed dimensions (no layout shift) and lazy loading below the fold |
+| **Public email address** | Start a project, footer, privacy page | Shown on the site but kept out of the public repository: it is read from `NEXT_PUBLIC_CONTACT_EMAIL`, which the user sets once in Netlify (exact steps given at step 4). Until then the site keeps LinkedIn |
+| **Case study: portfolio and SaaS platform** | Work, as this site's own case study | The shop was removed from the site in November 2026, so the case study describes the platform as it is now (portfolio, admin, Creator Dashboard, assistant) and mentions the shop as retired. Per the user: it does not claim that every production path is verified |
+| **Case study: AI knowledge assistant** | Work, with its load path | Live on the site |
+| **Case study: headless Shopify integration** | Work, marked as retired | No live demo; screenshots only if they can be produced from the repository's history |
+| **The three linked images** | **Not used** | They are other people's work (a BI developer's portfolio image, another developer's GitHub project, a Dribbble shot by Rahat Kabir). Case studies use real screenshots of the user's own products, captured from the running site |
+
+Case studies are content in the database, published through the admin. At the case-study step (11, step 6) they are drafted in the agreed structure (summary, context, constraints, decisions, result) for the user to review and publish.
+
+**Still with the user:** turning off the Netlify badge if the Free plan allows, and the one Netlify setting for the email at step 4.
