@@ -1,0 +1,85 @@
+# Rebuild Phase 5: progress
+
+One entry per step of `phase-5-direction.md` section 11, in the order of `phase-5-standards.md` section 10: proposal, default check, what changed, verification, open points.
+
+## Step 1: foundation and home hero (2026-12-02)
+
+**Status:** built and verified locally; waiting for the user's review.
+**Commits:** `9c4c360` (code, branch `rebuild/phase-5-redesign`), then the follow-up commit with the phone fixes and this record.
+
+### Proposal
+
+- **Purpose:** the visual base every later step builds on (colour roles in two themes, the typeface, flat surfaces, motion rules, buttons), and a home hero that says who, what and the value and leads straight to the products running on the site.
+- **Audience task:** a prospective client knows within one screen who Biniyam is, what he builds and where to try it.
+- **Content:** the direction's approved hero copy (section 4.1), built from the user's own background (section 12). No new claims.
+
+### Default check
+
+A generator given "full-stack developer portfolio hero" produces a centred headline with one accented word, a gradient or dark background with a glowing accent, two pill buttons and a stat row. This hero is left-aligned, has no accented word, no gradient, no stats and no buttons: its starting points are the two products, as rows. The one bold element is the orange beam and column, which is the direction's idea (show the structure), not decoration. Labels are sentence case at 15px; there are no uppercase or monospace labels and no arrows on links.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Colour | New roles for light (paper, ink) and dark (asphalt); the site follows the device; orange (`path`) for lines only. Old role names re-pointed, so every page changed at once. Values and contrast in `phase-5-design-system.md` |
+| Theme | `ThemeSwitch` in the header (toggle, "Dark theme", `aria-pressed`); inline pre-paint script; `suppressHydrationWarning` on `<html>`; viewport colours for both schemes |
+| Type | Overpass 400–800, 27.1 KB, one file; Inter Tight and Geist Mono removed; code uses the system monospace; new display, heading and lead sizes; body 17/18px; labels sentence case |
+| Surfaces | Glass cards, glazed buttons, field lighting, the teal section themes, the header's glass blur and the **viewport frame** removed. The frame was planned for step 2; it went in step 1 because it was drawn in the old palette |
+| Buttons | Overpass bold, sentence case, 6px corners, flat ink fill; no scale or lift on press or hover. The header's "Plan your project" is the shared small primary button |
+| Motion | Nothing animates on load or with scrolling: section reveals, word reveals and the header rule's scroll fade removed. The header's scroll meters stay until step 2 |
+| Home hero | New server-rendered `Hero`: statement, lead, meta line, "Running on this site" (Creator Dashboard, AI knowledge assistant, All work). Removed: the pinned scene, stack orbit and its four illustrated cards, cursor readout, column guides, side labels, their CSS (about 13 KB raw) and the keyframe generator |
+| Launcher, assistant panel | Frame offsets removed; the launcher is an ink control with the one shadow, sentence case |
+| Tests | Home tests rewritten for the new hero; the planner journey starts from the header (desktop) or the menu (phone); new `theme.spec.ts` (device light and dark, override, persistence across reloads, clearing back to the device, rejecting an unknown stored value); axe now runs every page in light and dark; a test pins each hero row's spoken name |
+| Docs | `phase-5-design-system.md` (new); `client/DESIGN-SYSTEM.md` marked out of date until step 13 |
+
+**Removed from the home page, with the reason:** the hero's own "Plan your project" button (the header carries it on every page at every width from 768px, and the phone menu below that; the hero's starting points are the products), and "See the work" (replaced by "All work" and the product rows).
+
+### Verification
+
+Local production build (`next build`, `next start`) against the mock API, 2026-12-02, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 41 of 41 pass |
+| e2e, full suite, desktop and Pixel 7 | 106 passed, 10 skipped (the desktop-only and phone-only splits) |
+| e2e after the phone fixes: home, theme, pages, screens, axe | All pass (57 of 57 run, 7 skipped by design; then 62 of 62 for home and axe) |
+| axe, 12 pages × light and dark × desktop and phone | No serious or critical violations |
+| Contrast, every token pair | All pass (table in `phase-5-design-system.md`) |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px, light and dark | None |
+| First screen, 375 × 812 | Statement, lead, meta and the first product row fully visible |
+| Keyboard | Order: skip link, name, Work, SaaS, About, theme switch, Plan your project, the two product rows, All work. Focus ring orange, 2px, never under the sticky header |
+| Reduced motion | Nothing moves; the only transitions left are colour changes |
+| Theme | No flash and no hydration error after a stored override (`theme.spec.ts` reloads and checks for console errors) |
+
+**Lighthouse 13.6.0**, `http://localhost:3100/` (HTTP/1.1, local, so indicative only; the Deploy Preview after step 4 gives the real numbers), 3 runs each:
+
+| Form factor | Performance | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile (median) | 100 | 0.9 s | 80 ms | 0 | 100 | 100 | 66 |
+| Desktop (median) | 100 | 0.2 s | 10 ms | 0 | 100 | 100 | 66 |
+
+SEO 66 is only `is-crawlable`: the deliberate pre-launch `noindex`.
+
+**Bytes per page** (gzip, measured from the loaded page):
+
+| Page | HTML | JavaScript | CSS | Fonts |
+| --- | --- | --- | --- | --- |
+| Home | 23.9 KB (audit 32.5; budget 20) | 140.1 KB (budget 141) | 13.2 KB (audit 16.9; budget 12) | 27.1 KB (audit 36.2; budget 35) |
+| `/projects` | 13.5 KB | 140.1 KB | 13.2 KB | 27.1 KB |
+| `/saas` | 20.5 KB | 150.4 KB | 13.2 KB | 27.1 KB |
+| `/saas/login` | 5.3 KB | 153.9 KB | 13.2 KB | 27.1 KB |
+
+Two budgets are not met yet, both for known reasons that later steps remove: the home HTML still carries the sample dashboard in "Try before you hire" (step 3 replaces that section with the Work rows), and the stylesheet still holds the header meters (step 2) and the dashboard styles (step 9).
+
+### Self-critique
+
+- Removed after the first screenshots: the 52px gap between the statement and the lead on phones (left over from the hidden beam), and the narrow description column in each product row (descriptions now run under the action too).
+- Kept: "All work" in the column although the header also links to Work; it ends the list of products where the eye is, and it is the only way to the work index from the first screen on phones without opening the menu.
+
+### Open points
+
+- **Launcher placement:** the "Ask AI" launcher sits bottom right, over the hero's second row on a 375px phone and where Netlify's locked "Powered by Netlify" badge appears on the live site. It moves in step 12 (assistant), keeping the bottom-right corner clear.
+- **Browser bar colour:** follows the device setting, not a visitor's override (`phase-5-design-system.md` section 2).
+- **Open Graph image** still shows the previous headline and palette; it is redone in the SEO pass of step 13.
+- Pages not yet rebuilt use the new roles through the legacy aliases; their layout and type are unchanged until their own step.
