@@ -9,6 +9,7 @@ import {
   handleStripeEvent,
   subscriptionUpdateFromEvent,
   verifyStripeEvent,
+  webhookLogFields,
   type SubscriptionUpdate,
   type WebhookStore,
 } from './stripe-events.js';
@@ -94,6 +95,13 @@ test('subscription states map to access', () => {
   assert.equal(status('customer.subscription.updated', 'unpaid'), 'past_due');
   assert.equal(status('customer.subscription.updated', 'incomplete'), 'past_due');
   assert.equal(status('customer.subscription.deleted', 'canceled'), 'canceled');
+});
+
+test('each webhook is logged with its event id, type and outcome, and nothing about the customer', () => {
+  const paid = event('checkout.session.completed', checkout('paid', 'cus_private'), 100);
+  const fields = webhookLogFields(paid, 'duplicate');
+  assert.deepEqual(fields, { event: paid.id, type: 'checkout.session.completed', outcome: 'duplicate' });
+  assert.doesNotMatch(JSON.stringify(fields), /cus_private|sub_1|cs_1/);
 });
 
 test('a redelivered event is processed once', async () => {
