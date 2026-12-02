@@ -10,7 +10,7 @@ import type { AdminLoginResult } from './admin.types.js';
 import { clearSessionCookieOptions, sessionCookieOptions } from '../../core/config/session-cookie.js';
 import { errorFields, log } from '../../core/logger.js';
 
-const cookieSettings = () => ({ production: env.NODE_ENV === 'production', domain: env.COOKIE_DOMAIN });
+const cookieSettings = () => ({ kind: 'admin' as const, production: env.NODE_ENV === 'production', domain: env.COOKIE_DOMAIN });
 
 const adminLoginBodySchema = z.object({
   email: z.email({ error: 'Enter a valid email address.' }),

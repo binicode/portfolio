@@ -26,15 +26,27 @@ export function parseCookieDomain(value: string | undefined): string | undefined
 }
 
 export interface SessionCookieSettings {
+  /** Whose session: the CMS admin's or a SaaS customer's. */
+  kind: 'admin' | 'customer';
   production: boolean;
   domain?: string;
 }
 
-export function sessionCookieOptions({ production, domain }: SessionCookieSettings): CookieOptions {
+/**
+ * SameSite per kind. Customers come back from Stripe (Checkout, the billing
+ * portal) by a link from Stripe's site, and a Strict cookie isn't sent on
+ * such a navigation, so they arrived signed out. Lax is sent on it, a
+ * top-level GET from another site, and still not on another site's POSTs,
+ * fetches or frames; the API changes nothing on GET. The admin never
+ * arrives from another site, so keeps Strict.
+ */
+const SAME_SITE = { admin: 'strict', customer: 'lax' } as const;
+
+export function sessionCookieOptions({ kind, production, domain }: SessionCookieSettings): CookieOptions {
   return {
     httpOnly: true,
     secure: production,
-    sameSite: 'strict',
+    sameSite: SAME_SITE[kind],
     path: '/',
     ...(domain ? { domain } : {}),
     maxAge: SESSION_MAX_AGE_MS,
