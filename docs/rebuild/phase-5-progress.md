@@ -328,7 +328,7 @@ Local production build against the mock API, 2026-12-02, Chromium from Playwrigh
 | --- | --- |
 | Lint, `tsc --noEmit` | Clean |
 | Unit tests | 44 of 44 pass |
-| e2e, full suite, desktop and Pixel 7 | Auth frame, journeys and pages specs: 65 passed, 5 skipped |
+| e2e, full suite, desktop and Pixel 7 | 151 passed, 13 skipped (the desktop-only and phone-only splits); 8 of them new for these screens |
 | axe (all six screens in the suite) | No serious or critical violations |
 | Horizontal overflow at 320, 375, 768, 1024, 1440px (log in, sign up, reset) and at 375 and 1440px (all six) | None; no console errors |
 | Screenshots reviewed | Fixed after review: "Create an account" and "Choose a new password" breaking beside the form at the h2 size (now the title size, balanced) |
