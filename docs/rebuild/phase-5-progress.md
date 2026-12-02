@@ -348,3 +348,56 @@ SEO is only `is-crawlable`: these screens are `noindex` by design, not only befo
 ### Open points
 
 - The sign-in screens are over the 141 KB JavaScript budget, as before: most of it is the forms' client code and the framework. They are not indexed pages, but they are where a visitor signs up, so the dashboard step looks at the shared client code.
+
+## Step 9: Creator Dashboard and settings
+
+**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/saas/dashboard` (before subscribing, after checkout, and subscribed) and `/saas/dashboard/settings`, in the approved identity. The data, the API calls, the subscription check and the account actions are unchanged.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Colour roles | Every dashboard component (`StatRail`, `FeatureTrends`, the two charts, `RepoShowcase`, `AccountCard`, `ActivityFeed`, `DeltaPill`, `RefreshControl`, `DashboardHeader`, `DashboardSkeleton`, the nav links and sidebar) moved off the legacy aliases (`signal`, `accent`, `card`, `muted`, `dim`) onto the token roles: aqua `primary`, `surface`, `subtle`, `muted-foreground`. Numbers lose the mono face; panels take the 14px radius; h1 and h2 are light, h3 semibold |
+| Frame | The sidebar and the phone bar sit on the dark ground; the product mark takes the 8px radius. A "Skip to content" link, as on the public pages, passes the sidebar's eight stops in one |
+| Cards | Flat `surface` panels with a border, not glass: a screen of a dozen cards reads calmer, and glass stays for the one panel that asks for an action |
+| Before subscribing | "Unlock your dashboard" and "Continue to checkout" in one glass panel, the sample dashboard below. The sample's account card now says "Choose what to track" and opens Settings; it said "Try it with your accounts" and opened the sign-up form, to a reader who is already signed in |
+| After checkout | "Payment received" in the same glass panel |
+| Settings | Three named panels on the surface: Sources (the form; new h2, so the page reads Sources, Billing, Delete account), Billing (only with a billing account), Delete account, edged in the error colour as the one irreversible action |
+| Status chips (`Badge`) | Outlined pills at 13px semibold, never filled, so the aqua "Pro" does not read as a button. The larger 15px chip cut the product name to "Creator Dashbo…" beside "Free"; with the smaller chip and the brand row's gaps 2px tighter, the name has 135px for the 132 it needs. The admin lists use the same primitive; their pages are step 10 |
+| Charts | A tooltip is capped at half the chart (`min(15rem, 50vw − 1.5rem)`). On a subscribed dashboard at 375px the wider tips made the page scroll sideways by 46px; this was there before the step and showed once the scratch mock returned a subscribed account |
+| Tests | `journeys.spec.ts`: before subscribing, the first Tab on the dashboard is "Skip to content" (desktop), the sample's link opens Settings and is not a sign-up link, and Settings shows Sources and Delete account (no Billing without a billing account). `a11y.spec.ts`: axe on the signed-in dashboard and Settings, desktop and phone |
+
+### Verification
+
+Local production build against the mock API, 2026-12-02, Chromium from Playwright 1.64.1. The suite's mock gives an account before subscribing; the subscribed dashboard was checked against a scratch copy of the mock that answers "active" with sample numbers (not committed).
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | 155 passed, 13 skipped (the desktop-only and phone-only splits); 4 of them new for these screens. After the last change (the sidebar's brand row spacing), `journeys.spec.ts` and `a11y.spec.ts` again: 55 passed, 5 skipped |
+| axe | No serious or critical violations on the dashboard before subscribing and on Settings (in the suite), and on the subscribed dashboard (scratch mock, same test) |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px | None on the subscribed dashboard, Settings and the dashboard before subscribing (46px at 375px on the subscribed dashboard before the chart fix) |
+| Screenshots reviewed | Fixed after review: the sidebar's product name cut off beside "Free"; the unnamed first panel on Settings; the sample's sign-up link for signed-in readers |
+| Keyboard (subscribed, 1440px) | Skip link, product name, Dashboard, Settings, the three sources, Portfolio, Log out, Refresh, the two charts (arrow-key readouts), "All 42 on GitHub", the repositories, "Manage sources", the activity links; every stop shows the 2px ring |
+
+**Lighthouse 13.6.0**, signed in (subscribed, scratch mock), local HTTP/1.1, indicative only:
+
+| Page, form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/saas/dashboard`, mobile (simulated throttling) | 100 | 0.8 s | 0.8 s | 60 ms | 0 | 100 | 100 | 63 |
+| `/saas/dashboard`, desktop | 100 | 0.2 s | 0.2 s | 0 ms | 0 | 100 | 100 | 63 |
+| `/saas/dashboard/settings`, mobile | 99 | 0.6 s | 0.6 s | 110 ms | 0 | 100 | 100 | 63 |
+| `/saas/dashboard/settings`, desktop | 100 | 0.2 s | 0.2 s | 20 ms | 0 | 100 | 100 | 63 |
+
+SEO is only `is-crawlable`: the dashboard is private and `noindex` by design.
+
+**Bytes** (gzip, signed in): `/saas/dashboard` HTML 22.3 KB, JavaScript 152.8 KB, CSS 14.9 KB, fonts 23.9 KB. `/saas/dashboard/settings`: HTML 9.1 KB, JavaScript 152.5 KB.
+
+**Shared client code** (the open point from steps 7 and 8): about 135 KB of the dashboard's JavaScript is the framework (React, the App Router runtime, `next/link`, redirects, error boundaries), loaded on every route. The dashboard's own client code is about 8 KB (the chart frames, Refresh, checkout, Log out, the API client). The assistant panel is not loaded on these pages. No shared module loads where it is not used, so there is nothing to cut here without dropping framework features.
+
+### Open points
+
+- The JavaScript budget (141 KB) is not met on the dashboard, the sign-in screens or `/saas` (152.8, about 160, 154.8 KB); see "Shared client code" above. On these routes the budget is above what the framework itself costs, so meeting it would mean dropping framework features.
+- The figure caption under the sample dashboard says "Hover the charts", which does not fit touch screens; the charts also answer taps and arrow keys. It is shared with `/saas` (step 7) and left as approved.
+- `client/src/components/saas/DashboardPoster.tsx` still renders nowhere (nothing imports it). It and the poster-only option in `FeatureTrends` (`splitAt="poster"`) can be removed in a separate change.
