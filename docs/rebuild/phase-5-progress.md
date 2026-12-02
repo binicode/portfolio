@@ -235,7 +235,7 @@ Local production build against the mock API, 2026-12-02, Chromium from Playwrigh
 | --- | --- |
 | Lint, `tsc --noEmit` | Clean |
 | Unit tests | 44 of 44 pass |
-| e2e, full suite, desktop and Pixel 7 | Case study and work specs: 26 passed |
+| e2e, full suite, desktop and Pixel 7 | 136 passed, 12 skipped (the desktop-only and phone-only splits); 12 of them new for this page. After the last spacing fix: case study, axe, pages and screens specs 77 passed, 7 skipped |
 | axe (both fixtures' pages in the suite) | No serious or critical violations |
 | Horizontal overflow at 320, 375, 768, 1024, 1440px | None; no console errors |
 | Screenshots reviewed at each width | Fixed after review: the sticky planner panel too narrow at 1024 to 1440px (its button label wrapped; the panel now sits beside the write-up only from 1280px, four columns wide), and a gap above a write-up that opens with a heading |
