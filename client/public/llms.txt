@@ -1,12 +1,12 @@
 # Biniyam Abera
 
-> Biniyam Abera is a full-stack software engineer with a background in civil engineering, building web applications and SaaS products with Next.js, TypeScript, Node.js, Express and MongoDB.
+> Biniyam Abera is a freelance full-stack and AI engineer with a background in civil engineering, based in Addis Ababa, Ethiopia. Biniyam builds SaaS platforms, AI applications and the integrations between them with Next.js, TypeScript, Node.js, Express and MongoDB.
 
 Certifications: Meta Front-End Developer and IBM JavaScript Back-End Developer professional certificates. This site is Biniyam's portfolio, and it also runs two working systems: a retrieval-augmented AI assistant, and a subscription SaaS product with Stripe billing.
 
 ## Pages
 
-- [Home](/): Introduction, selected work and background
+- [Home](/): Introduction, background, selected projects and capabilities; the AI assistant answers questions about Biniyam's work from Biniyam's own notes
 - [Work](/projects): Case studies of products Biniyam designed and built
 - [Creator Dashboard](/saas): A subscription SaaS that combines GitHub, YouTube and Hacker News numbers in one dashboard, with accounts and Stripe Checkout
 
