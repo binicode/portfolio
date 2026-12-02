@@ -357,6 +357,7 @@ The redesign changes presentation, so these must keep working exactly as now. Ea
 | 8 | Fallback model health warning | Watch | `gemini-4-hydrogen` once missed a health check right after a restart (finding 31). No action unless it recurs |
 | 9 | QA suite `client/e2e/qa/saas.qa.ts` | Claude, when next run | It still assumes that sign-up signs in (finding 16) |
 | 10 | Launch | End of Phase 5, user approval | Steps in `docs/deploy.md`, "Launch": move `@` and `www` to Netlify, `CLIENT_ORIGIN` to `www`, live Stripe keys, price, webhook and portal, `SITE_INDEXING=on`, Search Console |
+| 11 | Two critical Dependabot alerts (found 2026-12-02) | Claude, first thing in 8.1 | The advisory is `cross-spawn` GHSA-ghv9-86vm-4v8m: command injection on Windows when spawning batch files.<br>• **Affected:** 7.0.6, a development dependency in both packages, through ESLint 9.39.5. The fix is 7.1.0.<br>• **Exposure:** `npm audit --omit=dev` is clean, so nothing ships to production. It still matters, because the user develops on Windows.<br>• **Fix:** update the lockfiles inside the existing ranges, then run every check. Don't use `npm audit fix --omit=dev`: in Phase 4 it removed development packages from `node_modules`, and `npm ci` was needed to restore them |
 
 ### Open for Phase 5 (ask at the gates in section 8, not before)
 
@@ -386,7 +387,7 @@ The redesign changes presentation, so these must keep working exactly as now. Ea
 
 2. **Git author.** Set it as in section 2, from `git log -1 --format='%an <%ae>' origin/main`.
 3. **Toolchain.** Check that `node --version` shows 24. Then, in both `client/` and `server/`, run `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm run build`, and in `client/` also `npm run test:e2e` (with the placeholder public values from `ci.yml`). Record the baseline: counts, time, failures.
-4. **Advisories.** Run `npm audit --omit=dev` in each package. Check `npm outdated` for Next.js, React, Tailwind and Playwright, and read the release notes before any upgrade. Upgrades are proposals, not automatic.
+4. **Advisories.** Run `npm audit --omit=dev` in each package, and fix the two `cross-spawn` alerts (section 7, item 11) in their own commit, `fix(deps): …`. Check `npm outdated` for Next.js, React, Tailwind and Playwright, and read the release notes before any upgrade. Upgrades are proposals, not automatic.
 5. **Network.** Check reachability with `curl -sI`:
    - `https://new.biniyam.com` and `https://api.biniyam.com/health`;
    - two documentation hosts, for example `web.dev` and `tailwindcss.com`.
