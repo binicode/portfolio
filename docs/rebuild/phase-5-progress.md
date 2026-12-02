@@ -303,3 +303,48 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The LCP element is the he
 - `client/src/components/saas/DashboardPoster.tsx` is no longer rendered anywhere (the home page moved to a screenshot in the reference redesign). It is left for the dashboard step to remove or reuse, with the user's agreement.
 - The demo's dashboard keeps its current styling until step 9.
 - `/saas` JavaScript is 13.8 KB over the 141 KB budget, as before this step; the dashboard step is where it can come down.
+
+## Step 8: Creator Dashboard sign-in pages (2026-12-02)
+
+**Status:** built and verified locally on `rebuild/phase-5-handover`.
+**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/saas/signup`, `/saas/login`, `/saas/forgot-password`, `/saas/reset-password`, `/saas/verify-email` and `/saas/account-deleted`, in the approved identity. Forms, copy, validation and the sign-in flows are unchanged.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Frame (`AuthShell`) | The header has the monogram and name (as on the site; the monogram alone below 380px) and the way back with an aqua arrow, 44px tall. On phones the form starts near the top, so the keyboard does not cover it; from 1024px it is centred |
+| Product panel | From 1024px, beside the form, on the lit ground: the eyebrow "Creator Dashboard", "Your reach, in one dashboard." (light), the three sources with aqua nodes, and the dashboard's screenshot (sample data) running off the corner and fading out. The screenshot is decorative here (`alt=""`): the list above it says what it shows |
+| Headings | Each screen's h1 is light, at the title size (24–40px), balanced, so "Create an account" stays on one line beside the form |
+| Fields and alerts | `field-styles.ts` and `Alert`: the 8px control radius and the sunken `subtle` surface; the info alert in aqua. These primitives are shared, so the settings and admin forms get the same fields now; their pages follow in steps 9 and 10 |
+| Admin sign-in | It uses the same `AuthShell` (without the panel), so its frame changes with this step; its form is step 10 |
+| Tests | New `e2e/auth-frame.spec.ts`: on three screens, "Product overview" returns to `/saas` and the monogram to the home page; the product panel shows from 1024px with its three sources and is hidden on phones, where the h1 is on the first screen. The flows themselves stay covered by `journeys.spec.ts` |
+
+### Verification
+
+Local production build against the mock API, 2026-12-02, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | Auth frame, journeys and pages specs: 65 passed, 5 skipped |
+| axe (all six screens in the suite) | No serious or critical violations |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px (log in, sign up, reset) and at 375 and 1440px (all six) | None; no console errors |
+| Screenshots reviewed | Fixed after review: "Create an account" and "Choose a new password" breaking beside the form at the h2 size (now the title size, balanced) |
+| Keyboard | Monogram, "Product overview", the fields, "Forgot your password?", the submit button, the link to the other screen. Fields show focus by an aqua edge and a soft aqua ring; links and buttons by the 2px ring |
+
+**Lighthouse 13.6.0**, `http://localhost:3100/saas/signup` (local HTTP/1.1, indicative only):
+
+| Form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile, simulated throttling | 99 | 0.9 s | 0.9 s | 120 ms | 0 | 100 | 100 | 63 |
+| Desktop | 100 | 0.3 s | 0.6 s | 10 ms | 0 | 100 | 100 | 66 |
+
+SEO is only `is-crawlable`: these screens are `noindex` by design, not only before launch. On desktop the LCP element is the panel's screenshot.
+
+**Bytes** (gzip): `/saas/login` HTML 6.8 KB, JavaScript 162.4 KB (158.3 before this step; the screenshot brings next/image's client component, which the other pages already load through the footer), CSS 15.0 KB, fonts 23.9 KB. `/saas/signup`: JavaScript 159.2 KB.
+
+### Open points
+
+- The sign-in screens are over the 141 KB JavaScript budget, as before: most of it is the forms' client code and the framework. They are not indexed pages, but they are where a visitor signs up, so the dashboard step looks at the shared client code.

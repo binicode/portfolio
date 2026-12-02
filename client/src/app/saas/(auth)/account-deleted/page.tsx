@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function AccountDeletedPage() {
   return (
     <div className="space-y-5" role="status">
-      <h1 className="text-h2 font-medium">Your account is deleted</h1>
+      <h1 className="text-balance text-title font-light">Your account is deleted</h1>
       <p className="text-muted-foreground">
         Your settings are gone and any subscription was cancelled. Stripe keeps its own record of past payments.
       </p>

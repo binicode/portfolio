@@ -35,7 +35,7 @@ export default function ResetPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <h1 className="text-h2 font-medium">Choose a new password</h1>
+        <h1 className="text-balance text-title font-light">Choose a new password</h1>
         <p className="mt-2 text-muted-foreground">Every device signed in to your account will be signed out.</p>
       </div>
 
