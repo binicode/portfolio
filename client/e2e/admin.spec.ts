@@ -59,6 +59,10 @@ test('inquiries: the count, the brief, and marking read and unread', async ({ pa
   await expect(first).toContainText('New');
   await expect(first.getByRole('link', { name: 'visitor@example.com' })).toHaveAttribute('href', 'mailto:visitor@example.com');
 
+  // Each row's buttons name their inquiry, so a list of buttons tells them apart.
+  await expect(page.getByRole('button', { name: 'Delete the inquiry from Fixture Visitor' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Delete the inquiry from Second Fixture' })).toBeVisible();
+
   await first.getByText('Brief and answers').click();
   await expect(first.getByText('A test enquiry from the end-to-end suite.')).toBeVisible();
 

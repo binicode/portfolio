@@ -47,9 +47,11 @@ export default function InquiryActions({ id, name, read }: InquiryActionsProps) 
           onClick={() => void run('read', () => setInquiryRead(id, !read), 'Couldn’t update it. Try again.')}
         >
           {read ? 'Mark unread' : 'Mark read'}
+          <span className="sr-only"> the inquiry from {name}</span>
         </Button>
         <Button variant="danger" size="sm" isLoading={busy === 'delete'} disabled={busy !== null} loadingText="Deleting…" onClick={remove}>
           Delete
+          <span className="sr-only"> the inquiry from {name}</span>
         </Button>
       </div>
       {error && (
