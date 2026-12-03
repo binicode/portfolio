@@ -6,7 +6,7 @@ import { attachFullPage, collectPageErrors } from './support';
 // Project data comes from e2e/fixtures/projects.json, through the stand-in
 // in e2e/mock-api.
 const pages = [
-  { path: '/', h1: 'Your product, built to hold up.' },
+  { path: '/', h1: 'Ideas into intelligent digital products.' },
   { path: '/projects', h1: 'Work' },
   { path: '/projects/fixture-storefront', h1: 'Fixture Storefront' },
   { path: '/saas', h1: /Stars, subscribers, mentions\. One dashboard\./ },
@@ -65,6 +65,39 @@ for (const path of ['/', '/projects', '/projects/fixture-storefront', '/saas', '
     const response = await request.get(new URL(image!).pathname);
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toBe('image/png');
-    expect(await page.locator('meta[name="twitter:image"]').getAttribute('content')).toMatch(/\/opengraph-image$/);
+    // The X card is filled from the page's own Open Graph fields, not the home page's.
+    const twitter = async (name: string) => page.locator(`meta[name="twitter:${name}"]`).getAttribute('content');
+    expect(await twitter('card')).toBe('summary_large_image');
+    expect(await twitter('title')).toBe(await og('title'));
+    expect(await twitter('description')).toBe(await og('description'));
+    expect(await twitter('image')).toMatch(/\/opengraph-image$/);
   });
 }
+
+test('the site icons: the monogram as SVG, the .ico fallback and the Apple touch icon', async ({ page, request }) => {
+  await page.goto('/');
+  const icons = [
+    { selector: 'link[rel="icon"][type="image/svg+xml"]', type: 'image/svg+xml' },
+    { selector: 'link[rel="icon"][href*="favicon.ico"]', type: 'image/x-icon' },
+    { selector: 'link[rel="apple-touch-icon"]', type: 'image/png' },
+  ];
+  for (const { selector, type } of icons) {
+    const href = await page.locator(selector).getAttribute('href');
+    const response = await request.get(href!);
+    expect(response.status(), selector).toBe(200);
+    expect(response.headers()['content-type'], selector).toBe(type);
+  }
+});
+
+// The e2e build is a pre-launch build (no SITE_INDEXING): crawlers may come
+// in, and every response tells them not to index it.
+test('before launch: crawling allowed, noindex on pages and files, no sitemap line', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  const text = await robots.text();
+  expect(text).toMatch(/^Allow: \/$/m);
+  expect(text).not.toMatch(/^Disallow: \/$/m);
+  expect(text).not.toMatch(/^Sitemap:/m);
+  for (const path of ['/', '/projects', '/llms.txt', '/opengraph-image']) {
+    expect((await request.get(path)).headers()['x-robots-tag'], path).toBe('noindex, nofollow');
+  }
+});

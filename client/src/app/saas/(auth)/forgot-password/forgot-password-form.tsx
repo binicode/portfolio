@@ -32,7 +32,7 @@ export default function ForgotPasswordForm() {
   if (sent) {
     return (
       <div className="space-y-5" role="status">
-        <h1 className="text-h2 font-medium">Check your inbox</h1>
+        <h1 className="text-balance text-title font-light">Check your inbox</h1>
         <p className="text-muted-foreground">
           If <span className="font-medium text-foreground">{email.trim()}</span> has an account, a reset link is on its
           way. It works once, for 30 minutes.
@@ -49,7 +49,7 @@ export default function ForgotPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <h1 className="text-h2 font-medium">Reset your password</h1>
+        <h1 className="text-balance text-title font-light">Reset your password</h1>
         <p className="mt-2 text-muted-foreground">We&apos;ll email you a link to choose a new one.</p>
       </div>
 

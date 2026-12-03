@@ -14,17 +14,23 @@ export default async function SettingsPage() {
   return (
     <div className="container-page py-[clamp(2.5rem,6vw,4.5rem)]">
       <div className="max-w-xl">
-        <h1 className="text-h2 font-medium">Settings</h1>
-        <p className="mt-3 text-muted-foreground">Choose what to track.</p>
-        <SettingsForm
-          initialGithubUsername={me.githubUsername ?? ''}
-          initialYoutubeChannelId={me.youtubeChannelId ?? ''}
-          initialBrandSearchQuery={me.brandSearchQuery ?? ''}
-        />
+        <h1 className="text-h2 font-light">Settings</h1>
+        <p className="mt-3 text-foreground/80">Choose what to track.</p>
+        {/* Each panel is named, like the sidebar's groups, so the page reads as Sources, Billing, Delete account. */}
+        <section aria-labelledby="sources-heading" className="mt-8 rounded-panel border border-border bg-surface p-5 sm:p-7">
+          <h2 id="sources-heading" className="mb-5 text-h3 font-semibold">
+            Sources
+          </h2>
+          <SettingsForm
+            initialGithubUsername={me.githubUsername ?? ''}
+            initialYoutubeChannelId={me.youtubeChannelId ?? ''}
+            initialBrandSearchQuery={me.brandSearchQuery ?? ''}
+          />
+        </section>
 
         {me.hasBillingAccount && (
-          <section aria-labelledby="billing-heading" className="mt-14 border-t border-border pt-8">
-            <h2 id="billing-heading" className="text-h3 font-medium">
+          <section aria-labelledby="billing-heading" className="mt-6 rounded-panel border border-border bg-surface p-5 sm:p-7">
+            <h2 id="billing-heading" className="text-h3 font-semibold">
               Billing
             </h2>
             <p className="mt-2 mb-5 text-sm text-muted-foreground">Change your card, download invoices or cancel, on Stripe.</p>
@@ -32,8 +38,9 @@ export default async function SettingsPage() {
           </section>
         )}
 
-        <section aria-labelledby="delete-heading" className="mt-14 border-t border-border pt-8">
-          <h2 id="delete-heading" className="text-h3 font-medium">
+        {/* The one irreversible action, set apart by its edge in the error colour. */}
+        <section aria-labelledby="delete-heading" className="mt-6 rounded-panel border border-destructive/35 bg-surface p-5 sm:p-7">
+          <h2 id="delete-heading" className="text-h3 font-semibold">
             Delete account
           </h2>
           <DeleteAccountForm hasSubscription={me.subscriptionStatus === 'active' || me.subscriptionStatus === 'past_due'} />

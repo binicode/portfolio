@@ -1,32 +1,29 @@
+import { ArrowRight } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
-import { buttonClasses } from '@/components/ui/button-styles';
 import { buildFromStack } from '@/lib/discovery/flow';
 import { PLANNER_NOTE } from '@/lib/site';
 
 interface ProjectCtaProps {
-  title: string;
   techStack: readonly string[];
   className?: string;
 }
 
 /**
  * The case study's call to action, where interest peaks: plan a project
- * like this one (the planner opens with its type preselected), or ask how
- * it was built (the question is placed in the chat box, ready to send).
+ * like this one (the planner opens with its type preselected from the
+ * project's stack). Asking how it was built is the page header's action.
  */
-export default function ProjectCta({ title, techStack, className = '' }: ProjectCtaProps) {
+export default function ProjectCta({ techStack, className = '' }: ProjectCtaProps) {
   return (
-    <div className={className}>
-      <p className="font-medium">Need something like this?</p>
-      <p className="mt-1 text-body-sm text-muted-foreground">{PLANNER_NOTE}</p>
-      <div className="mt-4 flex flex-wrap gap-2 lg:flex-col">
-        <OpenChatButton mode="discovery" build={buildFromStack(techStack)} className={buttonClasses('accent', 'sm')}>
-          Plan a similar project
-        </OpenChatButton>
-        <OpenChatButton mode="chat" question={`How was ${title} built?`} className={buttonClasses('secondary', 'sm')}>
-          Ask how it was built
-        </OpenChatButton>
-      </div>
+    <div className={`glass rounded-panel p-6 sm:p-7 ${className}`}>
+      <p className="text-h3 font-semibold">Need something like this?</p>
+      <p className="mt-2 text-body-sm text-foreground/70">{PLANNER_NOTE}</p>
+      <OpenChatButton mode="discovery" build={buildFromStack(techStack)} className="cta-pill mt-6">
+        Plan a similar project
+        <span className="cta-disc">
+          <ArrowRight aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+        </span>
+      </OpenChatButton>
     </div>
   );
 }

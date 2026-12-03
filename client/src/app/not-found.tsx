@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 
 /**
  * Unmatched URLs anywhere in the app. Mounts the assistant like the public
- * layout, so the header's and footer's "Plan your project" work here too.
+ * layout, so the header's "Talk to my AI" and the footer's planner work here too.
  */
 export default function RootNotFound() {
   return (
-    <div className="site-frame flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col">
       <SiteHeader />
       <main id="main" className="flex-1">
         <StatusMessage

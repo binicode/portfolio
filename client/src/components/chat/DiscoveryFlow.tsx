@@ -6,6 +6,8 @@ import { streamDiscovery } from '@/lib/ai-chat-client';
 import { copyText } from '@/lib/copy-text';
 import { CONTACT_MAX, NAME_MAX, contactKind, validateInquiry, type ContactKind, type InquiryErrors } from '@/lib/inquiry';
 import { sendInquiry } from '@/lib/inquiry-client';
+import { buttonClasses } from '@/components/ui/button-styles';
+import { fieldControlClasses, fieldErrorClasses, fieldLabelClasses } from '@/components/ui/field-styles';
 import BriefText from './BriefText';
 import {
   NOT_SURE,
@@ -357,25 +359,26 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
 
   return (
     <>
-      <div ref={scrollRef} tabIndex={-1} className="relative flex-1 overflow-y-auto overscroll-contain px-5 py-5 outline-none">
-        <div role="log" aria-live="polite" aria-busy={streaming?.kind === 'insight'} className="space-y-3">
-          <Bubble>
+      <div ref={scrollRef} tabIndex={-1} className="relative flex-1 scroll-py-3 overflow-y-auto overscroll-contain px-5 py-5 outline-none">
+        <div role="log" aria-live="polite" aria-busy={streaming?.kind === 'insight'} className="space-y-4">
+          <Said>
             {PLANNER_NOTE} Tap any answer to change it.
-          </Bubble>
+          </Said>
 
           {answered.map((item) => (
             <Fragment key={item.id}>
-              <Bubble>{item.prompt(answers)}</Bubble>
-              <div className="flex justify-end" data-anchor={item === last && !done ? true : undefined}>
+              <Said>{item.prompt(answers)}</Said>
+              {/* The visitor's answer: the chat's sunken bubble, a button that reopens the question. */}
+              <div className="flex justify-end pl-10" data-anchor={item === last && !done ? true : undefined}>
                 <button
                   type="button"
                   onClick={() => edit(item)}
-                  className="group flex max-w-[85%] items-start gap-2 rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-left text-sm leading-relaxed text-primary-foreground transition-opacity hover:opacity-90"
+                  className="group flex items-start gap-2.5 rounded-panel border border-border bg-subtle px-4 py-2.5 text-left text-body-sm text-foreground transition-colors duration-150 hover:border-primary/55"
                 >
                   <span className="sr-only">You answered: </span>
                   <span>{describe(item, answers[item.id], answers, other).join(', ')}</span>
                   <span className="sr-only">. Change this answer</span>
-                  <Pencil aria-hidden="true" className="mt-1 h-3 w-3 shrink-0 text-primary-foreground/60 transition-colors group-hover:text-primary-foreground" strokeWidth={2} />
+                  <Pencil aria-hidden="true" className="mt-[0.3125rem] size-3.5 shrink-0 text-muted-foreground transition-colors duration-150 group-hover:text-primary" strokeWidth={1.75} />
                 </button>
               </div>
               {insights[item.id] && <Insight>{insights[item.id]}</Insight>}
@@ -402,14 +405,15 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
         )}
 
         {done && (
-          <section aria-labelledby="discovery-brief" data-anchor className="animate-fade-in mt-5 rounded-lg border border-border bg-card p-4">
-            <h3 id="discovery-brief" className="text-sm font-semibold">
+          // The result, and the one place the planner asks for an action: glass.
+          <section aria-labelledby="discovery-brief" data-anchor className="glass mt-6 rounded-panel p-5 motion-safe:animate-fade-in">
+            <h3 id="discovery-brief" className="text-h3 font-light">
               Your project brief
             </h3>
             <p role="status" className="sr-only">
               {streaming?.kind === 'brief' ? 'Writing your brief.' : brief ? 'Your brief is ready.' : ''}
             </p>
-            {streaming?.kind === 'brief' && !streaming.text && <p className="mt-3 text-sm text-muted-foreground">Writing your brief…</p>}
+            {streaming?.kind === 'brief' && !streaming.text && <p className="mt-3 text-body-sm text-muted-foreground">Writing your brief…</p>}
             <BriefText text={briefText} />
 
             {!streaming && !brief && (
@@ -417,28 +421,28 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
                 type="button"
                 data-autofocus
                 onClick={() => stream('brief', 'brief', answers, other)}
-                className="mt-3 inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
+                className={buttonClasses('primary', 'sm', 'mt-4')}
               >
                 Write my brief
               </button>
             )}
 
             {!streaming && brief && (
-              <div className="mt-4 border-t border-border pt-4">
+              <div className="mt-5 border-t border-border pt-5">
                 {sentVia ? (
                   <>
-                    <h4 tabIndex={-1} data-autofocus className="flex items-center gap-1.5 text-sm font-medium outline-none">
-                      <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-signal" strokeWidth={2.25} />
+                    <h4 tabIndex={-1} data-autofocus className="flex items-center gap-2 text-body-sm font-semibold outline-none">
+                      <Check aria-hidden="true" className="size-4 shrink-0 text-success" strokeWidth={2.25} />
                       Brief sent
                     </h4>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-1 text-body-sm text-muted-foreground">
                       Thanks. I’ll read it and reply {sentVia === 'email' ? 'by email' : 'on LinkedIn'}.
                     </p>
                   </>
                 ) : sendState === 'failed' || sendState === 'limited' ? (
                   <>
-                    <h4 className="text-sm font-medium">Send it to me</h4>
-                    <p role="alert" className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    <h4 className="text-body-sm font-semibold">Send it to me</h4>
+                    <p role="alert" className="mt-1 text-caption text-muted-foreground">
                       {sendState === 'limited' ? 'You’ve sent a few briefs already, so this one can’t go through here.' : 'Your brief couldn’t be sent just now.'}{' '}
                       The button copies it and opens my LinkedIn. Press Message there, then paste.
                     </p>
@@ -449,7 +453,7 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
                       rel="noopener noreferrer"
                       data-autofocus
                       onClick={() => void copyBrief()}
-                      className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-bright"
+                      className={buttonClasses('primary', 'md', 'mt-4 w-full')}
                     >
                       Copy brief and message me
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -458,13 +462,13 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
                   </>
                 ) : (
                   <form onSubmit={sendBrief} noValidate aria-labelledby="discovery-send">
-                    <h4 id="discovery-send" tabIndex={-1} data-autofocus className="text-sm font-medium outline-none">
+                    <h4 id="discovery-send" tabIndex={-1} data-autofocus className="text-body-sm font-semibold outline-none">
                       Send it to me
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    <p className="mt-1 text-caption text-muted-foreground">
                       Your brief and answers come straight to me. Tell me where to reply.
                     </p>
-                    <div className="mt-3 space-y-2.5">
+                    <div className="mt-4 space-y-4">
                       <Field
                         ref={nameRef}
                         id="inquiry-name"
@@ -501,24 +505,24 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
                       type="submit"
                       aria-busy={sendState === 'sending' || undefined}
                       disabled={sendState === 'sending'}
-                      className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-bright disabled:opacity-70"
+                      className={buttonClasses('primary', 'md', 'mt-5 w-full')}
                     >
                       {sendState === 'sending' ? 'Sending…' : 'Send brief'}
                       {sendState !== 'sending' && <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />}
                     </button>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    <p className="mt-2.5 text-caption text-muted-foreground">
                       Only I see this, and only to reply to you. Deleted after 12 months.
                     </p>
                   </form>
                 )}
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-4">
+                <div className="mt-2 flex flex-wrap items-center gap-x-4">
                   {!sentVia && sendState !== 'failed' && sendState !== 'limited' && (
                     <a
                       href={contactHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => void copyBrief()}
-                      className="inline-flex h-9 items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex h-10 items-center gap-1 text-caption font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
                     >
                       Copy brief and message me on LinkedIn
                       <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -529,7 +533,7 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
                     <button
                       type="button"
                       onClick={retrySend}
-                      className="inline-flex h-9 items-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex h-10 items-center text-caption font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
                     >
                       Try sending again
                     </button>
@@ -537,7 +541,7 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
                   <button
                     type="button"
                     onClick={() => void copyBrief()}
-                    className="inline-flex h-9 items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex h-10 items-center gap-1.5 text-caption font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
                   >
                     {copied === 'done' ? (
                       <Check aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
@@ -550,17 +554,17 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
                     <button
                       type="button"
                       onClick={onAsk}
-                      className="inline-flex h-9 items-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex h-10 items-center text-caption font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
                     >
                       {sentVia ? 'Ask a question' : 'Ask a question first'}
                     </button>
                   )}
                 </div>
-                <p role="status" className="text-xs text-muted-foreground">
+                <p role="status" className="text-caption text-muted-foreground">
                   {copied === 'done' ? (sentVia ? 'Brief copied.' : 'Brief copied. Paste it into your message.') : ''}
                 </p>
                 {copied === 'failed' && (
-                  <p role="alert" className="text-xs text-muted-foreground">
+                  <p role="alert" className="text-caption text-muted-foreground">
                     Couldn’t copy. Select the brief above and copy it.
                   </p>
                 )}
@@ -575,20 +579,20 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
           type="button"
           onClick={() => last && edit(last)}
           disabled={!last}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg px-2.5 text-xs text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent"
+          className={FOOT_BUTTON}
         >
-          <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+          <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.75} />
           Back
         </button>
 
         <div className="min-w-0 flex-1">
-          <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-foreground/10">
+          <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-border">
             <div
-              className="h-full origin-left rounded-full bg-signal transition-transform duration-300 ease-out"
+              className="h-full origin-left rounded-full bg-path transition-transform duration-200 ease-out motion-reduce:transition-none"
               style={{ transform: `scaleX(${pct})` }}
             />
           </div>
-          <p className="mt-1 text-center text-micro text-muted-foreground">
+          <p className="mt-1.5 text-center text-caption tabular-nums text-muted-foreground">
             {done ? (
               'Brief'
             ) : (
@@ -604,7 +608,7 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
           <button
             type="button"
             onClick={startOver}
-            className="inline-flex h-10 items-center rounded-lg px-2.5 text-xs text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+            className={FOOT_BUTTON}
           >
             Start over
           </button>
@@ -613,7 +617,7 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
             type="button"
             onClick={() => question && commit(question, [SKIPPED])}
             disabled={!question}
-            className="inline-flex h-10 items-center rounded-lg px-2.5 text-xs text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent"
+            className={FOOT_BUTTON}
           >
             Skip
           </button>
@@ -623,25 +627,22 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
   );
 }
 
-function Bubble({ id, children }: { id?: string; children: ReactNode }) {
-  return (
-    <div className="flex justify-start">
-      <p id={id} className="max-w-[85%] rounded-2xl rounded-bl-sm border border-border bg-card px-4 py-2.5 text-sm leading-relaxed">
-        {children}
-      </p>
-    </div>
-  );
+/** Back, Skip and Start over: quiet text buttons in the planner's footer. */
+const FOOT_BUTTON =
+  'inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-caption font-medium text-muted-foreground transition-colors duration-150 hover:bg-subtle hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent';
+
+/** The assistant's words: plain text, as in the chat, with no bubble. */
+function Said({ children }: { children: ReactNode }) {
+  return <p className="text-body-sm leading-relaxed text-foreground/75">{children}</p>;
 }
 
-/** A recommendation: an assistant message with a rust rule, so advice reads apart from questions. */
+/** A recommendation: an assistant message with an aqua rule, so advice reads apart from questions. */
 function Insight({ children }: { children: ReactNode }) {
   return (
-    <div className="flex justify-start">
-      <p className="max-w-[85%] border-l-2 border-signal py-0.5 pl-3 text-sm leading-relaxed text-foreground">
-        <span className="sr-only">Recommendation: </span>
-        {children}
-      </p>
-    </div>
+    <p className="border-l-2 border-path py-0.5 pl-3.5 text-body-sm leading-relaxed text-foreground">
+      <span className="sr-only">Recommendation: </span>
+      {children}
+    </p>
   );
 }
 
@@ -675,17 +676,19 @@ function QuestionCard({ question, answers, draft, otherDraft, onToggle, onPick, 
   const choose = (id: string) => (question.multiple || id === OTHER ? onToggle(id) : onPick(id));
 
   return (
-    <div role="group" aria-labelledby={promptId} className="animate-fade-in mt-3">
-      <Bubble id={promptId}>
+    <div role="group" aria-labelledby={promptId} className="@container mt-5 motion-safe:animate-fade-in">
+      {/* The question being asked now: the one line in full ivory. */}
+      <p id={promptId} className="font-medium leading-snug text-foreground">
         {question.prompt(answers)}
         {question.multiple && (
-          <span className="mt-0.5 block text-xs text-muted-foreground">
+          <span className="mt-1 block text-caption font-normal text-muted-foreground">
             {question.max ? `Pick up to ${question.max}.` : 'Pick any that apply.'}
           </span>
         )}
-      </Bubble>
+      </p>
 
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      {/* Two columns once the panel has room (18rem), one on the narrowest phones. */}
+      <div className="mt-3.5 grid gap-2 @2xs:grid-cols-2">
         {options.map((option) => {
           const on = draft.includes(option.id);
           return (
@@ -696,8 +699,8 @@ function QuestionCard({ question, answers, draft, otherDraft, onToggle, onPick, 
               disabled={question.multiple && !on && atMax}
               data-autofocus={option.id === focusId ? true : undefined}
               onClick={() => choose(option.id)}
-              className={`flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-sm leading-snug transition-colors disabled:opacity-40 ${
-                on ? 'border-signal bg-signal/10' : 'border-border bg-card hover:border-foreground/40'
+              className={`flex min-h-12 items-center gap-2.5 rounded-control border px-3 py-2 text-left text-body-sm leading-snug transition-colors duration-150 disabled:opacity-40 ${
+                on ? 'border-primary bg-primary/10' : 'border-input bg-subtle hover:border-foreground/60'
               }`}
             >
               {question.multiple && <Tick on={on} />}
@@ -708,7 +711,7 @@ function QuestionCard({ question, answers, draft, otherDraft, onToggle, onPick, 
       </div>
 
       {(question.other || question.notSure) && (
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {question.other && (
             <Chip on={otherOn} disabled={question.multiple && !otherOn && atMax} onClick={() => choose(OTHER)}>
               Other
@@ -742,7 +745,7 @@ function QuestionCard({ question, answers, draft, otherDraft, onToggle, onPick, 
               }
             }}
             placeholder="Describe it in a few words"
-            className="h-11 w-full rounded-lg border border-input bg-transparent px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30 pointer-coarse:text-base"
+            className={fieldControlClasses}
           />
         </div>
       )}
@@ -752,7 +755,7 @@ function QuestionCard({ question, answers, draft, otherDraft, onToggle, onPick, 
           type="button"
           onClick={onContinue}
           disabled={!canContinue}
-          className="mt-3 inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity disabled:opacity-40"
+          className={buttonClasses('primary', 'sm', 'mt-4')}
         >
           Continue
         </button>
@@ -765,11 +768,11 @@ function Tick({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors ${
-        on ? 'border-signal bg-signal text-signal-foreground' : 'border-input'
+      className={`grid size-4 shrink-0 place-items-center rounded-[4px] border transition-colors duration-150 ${
+        on ? 'border-primary bg-primary text-primary-foreground' : 'border-input'
       }`}
     >
-      {on && <Check className="h-3 w-3" strokeWidth={3} />}
+      {on && <Check className="size-3" strokeWidth={3} />}
     </span>
   );
 }
@@ -781,8 +784,8 @@ function Chip({ on, disabled, onClick, children }: { on: boolean; disabled?: boo
       aria-pressed={on}
       disabled={disabled}
       onClick={onClick}
-      className={`inline-flex h-10 items-center rounded-lg border px-3.5 text-xs transition-colors disabled:opacity-40 ${
-        on ? 'border-signal bg-signal/10 text-foreground' : 'border-dashed border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground'
+      className={`inline-flex h-10 items-center rounded-full border px-4 text-caption font-medium transition-colors duration-150 disabled:opacity-40 ${
+        on ? 'border-primary bg-primary/10 text-foreground' : 'border-dashed border-input text-muted-foreground hover:border-foreground/60 hover:text-foreground'
       }`}
     >
       {children}
@@ -802,7 +805,7 @@ function Field({ id, label, error, ref, ...input }: FieldProps) {
   const errorId = `${id}-error`;
   return (
     <div>
-      <label htmlFor={id} className="block text-xs text-muted-foreground">
+      <label htmlFor={id} className={fieldLabelClasses}>
         {label}
       </label>
       <input
@@ -811,13 +814,11 @@ function Field({ id, label, error, ref, ...input }: FieldProps) {
         type="text"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`mt-1 h-11 w-full rounded-lg border bg-transparent px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 pointer-coarse:text-base ${
-          error ? 'border-destructive focus:border-destructive focus:ring-destructive/30' : 'border-input focus:border-ring focus:ring-ring/30'
-        }`}
+        className={`mt-2 ${fieldControlClasses}`}
         {...input}
       />
       {error && (
-        <p id={errorId} className="mt-1 text-xs text-destructive">
+        <p id={errorId} className={fieldErrorClasses}>
           {error}
         </p>
       )}

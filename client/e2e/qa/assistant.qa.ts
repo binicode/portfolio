@@ -20,7 +20,7 @@ test.beforeEach(async ({ diag }) => {
 });
 
 async function openAssistant(page: Page) {
-  await page.getByRole('button', { name: /^(Ask the assistant|Ask AI)$/ }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' }).click();
   const dialog = page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
   await expect(dialog).toBeVisible();
   return dialog;
@@ -113,7 +113,7 @@ test.describe('general chat', () => {
     await page.goto('/');
     const dialog = await openAssistant(page);
     await dialog.getByRole('button', { name: 'What have you shipped?' }).click();
-    const bubble = dialog.getByRole('log').locator('div.rounded-2xl').last();
+    const bubble = dialog.getByRole('log').locator('.whitespace-pre-wrap').last();
     await expect(bubble).not.toHaveText('Thinking…');
     diag.note('rateLimitMessageShown', await bubble.innerText());
     await media.shot('errors', 'chat-rate-limited-429', { locator: dialog });

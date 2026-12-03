@@ -486,9 +486,10 @@ and the plan before Phase 4 starts.
 
 ### Phase 4 --- Complete the MVP
 
-**Status:** in progress (step 4.6, deployment, on `rebuild/phase-4-live-checkout`), following
-`docs/rebuild/phase-3-plan.md` section 4. Progress, findings and test
-counts: `docs/rebuild/phase-4-mvp.md`.
+**Status:** done 2026-12-02 (all pull requests merged into `main`),
+following `docs/rebuild/phase-3-plan.md` section 4. Verified live on the
+staging address. Progress, findings, test counts and the leftovers that
+need the user: `docs/rebuild/phase-4-mvp.md`.
 
 **Model:** Sonnet 5.5, High; Opus 5.5, High for security-critical work.
 
@@ -499,6 +500,14 @@ only when it has been tested (unit, e2e, or a documented run in a real
 browser).
 
 ### Phase 5 --- UI/UX
+
+**Status:** work done 2026-12-03 on `rebuild/phase-5-handover`
+(continued from `rebuild/phase-5-redesign`), following
+`PORTFOLIO-REDESIGN-HANDOVER.md` section 8; not yet merged. The launch is
+the user's decision: checklist and leftovers in
+`docs/rebuild/phase-5-progress.md`, "8.8.5". Records:
+`docs/rebuild/phase-5-*.md`; the maintained design reference is
+`client/DESIGN-SYSTEM.md`.
 
 **Model:** Opus 5.5, High for design-system decisions; Sonnet 5.5,
 Medium / High for implementation.
@@ -572,8 +581,9 @@ The user prefers direct, honest, practical guidance.
     expressjs.com, mongoosejs.com, www.mongodb.com, docs.stripe.com,
     ai.google.dev, aistudio.google.com, docs.voyageai.com, tailwindcss.com,
     playwright.dev, zod.dev, developer.mozilla.org,
-    cheatsheetseries.owasp.org, web.dev, developers.google.com and
-    code.claude.com, plus the package registries. Check versions with
+    cheatsheetseries.owasp.org, web.dev, developers.google.com,
+    code.claude.com, www.w3.org, www.nngroup.com, arxiv.org and
+    en.wikipedia.org, plus the package registries. Check versions with
     `npm view <package> version`. In cloud sessions the page-fetch tool
     cannot reach these hosts; fetch them with `curl` (which goes through
     the environment's proxy) into a new scratch folder and read the text.

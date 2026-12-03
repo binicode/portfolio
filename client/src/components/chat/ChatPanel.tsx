@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowRight, ArrowUp, X } from 'lucide-react';
+import { ArrowRight, ArrowUp, Sparkles, X } from 'lucide-react';
 import { getChatHistory, getOrCreateSessionId, streamChatMessage } from '@/lib/ai-chat-client';
 import type { ChatMessage, RetrievedSource } from '@/types/chat';
 import type { AssistantMode } from './chat-events';
@@ -189,31 +189,38 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
         // close button leave, and focus returns to the opener (ChatLauncher).
         if (e.key === 'Tab') trapFocus(e, panelRef.current);
       }}
-      className="theme-ink animate-fade-in fixed bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem+var(--frame))] right-[calc(0.75rem+var(--frame))] z-40 flex h-[min(34rem,calc(100dvh-7rem-2*var(--frame)))] w-[calc(100vw-1.5rem-2*var(--frame))] flex-col overflow-hidden rounded-xl border border-border shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)] sm:right-[calc(1.5rem+var(--frame))] sm:w-[24rem]"
+      // Phones: from just under the header to 12px above Netlify's badge
+      // (--badge-h), so the brief and its form have room. From 640px: a 26rem
+      // panel at the bottom right, 24px in from the edge and above the badge.
+      className="fixed bottom-[calc(max(var(--badge-h),env(safe-area-inset-bottom))+0.75rem)] right-3 top-[calc(var(--header-h)+0.5rem)] z-40 flex w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-panel bg-surface text-foreground shadow-pop motion-safe:animate-fade-in sm:bottom-[calc(var(--badge-h)+1.5rem)] sm:right-6 sm:top-auto sm:h-[min(36rem,calc(100dvh-var(--header-h)-var(--badge-h)-2.5rem))] sm:w-[26rem]"
     >
-      <div className="border-b border-border px-5 pb-3 pt-2.5">
-        <div className="flex items-center justify-between">
-          <h2 id="assistant-title" className="text-sm font-semibold">
+      {/* The title carries the header button's sparkle, so the panel reads as
+          what that button opened; the modes are marked like the header's
+          current page, with an aqua line. */}
+      <div className="border-b border-border px-5">
+        <div className="flex h-14 items-center justify-between">
+          <h2 id="assistant-title" className="flex items-center gap-2 text-body-sm font-semibold">
+            <Sparkles aria-hidden="true" className="size-4 text-primary" strokeWidth={1.75} />
             Portfolio assistant
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close assistant"
-            className="-mr-2 inline-flex h-9 w-9 items-center justify-center rounded-xs text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+            className="-mr-3 grid size-11 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-subtle hover:text-foreground"
           >
-            <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+            <X aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
           </button>
         </div>
-        <div role="group" aria-label="Assistant mode" className="mt-1.5 grid grid-cols-2 gap-1 rounded-lg bg-foreground/[0.06] p-1">
+        <div role="group" aria-label="Assistant mode" className="-mb-px flex gap-6">
           {MODES.map((item) => (
             <button
               key={item.id}
               type="button"
               aria-pressed={mode === item.id}
               onClick={() => onModeChange(item.id)}
-              className={`h-9 rounded-md text-xs font-medium transition-colors ${
-                mode === item.id ? 'bg-card text-foreground shadow-[0_1px_0_0_var(--border)]' : 'text-muted-foreground hover:text-foreground'
+              className={`h-11 border-b-2 text-body-sm font-medium transition-colors duration-150 ${
+                mode === item.id ? 'border-path text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               {item.label}
@@ -233,13 +240,11 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
         role="log"
         aria-live="polite"
         aria-busy={isStreaming}
-        className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-5"
+        className="flex-1 scroll-py-3 space-y-5 overflow-y-auto overscroll-contain px-5 py-5"
       >
         {messages.length === 0 && (
           <div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Ask about my work, stack or background. Answers cite my notes.
-            </p>
+            <p className="text-body-sm text-foreground/80">Ask about my work, stack or background. Answers cite my notes.</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {SUGGESTIONS.map((suggestion) => (
                 <li key={suggestion}>
@@ -247,55 +252,53 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
                     type="button"
                     onClick={() => void send(suggestion)}
                     disabled={!sessionId || isStreaming}
-                    className="rounded-xs border border-border px-3 py-1.5 text-left text-xs text-foreground transition-colors hover:border-foreground/50 disabled:opacity-50"
+                    className="min-h-10 rounded-full border border-input px-4 py-2 text-left text-body-sm leading-snug text-foreground transition-colors duration-150 hover:border-primary/70 disabled:opacity-45 pointer-coarse:min-h-11"
                   >
                     {suggestion}
                   </button>
                 </li>
               ))}
             </ul>
+            {/* The way on to the planner: the one panel here that asks for an
+                action, so it is glass, with the aqua disc of the site's
+                calls to action. */}
             <button
               type="button"
               onClick={() => onModeChange('discovery')}
-              className="group mt-6 flex w-full items-center gap-3 rounded-lg border border-accent/40 bg-accent/[0.06] px-4 py-3.5 text-left transition-colors hover:border-accent hover:bg-accent/10"
+              className="glass group mt-6 flex w-full items-center gap-4 rounded-panel px-4 py-4 text-left transition-[border-color] duration-150 hover:border-primary/45"
             >
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium">Planning a project?</span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-                  {PLANNER_NOTE}
-                </span>
+                <span className="block text-body-sm font-semibold">Planning a project?</span>
+                <span className="mt-0.5 block text-caption text-muted-foreground">{PLANNER_NOTE}</span>
               </span>
-              <ArrowRight
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
+              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                <ArrowRight className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" strokeWidth={2} />
+              </span>
             </button>
           </div>
         )}
 
+        {/* The visitor's words sit in a sunken bubble on the right; the
+            assistant's answers are plain text at full width, easier to read
+            and to copy. Aqua stays for actions. */}
         {messages.map((message, index) => {
           const isUser = message.role === 'user';
           const isPending = isStreaming && index === messages.length - 1 && !message.content;
           return (
-            <div key={index} className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
-              <div className="flex max-w-[85%] flex-col gap-1">
-                <p className="sr-only">{isUser ? 'You said' : 'Assistant said'}</p>
-                <div
-                  className={`whitespace-pre-wrap px-4 py-2.5 text-sm leading-relaxed ${
-                    isUser
-                      ? 'rounded-2xl rounded-br-sm bg-primary text-primary-foreground'
-                      : 'rounded-2xl rounded-bl-sm border border-border bg-card'
-                  }`}
-                >
-                  {isPending ? <span className="text-muted-foreground">Thinking…</span> : message.content}
-                </div>
-                {message.sources && message.sources.length > 0 && (
-                  <p className="ml-1 text-micro leading-snug text-muted-foreground">
-                    Sources: {message.sources.map((s) => s.sourceTitle).join(', ')}
-                  </p>
-                )}
+            <div key={index} className={isUser ? 'flex justify-end pl-10' : undefined}>
+              <p className="sr-only">{isUser ? 'You said' : 'Assistant said'}</p>
+              <div
+                className={`whitespace-pre-wrap text-body-sm ${
+                  isUser ? 'rounded-panel border border-border bg-subtle px-4 py-2.5' : 'leading-relaxed text-foreground/90'
+                }`}
+              >
+                {isPending ? <span className="text-muted-foreground">Thinking…</span> : message.content}
               </div>
+              {message.sources && message.sources.length > 0 && (
+                <p className="mt-2 text-caption text-muted-foreground">
+                  Sources: {message.sources.map((s) => s.sourceTitle).join(', ')}
+                </p>
+              )}
             </div>
           );
         })}
@@ -303,15 +306,20 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
 
       {/* After an answer: from learning what I can do to planning the project. */}
       {!isStreaming && messages.some((message) => message.role === 'assistant' && message.content) && (
-        <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-2">
-          <p className="text-xs text-muted-foreground">Have a project in mind?</p>
+        <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-1">
+          {/* The button says it alone where both don't fit on one line. */}
+          <p className="text-caption text-muted-foreground max-[22.5rem]:hidden">Have a project in mind?</p>
           <button
             type="button"
             onClick={() => onModeChange('discovery')}
-            className="inline-flex h-8 items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-accent-bright"
+            className="group inline-flex h-10 items-center gap-1.5 whitespace-nowrap text-body-sm font-semibold text-foreground"
           >
             Plan it in 2 minutes
-            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 text-primary transition-transform duration-150 motion-safe:group-hover:translate-x-0.5"
+              strokeWidth={1.75}
+            />
           </button>
         </div>
       )}
@@ -335,15 +343,16 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
           rows={1}
           placeholder="Ask a question"
           disabled={isStreaming}
-          className="max-h-32 min-h-11 flex-1 resize-none rounded-lg border border-input bg-transparent px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30 pointer-coarse:py-2 pointer-coarse:text-base"
+          className="max-h-32 min-h-11 flex-1 resize-none rounded-control border border-input bg-subtle px-3.5 py-2.5 text-body-sm leading-6 text-foreground transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-foreground/60 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/25 disabled:opacity-60 pointer-coarse:py-2 pointer-coarse:text-base"
         />
+        {/* The send button is the site's aqua disc. */}
         <button
           type="submit"
           disabled={isStreaming || !input.trim()}
           aria-label="Send message"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-[background-color,opacity] duration-150 hover:bg-primary-hover disabled:opacity-40"
         >
-          <ArrowUp aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+          <ArrowUp aria-hidden="true" className="size-4.5" strokeWidth={2} />
         </button>
       </form>
         </>

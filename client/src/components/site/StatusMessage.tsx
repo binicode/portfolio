@@ -12,9 +12,14 @@ export default function StatusMessage({ code, title, children, actions }: Status
   return (
     <section className="container-page py-[clamp(4rem,12vw,9rem)]">
       <div className="max-w-2xl">
-        {code && <p className="text-sm font-semibold tabular-nums text-muted-foreground">{code}</p>}
-        <h1 className="mt-4 text-h1 font-medium">{title}</h1>
-        <div className="mt-6 max-w-[34rem] text-lead text-muted-foreground">{children}</div>
+        {/* The status code is the page's label, in the site's eyebrow. */}
+        {code && (
+          <p className="eyebrow mb-6 tabular-nums text-foreground/90">
+            <span>{code}</span>
+          </p>
+        )}
+        <h1 className="text-balance text-h1 font-light">{title}</h1>
+        <div className="mt-6 max-w-[34rem] text-lead text-foreground/80">{children}</div>
         <div className="mt-10 flex flex-wrap gap-3">{actions}</div>
       </div>
     </section>

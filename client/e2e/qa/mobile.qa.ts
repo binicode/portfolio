@@ -50,7 +50,7 @@ test('phone visitor browses, uses the menu and asks the assistant', async ({ pag
   await media.shot('portfolio', 'work-index');
 
   // The assistant on a small screen.
-  await page.getByRole('button', { name: /^(Ask the assistant|Ask AI)$/ }).tap();
+  await page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' }).tap();
   const dialog = page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
   await expect(dialog).toBeVisible();
   await media.pause(700);

@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { requireAdminSession } from '@/lib/admin-session';
 import { getInquiryStats } from '@/lib/inquiries-admin-server';
 import AdminNav from '@/components/nav/AdminNav';
+import LogoMark from '@/components/site/LogoMark';
 
 export const metadata: Metadata = {
   title: { default: 'Admin', template: '%s — Admin' },
@@ -16,14 +18,22 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   // The count is a nicety: if it fails, the nav shows none.
   const inquiries = await getInquiryStats().catch(() => null);
 
+  // The Creator Dashboard's frame: a rail on the dark ground beside the
+  // work. On phones the rail is a bar above it.
   return (
-    <div className="flex min-h-dvh flex-col md:flex-row">
-      {/* The rail is the teal body; the work area is the sand field. */}
-      <aside className="theme-deep border-b border-border p-5 md:w-60 md:shrink-0 md:border-b-0 md:border-r md:p-6">
-        <p className="text-body-sm font-semibold">Portfolio admin</p>
+    <div className="min-h-dvh md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside className="ground-dark flex flex-col border-b border-border px-[var(--gutter)] py-4 md:sticky md:top-0 md:h-dvh md:overflow-y-auto md:border-b-0 md:border-r md:px-3 md:py-5">
+        <Link href="/dashboard" className="flex min-h-11 items-center gap-3 self-start md:px-3">
+          <LogoMark className="h-6 w-6 shrink-0 text-foreground" />
+          <span className="text-body-sm font-semibold">Portfolio admin</span>
+        </Link>
         <AdminNav email={session.email} unreadInquiries={inquiries?.unread ?? 0} />
       </aside>
-      <main id="main" className="theme-sand flex-1 px-[var(--gutter)] py-8 md:py-12">
+      {/* The bottom spacing sits above Netlify's badge (--badge-h). */}
+      <main
+        id="main"
+        className="min-w-0 px-[var(--gutter)] pb-[calc(2rem+var(--badge-h))] pt-8 md:px-10 md:pb-[calc(3rem+var(--badge-h))] md:pt-12"
+      >
         {children}
       </main>
     </div>

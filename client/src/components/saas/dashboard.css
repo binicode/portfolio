@@ -1,0 +1,191 @@
+/* Styles for the Creator Dashboard: its charts, cards, sidebar and
+   repositories, on /saas/dashboard and in the demo on /saas, plus the /saas
+   page's "how it works" steps. Imported by the components and routes that
+   use them, so the portfolio's other pages don't load them. The
+   components layer is the one globals.css declares (through Tailwind), so
+   utilities still override these rules. */
+
+/* ---- Dashboard micro-interactions ----------------------------------------
+   Every motion here answers something the reader did (hover, focus, arrow
+   keys, sort, refresh); nothing animates on load. Hover and keyboard share
+   one path: a chart slot is "on" when hovered or when ChartFrame marks it
+   [data-active]. Transform and opacity, plus one brightness filter on a
+   small bar. In the components layer so utilities can still override. */
+@layer components {
+  /* Readout for a chart point. Text in text tokens, never the series colour;
+     hidden from assistive tech (the chart announces values itself). */
+  .chart-tip {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    z-index: 10;
+    width: max-content;
+    /* A tip grows from its slot toward the chart's middle, so it has at
+       least half the plot: the chart is a size container, and the plot is
+       its width less the 2.5rem axis and 0.75rem gap. A wider tip ran past
+       the chart (a sideways scroll on phones; cut by the demo's frame with
+       wide text spacing). */
+    max-width: min(15rem, calc(50cqw - 1.625rem));
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    background-color: var(--background);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    /* Hidden tips take no pointer (visibility, switched after the fade). A
+       shown one does: it covers the chart's heading, so the pointer can
+       move onto it and it stays (WCAG 1.4.13); Escape hides it (ChartFrame). */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(3px);
+    transition:
+      opacity 120ms var(--ease-out),
+      transform 180ms var(--ease-out),
+      visibility 0s linear 120ms;
+  }
+
+  /* Bridges the gap down to the slot, so the pointer stays on the point. */
+  .chart-tip::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: calc(0.5rem + 2px);
+  }
+
+  .chart-cross {
+    opacity: 0;
+    transition: opacity 120ms var(--ease-out);
+  }
+
+  .chart-bar {
+    transition: filter 150ms var(--ease-out);
+  }
+
+  .chart-slot:hover > .chart-tip,
+  .chart-slot[data-active] > .chart-tip {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  /* Escape over the chart hides the hovered tip until the pointer moves to
+     another point; the keyboard's active point keeps its own. */
+  .chart-frame[data-tips-hidden] .chart-slot:not([data-active]) > .chart-tip {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .chart-slot:hover > .chart-cross,
+  .chart-slot[data-active] > .chart-cross {
+    opacity: 1;
+  }
+
+  .chart-slot:hover > .chart-bar,
+  .chart-slot[data-active] > .chart-bar {
+    filter: brightness(1.25);
+  }
+
+  /* The focusable chart: a ring clear of the plot, so it never covers a mark. */
+  .chart-frame {
+    border-radius: var(--radius-xs);
+  }
+
+  .chart-frame:focus-visible {
+    outline-offset: 6px;
+  }
+
+  /* Cards answer the pointer and keyboard focus with a brighter edge. */
+  .dash-card {
+    transition: border-color 160ms var(--ease-out);
+  }
+
+  .dash-card:hover,
+  .dash-card:focus-within {
+    border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  }
+
+  /* Sidebar rows: the fill and text brighten together; the focus ring sits
+     inside the row so neighbours never clip it. */
+  .side-link {
+    transition:
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out);
+  }
+
+  .side-link:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Repository showcase: no borders, a quiet fill that lifts on hover. The
+     feature is a step brighter with a verdigris hairline: marked by surface
+     and edge, not a glow. */
+  .repo-tile,
+  .repo-feature {
+    background-color: color-mix(in srgb, var(--subtle) 55%, transparent);
+    transition: background-color 160ms var(--ease-out);
+  }
+
+  .repo-feature {
+    background-color: color-mix(in srgb, var(--subtle) 80%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--path) 28%, transparent);
+  }
+
+  a:is(.repo-tile, .repo-feature):is(:hover, :focus-visible) {
+    background-color: var(--subtle);
+  }
+
+  a:is(.repo-tile, .repo-feature):focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion keeps every state change, without the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .chart-tip {
+    transform: none !important;
+    transition-duration: 0ms;
+    transition-delay: 0ms;
+  }
+}
+
+/* ---- SaaS page: how it works ----------------------------------------------- */
+
+/* Four steps on one aqua path: a node per step, joined by a line that runs
+   down the page on phones and across from 1024px. The line is each step's
+   ::before, from its node to the next step's; the last step has none. */
+.saas-step-node {
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--primary);
+  border-radius: 9999px;
+  background: var(--background);
+}
+
+.saas-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(0.4375rem - 0.5px);
+  top: 1.3rem;
+  bottom: -2.125rem;
+  width: 1px;
+  background: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+@media (width >= 64rem) {
+  .saas-step-node {
+    top: 0;
+  }
+
+  .saas-step:not(:last-child)::before {
+    left: 1.15rem;
+    right: -1.725rem;
+    top: calc(0.4375rem - 0.5px);
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+}

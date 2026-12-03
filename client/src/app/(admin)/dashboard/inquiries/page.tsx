@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { listInquiries } from '@/lib/inquiries-admin-server';
 import type { Inquiry } from '@/types/inquiry';
 import Badge from '@/components/ui/Badge';
@@ -15,24 +15,24 @@ export default async function InquiriesPage() {
 
   return (
     <div className="max-w-5xl">
-      <h1 className="text-h2 font-medium">Inquiries</h1>
-      <p className="mt-2 max-w-prose text-sm text-muted-foreground">
+      <h1 className="text-h2 font-light">Inquiries</h1>
+      <p className="mt-3 max-w-prose text-body-sm text-foreground/75">
         Briefs sent from the assistant’s project planner. Each one is deleted automatically 12 months after it arrives.
       </p>
 
       {/* The planner's conversion measure, without third-party analytics. */}
-      <dl className="mt-6 grid grid-cols-3 border-y border-border">
+      <dl className="mt-8 grid grid-cols-3 divide-x divide-border rounded-panel border border-border bg-surface">
         <Stat label="Total" value={stats.total} />
         <Stat label="New" value={stats.unread} />
         <Stat label="Last 30 days" value={stats.last30Days} />
       </dl>
 
       {items.length === 0 ? (
-        <p className="mt-8 border-y border-border py-10 text-muted-foreground">
+        <p className="mt-6 rounded-panel border border-border bg-surface px-5 py-10 text-muted-foreground sm:px-7">
           No inquiries yet. They arrive when a visitor sends their brief from the planner.
         </p>
       ) : (
-        <ul className="mt-8 border-t border-border">
+        <ul className="mt-6 divide-y divide-border rounded-panel border border-border bg-surface">
           {items.map((inquiry) => (
             <InquiryRow key={inquiry._id} inquiry={inquiry} />
           ))}
@@ -44,9 +44,9 @@ export default async function InquiriesPage() {
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="border-r border-border px-4 py-4 last:border-r-0 first:pl-0">
-      <dt className="label text-muted-foreground">{label}</dt>
-      <dd className="mt-1 text-h3 font-medium tabular-nums">{value}</dd>
+    <div className="min-w-0 px-4 py-4 sm:px-7 sm:py-5">
+      <dt className="text-body-sm text-muted-foreground">{label}</dt>
+      <dd className="mt-1 text-title font-light tabular-nums">{value}</dd>
     </div>
   );
 }
@@ -56,36 +56,42 @@ function InquiryRow({ inquiry }: { inquiry: Inquiry }) {
   const project = inquiry.transcript[0]?.a.join(', ');
 
   return (
-    <li className="border-b border-border py-5">
+    <li className="px-5 py-5 sm:px-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-2 font-medium">
-            <span className="truncate">{inquiry.name}</span>
+          {/* The sender heads the inquiry, so the brief's headings sit under it (h3). */}
+          <h2 className="flex flex-wrap items-center gap-2 font-medium">
+            <span className="min-w-0 wrap-anywhere">{inquiry.name}</span>
             {isNew && (
-              <Badge variant="signal" dot>
+              <Badge variant="primary" dot>
                 New
               </Badge>
             )}
-          </p>
-          <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-muted-foreground">
+          </h2>
+          <p className="mt-1 flex flex-wrap gap-x-3 text-body-sm text-muted-foreground">
             <ContactLink contact={inquiry.contact} />
             <time dateTime={inquiry.createdAt}>{dateFormat.format(new Date(inquiry.createdAt))} UTC</time>
           </p>
-          {project && <p className="mt-1 text-sm">{project}</p>}
+          {project && <p className="mt-1 text-body-sm text-foreground/85">{project}</p>}
         </div>
         <InquiryActions id={inquiry._id} name={inquiry.name} read={!isNew} />
       </div>
 
       <details className="group mt-3">
-        <summary className="label inline-flex min-h-9 cursor-pointer items-center text-muted-foreground hover:text-foreground">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-body-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground [&::-webkit-details-marker]:hidden">
           Brief and answers
+          <ChevronDown
+            aria-hidden="true"
+            className="size-4 text-primary transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+            strokeWidth={1.75}
+          />
         </summary>
         <div className="mt-2 grid gap-6 md:grid-cols-2">
-          <BriefText text={inquiry.brief} />
-          <dl className="mt-3 space-y-2 text-sm">
+          <BriefText text={inquiry.brief} headingLevel="h3" />
+          <dl className="mt-3 space-y-2 text-body-sm">
             {inquiry.transcript.map((entry, index) => (
               <div key={index}>
-                <dt className="text-xs text-muted-foreground">{entry.q}</dt>
+                <dt className="text-caption text-muted-foreground">{entry.q}</dt>
                 <dd>{entry.a.join(', ')}</dd>
               </div>
             ))}

@@ -1,54 +1,107 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { expectHitTarget } from './support';
+
+const HEADLINE = 'Ideas into intelligent digital products.';
+
+test.use({ reducedMotion: 'reduce' });
+
+const assistant = (page: Page) => page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
+const message = (page: Page) => assistant(page).getByLabel('Message', { exact: true });
 
 test('home page renders its one h1', async ({ page }) => {
   await page.goto('/');
   const h1 = page.getByRole('heading', { level: 1 });
   await expect(h1).toHaveCount(1);
-  await expect(h1).toHaveText('Your product, built to hold up.');
+  await expect(h1).toHaveText(HEADLINE);
 });
 
-// The hero is a pinned, scroll-driven scene only where scroll-driven
-// animations are supported and motion is allowed. The click bug this guards
-// against (an invisible frame layered over the intro took the buttons'
-// clicks) only exists in that mode, so these tests turn reduced motion off
-// and check that the scene is really active before clicking.
-test.describe('hero buttons take clicks', () => {
-  test.use({ reducedMotion: 'no-preference' });
+test('the sections follow in order: about, projects, capabilities, contact', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    'Built on an engineering mindset.',
+    'Technology with purpose.',
+    'One engineer. Multiple disciplines.',
+    'Have an idea worth building?',
+  ]);
+});
 
-  test.beforeEach(async ({ page }) => {
+test.describe('the hero', () => {
+  test('its main action, the AI assistant, is on the first screen and opens the chat', async ({ page, isMobile }) => {
     await page.goto('/');
-    const sceneActive = await page.evaluate(() => {
-      const stage = document.querySelector('.hs-stage');
-      return (
-        CSS.supports('animation-timeline: view()') &&
-        stage !== null &&
-        getComputedStyle(stage).position === 'sticky'
-      );
-    });
-    expect(sceneActive, 'the pinned scroll scene is active').toBe(true);
+    const talk = page.getByRole('region', { name: HEADLINE }).getByRole('button', { name: 'Talk to my AI assistant' });
+    await expect(talk).toBeInViewport({ ratio: 1 });
+    await expectHitTarget(talk);
+    await (isMobile ? talk.tap() : talk.click());
+    await expect(assistant(page)).toBeVisible();
+    await expect(assistant(page).getByRole('button', { name: 'Ask a question' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('"Plan your project" opens the assistant', async ({ page, isMobile }) => {
-    const hero = page.getByRole('region', { name: 'Your product, built to hold up.' });
-    const plan = hero.getByRole('button', { name: 'Plan your project' });
+  test('"Explore my work" opens the work index', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const explore = page.getByRole('region', { name: HEADLINE }).getByRole('link', { name: 'Explore my work' });
+    await (isMobile ? explore.tap() : explore.click());
+    await expect(page).toHaveURL(/\/projects$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work');
+  });
+});
 
-    await expectHitTarget(plan);
-    await (isMobile ? plan.tap() : plan.click());
+test('"Ask my AI about my background" puts the question in the message box', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const ask = page
+    .getByRole('region', { name: 'Built on an engineering mindset.' })
+    .getByRole('button', { name: 'Ask my AI about my background' });
+  await (isMobile ? ask.tap() : ask.click());
+  await expect(message(page)).toHaveValue('How did you move from civil engineering to software?');
+});
 
-    const dialog = page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('heading', { name: 'Portfolio assistant' })).toBeVisible();
+test.describe('selected projects', () => {
+  const section = (page: Page) => page.getByRole('region', { name: 'Technology with purpose.' });
+
+  test('shows the two live products and no commerce project', async ({ page }) => {
+    await page.goto('/');
+    const cards = section(page).getByRole('listitem');
+    await expect(cards).toHaveCount(2);
+    await expect(cards.getByRole('heading', { level: 3 })).toHaveText(['01. Creator Dashboard', '02. AI knowledge assistant']);
+    await expect(page.locator('main')).not.toContainText(/shopify|storefront|commerce/i);
   });
 
-  test('"See the work" scrolls to the work section', async ({ page, isMobile }) => {
-    const hero = page.getByRole('region', { name: 'Your product, built to hold up.' });
-    const seeWork = hero.getByRole('link', { name: 'See the work' });
-
-    await expectHitTarget(seeWork);
-    await (isMobile ? seeWork.tap() : seeWork.click());
-
-    await expect(page).toHaveURL(/#work$/);
-    await expect(page.locator('#work')).toBeInViewport();
+  test('"Creator Dashboard" opens the SaaS page', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const dashboard = section(page).getByRole('link', { name: 'Creator Dashboard', exact: true });
+    await dashboard.scrollIntoViewIfNeeded();
+    await expectHitTarget(dashboard);
+    await (isMobile ? dashboard.tap() : dashboard.click());
+    await expect(page).toHaveURL(/\/saas$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/One dashboard/);
   });
+
+  test('"AI knowledge assistant" opens the assistant', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const ask = section(page).getByRole('button', { name: 'AI knowledge assistant', exact: true });
+    await ask.scrollIntoViewIfNeeded();
+    await expectHitTarget(ask);
+    await (isMobile ? ask.tap() : ask.click());
+    await expect(assistant(page).getByRole('heading', { name: 'Portfolio assistant' })).toBeVisible();
+  });
+
+  test('"View all projects" opens the work index', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const all = section(page).getByRole('link', { name: 'View all projects' });
+    await (isMobile ? all.tap() : all.click());
+    await expect(page).toHaveURL(/\/projects$/);
+  });
+});
+
+test('each capability asks the assistant about it', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const capabilities = page.getByRole('region', { name: 'One engineer. Multiple disciplines.' });
+  await expect(capabilities.getByRole('button')).toHaveText([
+    'Full-stack development: ask my AI assistant',
+    'AI engineering: ask my AI assistant',
+    'Cloud architecture: ask my AI assistant',
+    'System design: ask my AI assistant',
+  ]);
+  const tile = capabilities.getByRole('button', { name: /^AI engineering/ });
+  await (isMobile ? tile.tap() : tile.click());
+  await expect(message(page)).toHaveValue('How does your AI knowledge assistant work?');
 });

@@ -11,7 +11,7 @@ interface AlertProps {
 const VARIANT_STYLES: Record<AlertVariant, string> = {
   success: 'border-success/40 text-success',
   error: 'border-destructive/40 text-destructive',
-  info: 'border-signal/40 text-signal',
+  info: 'border-primary/40 text-primary',
 };
 
 const ICONS = {
@@ -25,7 +25,7 @@ export default function Alert({ variant, children }: AlertProps) {
   return (
     <div
       role={variant === 'error' ? 'alert' : 'status'}
-      className={`flex items-start gap-2.5 rounded-md border bg-card px-3.5 py-3 text-sm leading-snug ${VARIANT_STYLES[variant]}`}
+      className={`flex items-start gap-2.5 rounded-control border bg-subtle px-3.5 py-3 text-sm leading-snug ${VARIANT_STYLES[variant]}`}
     >
       <Icon aria-hidden="true" className="mt-px h-4 w-4 shrink-0" strokeWidth={1.75} />
       <span>{children}</span>

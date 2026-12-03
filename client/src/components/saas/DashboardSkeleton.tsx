@@ -3,7 +3,7 @@ import Skeleton from '@/components/ui/Skeleton';
 import DashboardHeader from './DashboardHeader';
 
 function Card({ className = '', children }: { className?: string; children: ReactNode }) {
-  return <div className={`rounded-xl border border-border bg-card ${className}`}>{children}</div>;
+  return <div className={`rounded-panel border border-border bg-surface ${className}`}>{children}</div>;
 }
 
 /**
@@ -25,11 +25,11 @@ export default function DashboardSkeleton() {
 
       <div className="@container mt-6 grid gap-4 lg:mt-8">
         <div className="@container">
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border @md:grid-cols-3 @3xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-border bg-border @md:grid-cols-3 @3xl:grid-cols-5">
             {[0, 1, 2, 3, 4].map((index) => (
               <div
                 key={index}
-                className={`bg-card px-4 py-3.5 sm:px-5 sm:py-4 ${index === 4 ? 'col-span-2 @md:col-span-2 @3xl:col-span-1' : ''}`}
+                className={`bg-surface px-4 py-3.5 sm:px-5 sm:py-4 ${index === 4 ? 'col-span-2 @md:col-span-2 @3xl:col-span-1' : ''}`}
               >
                 <Skeleton className="h-4 w-20" />
                 <Skeleton className="mt-2 h-6 w-16 sm:h-[1.625rem]" />

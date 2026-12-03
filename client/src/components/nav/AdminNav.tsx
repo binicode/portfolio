@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { ArrowUpRight, FolderKanban, Inbox, LogOut } from 'lucide-react';
 import { adminLogout } from '@/lib/admin-client';
 
 interface AdminNavProps {
@@ -11,10 +12,22 @@ interface AdminNavProps {
   unreadInquiries?: number;
 }
 
+// On phones the links are text only, so the three fit on one row.
+const ICON = 'hidden size-4.5 shrink-0 md:block';
+
 const LINKS = [
-  { href: '/dashboard', label: 'Projects', match: (path: string) => path === '/dashboard' || path.startsWith('/dashboard/projects') },
-  { href: '/dashboard/inquiries', label: 'Inquiries', match: (path: string) => path.startsWith('/dashboard/inquiries') },
+  {
+    href: '/dashboard',
+    label: 'Projects',
+    icon: FolderKanban,
+    match: (path: string) => path === '/dashboard' || path.startsWith('/dashboard/projects'),
+  },
+  { href: '/dashboard/inquiries', label: 'Inquiries', icon: Inbox, match: (path: string) => path.startsWith('/dashboard/inquiries') },
 ] as const;
+
+// The Creator Dashboard sidebar's link: 44px tall, the icon aqua on the
+// current page, a sunken fill behind it.
+const LINK = 'flex min-h-11 items-center gap-2 rounded-control px-3 text-body-sm font-medium transition-colors duration-150 md:gap-3';
 
 export default function AdminNav({ email, unreadInquiries = 0 }: AdminNavProps) {
   const pathname = usePathname();
@@ -37,46 +50,52 @@ export default function AdminNav({ email, unreadInquiries = 0 }: AdminNavProps) 
   }
 
   return (
-    <nav aria-label="Admin" className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-8 md:flex-col md:items-stretch">
-      {LINKS.map((link) => {
-        const isActive = link.match(pathname);
-        const count = link.href === '/dashboard/inquiries' ? unreadInquiries : 0;
-        return (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={isActive ? 'page' : undefined}
-            className={`label flex items-center gap-2 rounded-xs px-3 py-2.5 transition-colors ${
-              isActive ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 bg-signal" />}
-            {link.label}
-            {count > 0 && (
-              /* A count is information: signal colour, not the action colour. */
-              <span className="ml-auto min-w-5 rounded-xs bg-signal px-1.5 text-center tabular-nums text-signal-foreground">
-                {count}
-                <span className="sr-only"> new</span>
-              </span>
-            )}
+    <nav aria-label="Admin" className="mt-3 flex flex-1 flex-col md:mt-8">
+      <ul className="flex flex-wrap gap-1 md:flex-col">
+        {LINKS.map((link) => {
+          const isActive = link.match(pathname);
+          const count = link.href === '/dashboard/inquiries' ? unreadInquiries : 0;
+          const Icon = link.icon;
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`${LINK} ${isActive ? 'bg-subtle text-foreground' : 'text-muted-foreground hover:bg-subtle/60 hover:text-foreground'}`}
+              >
+                <Icon aria-hidden="true" className={`${ICON} ${isActive ? 'text-primary' : ''}`} strokeWidth={1.75} />
+                {link.label}
+                {count > 0 && (
+                  /* A count is information: outlined, like the status chips, never a filled button. */
+                  <span className="ml-auto min-w-6 rounded-full border border-primary/45 px-1.5 text-center text-caption font-semibold tabular-nums text-primary">
+                    {count}
+                    <span className="sr-only"> new</span>
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+        <li>
+          <Link href="/" className={`${LINK} text-muted-foreground hover:bg-subtle/60 hover:text-foreground`}>
+            <ArrowUpRight aria-hidden="true" className={ICON} strokeWidth={1.75} />
+            View site
           </Link>
-        );
-      })}
-      <Link href="/" className="label px-3 py-2 text-muted-foreground transition-colors hover:text-foreground">
-        View site
-      </Link>
+        </li>
+      </ul>
 
-      <div className="md:mt-8 md:border-t md:border-border md:pt-6">
-        <p className="truncate px-3 text-xs text-muted-foreground" title={email}>
+      <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3 md:mt-auto md:px-3 md:pt-5">
+        <p className="min-w-0 text-caption text-muted-foreground wrap-anywhere">
           {email}
         </p>
         <button
           type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
-          className="label mt-2 px-3 py-2 text-left text-muted-foreground transition-colors hover:text-foreground disabled:opacity-40"
+          className="grid size-11 shrink-0 place-items-center rounded-control text-muted-foreground transition-colors duration-150 hover:bg-subtle hover:text-foreground disabled:opacity-45"
         >
-          {isLoggingOut ? 'Logging out…' : 'Log out'}
+          <LogOut aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
+          <span className="sr-only">{isLoggingOut ? 'Logging out…' : 'Log out'}</span>
         </button>
       </div>
     </nav>

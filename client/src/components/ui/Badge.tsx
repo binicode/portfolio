@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-/** Status chips are information, so the highlighted one uses signal, not the action colour. */
-export type BadgeVariant = 'signal' | 'muted' | 'success';
+/** Status chips are information: outlined, never filled, so the aqua one doesn't read as a button. */
+export type BadgeVariant = 'primary' | 'muted' | 'success';
 
 interface BadgeProps {
   variant?: BadgeVariant;
@@ -11,7 +11,7 @@ interface BadgeProps {
 }
 
 const VARIANT_STYLES: Record<BadgeVariant, string> = {
-  signal: 'border-signal/40 text-signal',
+  primary: 'border-primary/45 text-primary',
   muted: 'border-border text-muted-foreground',
   success: 'border-success/40 text-success',
 };
@@ -19,7 +19,7 @@ const VARIANT_STYLES: Record<BadgeVariant, string> = {
 export default function Badge({ variant = 'muted', dot = false, children }: BadgeProps) {
   return (
     <span
-      className={`label inline-flex items-center gap-1.5 whitespace-nowrap rounded-xs border px-2 py-0.5 ${VARIANT_STYLES[variant]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-caption font-semibold ${VARIANT_STYLES[variant]}`}
     >
       {dot && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />}
       {children}

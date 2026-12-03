@@ -29,14 +29,15 @@ const KIND: Record<ActivityKind, { icon: ReactNode; describe: (item: ActivityIte
  * One timeline across sources, newest first: repository pushes, uploads and
  * Hacker News mentions. Times are relative to when the numbers were fetched.
  * In the demo (`links` off) titles are plain text, as the sample URLs aren't
- * real.
+ * real. A row is cut to one line only when it links to the full item; without
+ * a link it wraps, so no text is lost (WCAG 1.4.12).
  */
 export default function ActivityFeed({ stats, limit, links = true, className = '' }: { stats: AggregatorStats; limit: number; links?: boolean; className?: string }) {
   const now = Date.parse(stats.fetchedAt);
   const items = recentActivity(stats, limit);
 
   return (
-    <section id="activity" aria-labelledby="activity-title" className={`dash-card min-w-0 scroll-mt-6 rounded-xl border border-border bg-card p-4 sm:p-5 ${className}`}>
+    <section id="activity" aria-labelledby="activity-title" className={`dash-card min-w-0 scroll-mt-6 rounded-panel border border-border bg-surface p-4 sm:p-5 ${className}`}>
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="activity-title" className="text-body-sm font-medium">
           Recent activity
@@ -58,13 +59,13 @@ export default function ActivityFeed({ stats, limit, links = true, className = '
               >
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-2 grid size-7 place-items-center rounded-full border border-border bg-muted text-muted-foreground [&_svg]:size-3.5"
+                  className="absolute left-0 top-2 grid size-7 place-items-center rounded-full border border-border bg-subtle text-muted-foreground [&_svg]:size-3.5"
                 >
                   {kind.icon}
                 </span>
-                <p className="truncate text-sm">
+                <p className={`text-sm ${links ? 'truncate' : ''}`}>
                   {links ? (
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-signal-bright">
+                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-primary-hover">
                       {title}
                     </a>
                   ) : (
@@ -72,8 +73,8 @@ export default function ActivityFeed({ stats, limit, links = true, className = '
                   )}
                 </p>
                 <p className="mt-0.5 flex gap-2 text-xs text-muted-foreground">
-                  <span className="min-w-0 truncate">{kind.describe(item)}</span>
-                  <time dateTime={item.at} className="ml-auto shrink-0 font-mono text-micro">
+                  <span className={`min-w-0 ${links ? 'truncate' : ''}`}>{kind.describe(item)}</span>
+                  <time dateTime={item.at} className="ml-auto shrink-0 text-micro">
                     {formatTimeAgo(item.at, now)}
                   </time>
                 </p>

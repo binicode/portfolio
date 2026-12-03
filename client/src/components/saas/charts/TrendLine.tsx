@@ -1,4 +1,4 @@
-import type { ChartFrameComponent } from './ChartFrame';
+import ChartFrame from './ChartFrame';
 import { formatCount, formatFigure } from '../format';
 import { niceMax } from '../insights';
 
@@ -16,22 +16,18 @@ interface TrendLineProps {
   /** Accessible name prefix, e.g. "Hacker News mentions per week, oldest first". */
   summary: string;
   unit: string;
-  /** ChartFrame for hover and arrow-key readouts; omit for a static chart. */
-  Frame?: ChartFrameComponent;
-  /** Plot height utilities; the feature cards use a shorter plot. */
-  height?: string;
 }
 
-const DEFAULT_HEIGHT = 'h-48 sm:h-56';
+// The feature cards' plot height.
+const PLOT = 'relative h-32 sm:h-36';
 
 /**
- * The large time-series chart: a 2px signal line over a flat, faint area, a dot
+ * The large time-series chart: a 2px aqua line over a flat, faint area, a dot
  * per real point (the latest larger), three gridlines with round values, and
  * dates beneath. Server-rendered SVG and HTML; each point's hover target is
  * its full slot, and arrow keys reach the same readouts through the frame.
  */
-export default function TrendLine({ points, summary, unit, Frame, height = DEFAULT_HEIGHT }: TrendLineProps) {
-  const PLOT = `relative ${height}`;
+export default function TrendLine({ points, summary, unit }: TrendLineProps) {
   const n = points.length;
   const top = niceMax(Math.max(0, ...points.map((point) => point.value)));
   const x = (index: number) => (n === 1 ? 50 : (index / (n - 1)) * 100);
@@ -49,7 +45,7 @@ export default function TrendLine({ points, summary, unit, Frame, height = DEFAU
       <div aria-hidden="true" className="absolute inset-0">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
           {/* A flat, faint area: volume under the line without a fade. */}
-          <path d={area} style={{ fill: 'var(--signal)' }} fillOpacity={0.1} />
+          <path d={area} style={{ fill: 'var(--primary)' }} fillOpacity={0.1} />
           <polyline
             points={line}
             fill="none"
@@ -57,71 +53,64 @@ export default function TrendLine({ points, summary, unit, Frame, height = DEFAU
             strokeWidth={2}
             strokeLinejoin="round"
             strokeLinecap="round"
-            className="stroke-signal"
+            className="stroke-primary"
           />
         </svg>
 
         {points.map((point, index) => (
           <span
             key={point.key}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-card ${
-              index === n - 1 ? 'size-2.5 bg-signal-bright' : 'size-2 bg-signal'
+            className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-surface ${
+              index === n - 1 ? 'size-2.5 bg-primary-hover' : 'size-2 bg-primary'
             }`}
             style={{ left: `${x(index)}%`, top: `${y(point.value)}%` }}
           />
         ))}
 
-        {Frame &&
-          points.map((point, index) => (
-            <div
-              key={point.key}
-              data-slot
-              className="chart-slot absolute inset-y-0"
-              style={{ left: `${x(index) - slotWidth / 2}%`, width: `${slotWidth}%` }}
-            >
-              <span className="chart-cross absolute inset-y-0 left-1/2 w-px bg-foreground/30" />
-              <span
-                className="chart-cross absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground ring-2 ring-card"
-                style={{ top: `${y(point.value)}%` }}
-              />
-              <span className={`chart-tip ${index >= n / 2 ? 'right-1/2' : 'left-1/2'}`}>
-                <span className="block font-medium tabular-nums text-foreground">
-                  {formatCount(point.value)} {unit}
-                </span>
-                <span className="block text-muted-foreground">{point.detail}</span>
+        {points.map((point, index) => (
+          <div
+            key={point.key}
+            data-slot
+            className="chart-slot absolute inset-y-0"
+            style={{ left: `${x(index) - slotWidth / 2}%`, width: `${slotWidth}%` }}
+          >
+            <span className="chart-cross absolute inset-y-0 left-1/2 w-px bg-foreground/30" />
+            <span
+              className="chart-cross absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground ring-2 ring-surface"
+              style={{ top: `${y(point.value)}%` }}
+            />
+            <span className={`chart-tip ${index >= n / 2 ? 'right-1/2' : 'left-1/2'}`}>
+              <span className="block font-medium tabular-nums text-foreground">
+                {formatCount(point.value)} {unit}
               </span>
-            </div>
-          ))}
+              <span className="block text-muted-foreground">{point.detail}</span>
+            </span>
+          </div>
+        ))}
       </div>
     </>
   );
 
   return (
     <div className="@container grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
-      <div aria-hidden="true" className={`${PLOT} font-mono text-micro tabular-nums text-muted-foreground`}>
+      <div aria-hidden="true" className={`${PLOT} text-micro tabular-nums text-muted-foreground`}>
         {[top, top / 2, 0].map((tick, index) => (
           <span key={index} className="absolute right-0 -translate-y-1/2" style={{ top: `${index * 50}%` }}>
             {formatFigure(tick)}
           </span>
         ))}
       </div>
-      {Frame ? (
-        <Frame label={label} readouts={points.map((point) => `${formatCount(point.value)} ${unit}, ${point.detail}`)} className={PLOT}>
-          {plot}
-        </Frame>
-      ) : (
-        <div role="img" aria-label={label} className={PLOT}>
-          {plot}
-        </div>
-      )}
+      <ChartFrame label={label} readouts={points.map((point) => `${formatCount(point.value)} ${unit}, ${point.detail}`)} className={PLOT}>
+        {plot}
+      </ChartFrame>
       <span />
-      <div aria-hidden="true" className="relative mt-2.5 h-4 font-mono text-micro text-muted-foreground">
+      <div aria-hidden="true" className="relative mt-2.5 h-4 text-micro text-muted-foreground">
         {points.map((point, index) => (
           <span
             key={point.key}
             className={`absolute whitespace-nowrap ${
               index === 0 ? '' : index === n - 1 ? '-translate-x-full' : '-translate-x-1/2'
-            } ${(index % 2 === 1 || index === n - 2) && index !== n - 1 ? '@max-lg:hidden' : ''} ${index === n - 1 ? 'text-signal-bright' : ''}`}
+            } ${(index % 2 === 1 || index === n - 2) && index !== n - 1 ? '@max-lg:hidden' : ''} ${index === n - 1 ? 'text-primary-hover' : ''}`}
             style={{ left: `${x(index)}%` }}
           >
             {point.axis}

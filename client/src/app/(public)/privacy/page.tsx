@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import LegalPage from '@/components/site/LegalPage';
+import LegalPage, { LegalSection } from '@/components/site/LegalPage';
 import { contactHref, site } from '@/lib/site';
 import { pageOpenGraph } from '@/lib/open-graph';
 
@@ -25,8 +25,7 @@ export default function PrivacyPage() {
         </p>
       }
     >
-      <section>
-        <h2>The assistant</h2>
+      <LegalSection title="The assistant">
         <p>
           What you type to the assistant and its answers are stored with a random conversation id, which your browser keeps
           in local storage so the conversation is there when you come back. They are deleted 30 days after the last
@@ -36,10 +35,9 @@ export default function PrivacyPage() {
           To answer, your message is sent to Google (Gemini). To find the right notes about my work, your question is also
           sent to Voyage AI.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2>The project planner</h2>
+      <LegalSection title="The project planner">
         <p>
           Your answers stay in your browser until you send a brief. The planner sends them to Google (Gemini) to write its
           notes and the brief.
@@ -49,10 +47,9 @@ export default function PrivacyPage() {
           answers. They are stored for 12 months, then deleted, and emailed to me. No IP address or browser details are
           stored with them.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2>Creator Dashboard accounts</h2>
+      <LegalSection title="Creator Dashboard accounts">
         <ul>
           <li>Your email address, and whether you confirmed it.</li>
           <li>Your password, stored only as a one-way hash that can&apos;t be turned back into the password.</li>
@@ -67,27 +64,24 @@ export default function PrivacyPage() {
           All of this is kept until you delete your account (Settings, then Delete account). Deleting it cancels any
           subscription at once and removes the account. Stripe keeps its own records of past payments.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2>Cookies and local storage</h2>
+      <LegalSection title="Cookies and local storage">
         <p>
           Signing in sets one cookie, which keeps you signed in for up to 7 days. Your browser&apos;s local storage holds the
           assistant&apos;s conversation id and the planner&apos;s progress. Nothing else is stored on your device.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2>Logs and hosting</h2>
+      <LegalSection title="Logs and hosting">
         <p>
           The site&apos;s server logs each request&apos;s method, page, status and duration, without IP addresses or what was
           sent. The site runs on Netlify, its server on Render and its database on MongoDB Atlas; these providers, and those
           above, may process data in the United States and keep their own logs.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2>Your choices</h2>
+      <LegalSection title="Your choices">
         <p>
           You can delete a dashboard account yourself at any time. To ask what I hold about you, or to have a brief or a
           conversation deleted sooner,{' '}
@@ -96,7 +90,7 @@ export default function PrivacyPage() {
           </a>
           .
         </p>
-      </section>
+      </LegalSection>
     </LegalPage>
   );
 }

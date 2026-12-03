@@ -3,7 +3,7 @@ import { expectHitTarget } from '../support';
 
 /**
  * A visitor browsing the public site, with motion on (as most visitors see
- * it): the hero scene, both hero buttons, every home section, the header
+ * it): the hero and its live products, every home section, the header
  * navigation, the work index, a case study and the SaaS page.
  */
 
@@ -18,37 +18,20 @@ test('visitor browses home, work, a case study and SaaS', async ({ page, media, 
   media.video('portfolio', 'public-browsing-journey');
 
   await page.goto('/');
-  const hero = page.getByRole('region', { name: 'Your product, built to hold up.' });
+  const hero = page.getByRole('region', { name: 'Ideas into intelligent digital products.' });
   await expect(hero).toBeVisible();
   await media.pause(1200);
   await media.shot('homepage', 'hero-above-the-fold');
 
-  // The pinned scene plays as the page scrolls.
-  const sceneActive = await page.evaluate(() => {
-    const stage = document.querySelector('.hs-stage');
-    return CSS.supports('animation-timeline: view()') && stage !== null && getComputedStyle(stage).position === 'sticky';
-  });
-  diag.note('heroSceneActive', sceneActive);
-  await media.smoothScrollTo(page.locator('.hs-stage').locator('xpath=..'));
-  await page.mouse.wheel(0, 700);
-  await media.pause(700);
-  await media.shot('homepage', 'hero-scroll-scene-midway');
-  await media.smoothScrollTo('top');
-
-  // "See the work" jumps to the work section.
-  const seeWork = hero.getByRole('link', { name: 'See the work' });
-  await expectHitTarget(seeWork);
-  await seeWork.click();
-  await expect(page).toHaveURL(/#work$/);
-  await expect(page.locator('#work')).toBeInViewport();
-  await media.pause();
-  await media.shot('homepage', 'selected-work-section');
+  // The hero's main action, the assistant, is reachable where it is drawn.
+  await expectHitTarget(hero.getByRole('button', { name: 'Talk to my AI assistant' }));
 
   // The rest of the home page, section by section.
   for (const [id, name] of [
-    ['systems-title', 'live-systems-section'],
     ['about-title', 'about-section'],
-    ['activity-title', 'github-activity-section'],
+    ['work-title', 'selected-projects-section'],
+    ['capabilities-title', 'capabilities-section'],
+    ['contact-title', 'contact-section'],
   ] as const) {
     const heading = page.locator(`#${id}`);
     if ((await heading.count()) === 0) {
@@ -112,27 +95,28 @@ test('visitor browses home, work, a case study and SaaS', async ({ page, media, 
   expect(diag.unexpected().filter((p) => p.kind === 'page-error')).toEqual([]);
 });
 
-test('hero "Plan your project" opens the assistant in planning mode', async ({ page, media, isMobile }) => {
+test('"Plan your project with my AI" opens the assistant in planning mode', async ({ page, media, isMobile }) => {
   await page.goto('/');
-  const plan = page.getByRole('region', { name: 'Your product, built to hold up.' }).getByRole('button', { name: 'Plan your project' });
+  const plan = page.getByRole('region', { name: 'Have an idea worth building?' }).getByRole('button', { name: 'Plan your project with my AI' });
+  await plan.scrollIntoViewIfNeeded();
   await expectHitTarget(plan);
   await (isMobile ? plan.tap() : plan.click());
   const dialog = page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Plan a project' })).toHaveAttribute('aria-pressed', 'true');
   await media.pause(600);
-  await media.shot('ai-assistant', 'opened-from-hero-plan-mode');
+  await media.shot('ai-assistant', 'opened-from-contact-plan-mode');
 });
 
 test('assistant panel closes with Escape and with its close button', async ({ page }) => {
   await page.goto('/');
-  const launcher = page.getByRole('button', { name: /assistant|ask/i }).last();
-  await launcher.click();
+  const talk = page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' });
+  await talk.click();
   const dialog = page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await launcher.click();
+  await talk.click();
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Close assistant' }).click();
   await expect(dialog).toBeHidden();

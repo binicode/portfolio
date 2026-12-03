@@ -13,18 +13,11 @@ export interface ChartFrameProps {
 }
 
 /**
- * The frame's type, for charts that accept it as a prop. Charts take the
- * frame rather than importing it, so a static chart (the home page poster)
- * pulls no client code into its page.
- */
-export type ChartFrameComponent = (props: ChartFrameProps) => ReactNode;
-
-/**
  * Makes a server-rendered chart keyboard-readable. Focus it, then use the
  * arrow keys (Home/End to jump, Escape to leave): the active point gets
  * `data-active`, which shows the same readout as hovering, and its value is
  * announced. The plot itself stays server-rendered; this island only moves
- * an attribute and owns the live region.
+ * attributes and owns the live region.
  */
 export default function ChartFrame({ label, readouts, className = '', children }: ChartFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -35,6 +28,40 @@ export default function ChartFrame({ label, readouts, className = '', children }
       slot.toggleAttribute('data-active', index === active);
     });
   }, [active]);
+
+  // A hovered point's readout covers the chart's heading, so Escape hides it
+  // without moving the pointer (WCAG 1.4.13). It shows again on the next
+  // point, or when the pointer leaves the chart and comes back. The key
+  // listener exists only while the pointer is over the chart.
+  useEffect(() => {
+    const frame = ref.current;
+    if (!frame) return;
+    let hovered: Element | null = null;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape') frame.setAttribute('data-tips-hidden', '');
+    };
+    const onEnter = () => document.addEventListener('keydown', onKey);
+    const onOver = (event: PointerEvent) => {
+      const slot = (event.target as Element).closest('[data-slot]');
+      if (slot === hovered) return;
+      hovered = slot;
+      frame.removeAttribute('data-tips-hidden');
+    };
+    const onLeave = () => {
+      hovered = null;
+      frame.removeAttribute('data-tips-hidden');
+      document.removeEventListener('keydown', onKey);
+    };
+    frame.addEventListener('pointerenter', onEnter);
+    frame.addEventListener('pointerover', onOver);
+    frame.addEventListener('pointerleave', onLeave);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      frame.removeEventListener('pointerenter', onEnter);
+      frame.removeEventListener('pointerover', onOver);
+      frame.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const last = readouts.length - 1;

@@ -2,30 +2,19 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { clientEnv } from '@/lib/config';
 import { indexingAllowed } from '@/lib/indexing';
-import { OG_IMAGE, pageOpenGraph } from '@/lib/open-graph';
+import { pageOpenGraph } from '@/lib/open-graph';
 import { site } from '@/lib/site';
 import './globals.css';
 
-// Two self-hosted subsets (OFL, licences in ./fonts), regenerated with
-// `npm run fonts:subset` (scripts/subset-fonts.mjs):
-// - Inter Tight: tight grotesk for headings and body. Latin, weight 400–600. ~27 KB.
-// - Geist Mono: uppercase micro labels and coordinates. ASCII, weight 400–500. ~9 KB.
+// One self-hosted family (OFL, licence in ./fonts), regenerated with
+// `npm run fonts:subset` (scripts/subset-fonts.mjs): Plus Jakarta Sans,
+// Latin, weight 300–700, about 24 KB. Code uses the system monospace.
 const sans = localFont({
-  src: './fonts/inter-tight-latin-wght400-600.woff2',
+  src: './fonts/plus-jakarta-sans-latin-wght300-700.woff2',
   variable: '--font-sans-face',
-  weight: '400 600',
+  weight: '300 700',
   display: 'swap',
   adjustFontFallback: 'Arial',
-});
-
-const mono = localFont({
-  src: './fonts/geist-mono-ascii-wght400-500.woff2',
-  variable: '--font-mono-face',
-  weight: '400 500',
-  display: 'swap',
-  // Labels are small and below the headline; no need to compete with it.
-  preload: false,
-  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -47,16 +36,15 @@ export const metadata: Metadata = {
     title: `${site.name} | ${site.role}`,
     description: site.description,
   }),
-  twitter: {
-    card: 'summary_large_image',
-    title: `${site.name} | ${site.role}`,
-    description: site.description,
-    images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
-  },
+  // Only the card type: Next.js fills twitter:title, description and image
+  // from each page's Open Graph fields. Setting them here made every page's
+  // X card carry the home page's title.
+  twitter: { card: 'summary_large_image' },
 };
 
+// The site is dark only: the browser's own colours match the page.
 export const viewport: Viewport = {
-  themeColor: '#032c2c',
+  themeColor: '#050b0c',
   colorScheme: 'dark',
 };
 
@@ -66,8 +54,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={sans.variable}>
+      <body>
+        {/* One skip link for every frame (public pages, sign-in, dashboard, admin, 404): each has <main id="main">. */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2.5 focus:text-body-sm focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

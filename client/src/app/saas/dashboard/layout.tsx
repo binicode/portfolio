@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { requireSaasSession } from '@/lib/saas-server';
 import SaasNav from '@/components/nav/SaasNav';
 import DashboardSidebar from '@/components/nav/DashboardSidebar';
+// The sidebar's rows (the body imports the same file for its own parts).
+import '@/components/saas/dashboard.css';
 
 export const metadata: Metadata = {
   // A plain string here would stop the root template from applying to child
@@ -23,7 +25,7 @@ export default async function SaasDashboardLayout({ children }: { children: Reac
     <div className="min-h-dvh lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
       <DashboardSidebar session={session} />
       <div className="flex min-h-dvh min-w-0 flex-col">
-        <header className="theme-deep border-b border-border lg:hidden">
+        <header className="ground-dark border-b border-border lg:hidden">
           <div className="container-page flex min-h-[var(--header-h)] flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
             <Link href="/saas/dashboard" className="text-body-sm font-semibold tracking-tight">
               Creator Dashboard
@@ -31,7 +33,8 @@ export default async function SaasDashboardLayout({ children }: { children: Reac
             <SaasNav email={session.email} subscriptionStatus={session.subscriptionStatus} />
           </div>
         </header>
-        <main id="main" className="theme-sand flex-1">
+        {/* Each page keeps its own bottom spacing above Netlify's badge (--badge-h). */}
+        <main id="main" className="flex-1 pb-[var(--badge-h)]">
           {children}
         </main>
       </div>

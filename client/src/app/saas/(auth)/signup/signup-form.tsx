@@ -35,7 +35,7 @@ export default function SaasSignupForm() {
   if (sentTo) {
     return (
       <div className="space-y-5" role="status">
-        <h1 className="text-h2 font-medium">Check your inbox</h1>
+        <h1 className="text-balance text-title font-light">Check your inbox</h1>
         <p className="text-muted-foreground">
           We sent an email to <span className="font-medium text-foreground">{sentTo}</span>. Open the link in it and enter
           your password to confirm your address. The link works for 24 hours.
@@ -54,7 +54,7 @@ export default function SaasSignupForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <h1 className="text-h2 font-medium">Create an account</h1>
+        <h1 className="text-balance text-title font-light">Create an account</h1>
         <p className="mt-2 text-muted-foreground">Free. Subscribe when you want your numbers.</p>
       </div>
 

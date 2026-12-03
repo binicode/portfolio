@@ -1,3 +1,5 @@
+import { slugify } from './slug';
+
 /**
  * Turns a case study's plain-text body into typed blocks. The CMS stores
  * plain text, so the format stays deliberately small:
@@ -11,13 +13,6 @@ export type CaseStudyBlock =
   | { type: 'heading'; level: 2 | 3; text: string; id: string }
   | { type: 'paragraph'; text: string }
   | { type: 'list'; items: string[] };
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
 
 export function parseCaseStudy(body: string): CaseStudyBlock[] {
   const blocks: CaseStudyBlock[] = [];

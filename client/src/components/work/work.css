@@ -1,0 +1,230 @@
+/* Styles for the project pages: the architecture maps and cards on
+   /projects and the case studies, and a case study's long-form text.
+   Imported by the components and the route that use them, so the
+   portfolio's other pages don't load them. The components layer is the one
+   globals.css declares (through Tailwind), so utilities still override
+   those rules. */
+
+/* ---- Project maps and case-study cards ------------------------------- */
+@layer components {
+  /* Project architecture maps (StackMap): a dot grid on the page ground,
+     layers joined by an aqua request path. The path is a pseudo-element
+     from one layer's node to the next; it brightens when the card around
+     it is hovered. */
+  .stack-map {
+    padding: 1rem 1.125rem 1.125rem;
+    /* A recessed well inside its card, with a drafting dot grid (a pattern,
+       not a gradient: each dot is a hard-edged 1px circle). */
+    background-color: var(--background);
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--foreground) 9%, transparent) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  .stack-layers {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .stack-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .stack-chip {
+    transition: border-color 200ms var(--ease-out);
+  }
+
+  .stack-node {
+    transition: background-color 250ms var(--ease-out);
+  }
+
+  .stack-layer:last-child .stack-node {
+    background-color: var(--path);
+  }
+
+  .stack-layer:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    background-color: color-mix(in srgb, var(--path) 38%, transparent);
+    transition: background-color 250ms var(--ease-out);
+  }
+
+  /* Lanes: label (with its node) beside the chips, top-aligned so the path
+     joins node to node whatever the rows' heights. */
+  .stack-lanes .stack-layer {
+    display: grid;
+    grid-template-columns: 4.875rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 0.75rem;
+  }
+
+  .stack-lanes .stack-layer > p {
+    margin-top: 0.375rem;
+  }
+
+  .stack-lanes .stack-layer:not(:last-child)::after,
+  .stack-flow .stack-layer:not(:last-child)::after {
+    top: calc(0.375rem + 0.46875rem);
+    left: 0.21875rem;
+    width: 1px;
+    height: calc(100% + 0.75rem);
+  }
+
+  .stack-flow .stack-layer > p {
+    margin-top: 0;
+  }
+
+  .stack-flow .stack-layer:not(:last-child)::after {
+    top: 0.46875rem;
+    height: calc(100% + 1rem);
+  }
+
+  .stack-flow {
+    gap: 1rem;
+  }
+
+  .stack-flow .stack-chips {
+    display: grid;
+    margin-top: 0.875rem;
+  }
+
+  /* The wide flow is the featured card's visual: roomier, larger marks. */
+  .stack-map:has(.stack-flow) {
+    padding: 1.25rem 1.25rem 1.375rem;
+  }
+
+  .stack-flow .stack-chip {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .stack-flow .stack-chip svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .stack-line {
+    display: none;
+    flex: 1;
+    height: 1px;
+    background-color: color-mix(in srgb, var(--path) 38%, transparent);
+    transition: background-color 250ms var(--ease-out);
+  }
+
+  /* Flow, wide enough: layers become columns and the path runs across,
+     from the end of each layer's name to the next layer's node, so it
+     never crosses text: a line inside the label row, then a short bridge
+     over the column gap. */
+  @container (min-width: 34rem) {
+    .stack-flow {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      column-gap: 1.75rem;
+    }
+
+    .stack-flow .stack-layer:not(:last-child) .stack-line {
+      display: block;
+    }
+
+    .stack-flow .stack-layer:not(:last-child)::after {
+      left: 100%;
+      width: 1.75rem;
+      height: 1px;
+    }
+  }
+
+  .group:hover .stack-layer:not(:last-child)::after,
+  .group:focus-within .stack-layer:not(:last-child)::after,
+  .group:hover .stack-line,
+  .group:focus-within .stack-line {
+    background-color: var(--path);
+  }
+
+  .group:hover .stack-node,
+  .group:focus-within .stack-node {
+    background-color: var(--path);
+  }
+
+  .group:hover .stack-chip {
+    border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  }
+
+  /* Case-study cards on the work index. */
+  .work-card {
+    transition: border-color 200ms var(--ease-out);
+  }
+
+  .work-card:hover,
+  .work-card:focus-within {
+    border-color: color-mix(in srgb, var(--foreground) 24%, transparent);
+  }
+}
+
+/* ---- Long-form case study ------------------------------------------------- */
+
+/* Reading text at 18–20px in ivory at 85% (13.8:1 on the page), section
+   heads one step up in semibold, list markers in aqua. */
+.case-study {
+  max-width: 38em;
+  font-size: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  line-height: 1.72;
+  color: color-mix(in srgb, var(--foreground) 85%, transparent);
+}
+
+.case-study > * + * {
+  margin-top: 1.15em;
+}
+
+.case-study > p:first-child {
+  font-size: 1.12em;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.case-study h2,
+.case-study h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--foreground);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+/* A section head is 1.35 times the reading size (24–27px); a subsection
+   is the reading size. Both semibold, so they read as labels of the text
+   rather than competing with the page's light headlines. */
+.case-study h2 {
+  margin-top: 2.2em;
+  font-size: 1.35em;
+  line-height: 1.25;
+}
+
+.case-study h3 {
+  margin-top: 2em;
+  font-size: 1em;
+  line-height: 1.3;
+}
+
+.case-study h2 + *,
+.case-study h3 + * {
+  margin-top: 0.6em;
+}
+
+/* A write-up that opens with a heading starts at the top of the column. */
+.case-study > :first-child {
+  margin-top: 0;
+}
+
+.case-study ul {
+  list-style: disc;
+  padding-left: 1.15em;
+}
+
+.case-study li + li {
+  margin-top: 0.4em;
+}
+
+.case-study li::marker {
+  color: var(--primary);
+}

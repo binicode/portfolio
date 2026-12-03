@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { indexingAllowed } from './src/lib/indexing';
 import { securityHeaderRules } from './src/lib/security-headers';
 
 const nextConfig: NextConfig = {
@@ -15,10 +16,17 @@ const nextConfig: NextConfig = {
   // page in production builds. `next dev` needs eval, so it is left alone.
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];
-    return securityHeaderRules({
+    const rules = securityHeaderRules({
       apiUrl: process.env.NEXT_PUBLIC_API_URL ?? '',
       siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? '',
     });
+    // Before launch (src/lib/indexing.ts) every response says noindex,
+    // files included: the pages' robots meta tag does not cover llms.txt or
+    // the images, and robots.txt lets crawlers in so they can see it.
+    if (!indexingAllowed) {
+      rules.push({ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
+    }
+    return rules;
   },
 };
 

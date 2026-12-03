@@ -1,13 +1,20 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectPageErrors } from './support';
+import { answerUntilBrief, collectPageErrors } from './support';
 
 // The journeys a visitor takes, against the fixture API
-// (e2e/mock-api/server.mjs). Reduced motion keeps the hero static,
-// so links and buttons are where a reader expects them.
+// (e2e/mock-api/server.mjs), with reduced motion on.
 test.use({ reducedMotion: 'reduce' });
 
 const assistant = (page: Page) => page.locator('[role="dialog"][aria-labelledby="assistant-title"]');
-const hero = (page: Page) => page.getByRole('region', { name: 'Your product, built to hold up.' });
+
+// The planner opens from the closing contact section, on every page. Returns the button.
+async function openPlanner(page: Page, isMobile: boolean) {
+  const plan = page
+    .getByRole('region', { name: 'Have an idea worth building?' })
+    .getByRole('button', { name: 'Plan your project with my AI' });
+  await (isMobile ? plan.tap() : plan.click());
+  return plan;
+}
 
 test.describe('navigation', () => {
   test('desktop: the header reaches every section and marks the current page', async ({ page, isMobile }) => {
@@ -15,16 +22,19 @@ test.describe('navigation', () => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Primary' });
 
-    const stops: [string, RegExp, string | RegExp][] = [
-      ['Work', /\/projects$/, 'Work'],
-      ['SaaS', /\/saas$/, /One dashboard/],
-    ];
-    for (const [label, url, h1] of stops) {
-      await nav.getByRole('link', { name: label, exact: true }).click();
-      await expect(page).toHaveURL(url);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
-      await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current', 'page');
-    }
+    // The Creator Dashboard is a project: reached from the home page's
+    // selected projects and the work list, not the header.
+    await expect(nav.getByRole('link', { name: 'SaaS', exact: true })).toHaveCount(0);
+
+    await nav.getByRole('link', { name: 'Work', exact: true }).click();
+    await expect(page).toHaveURL(/\/projects$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work');
+    await expect(nav.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute('aria-current', 'page');
+
+    // Contact jumps to the closing block of the page you are on.
+    await nav.getByRole('link', { name: 'Contact', exact: true }).click();
+    await expect(page).toHaveURL(/\/projects#contact$/);
+    await expect(page.locator('#contact')).toBeInViewport();
 
     await nav.getByRole('link', { name: 'About', exact: true }).click();
     await expect(page).toHaveURL(/\/#about$/);
@@ -34,43 +44,55 @@ test.describe('navigation', () => {
   test('phone: the menu opens, navigates and closes', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'desktop shows the links inline');
     await page.goto('/');
-    await page.getByRole('button', { name: 'Menu' }).tap();
+    const banner = page.getByRole('banner');
+    // The name (shortened on screen below 440px, whole for screen readers),
+    // the main action and Menu share the bar, each 44px tall.
+    await expect(banner.getByRole('link', { name: 'Biniyam Abera', exact: true })).toBeVisible();
+    const talk = banner.getByRole('button', { name: 'Talk to my AI' });
+    const menuButton = banner.getByRole('button', { name: 'Menu' });
+    for (const target of [talk, menuButton]) {
+      await expect(target).toBeInViewport({ ratio: 1 });
+      expect((await target.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    }
+
+    await menuButton.tap();
     const menu = page.locator('#site-menu');
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole('button', { name: 'Plan your project' })).toBeVisible();
-    await expect(menu.getByText('Free. 2 minutes. You keep the brief.')).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Contact' })).toBeVisible();
 
     await menu.getByRole('link', { name: 'Work' }).tap();
     await expect(page).toHaveURL(/\/projects$/);
     await expect(menu).toBeHidden();
   });
+
+  test('phone: the bar fits a 320px screen', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phone widths only');
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/');
+    const banner = page.getByRole('banner');
+    for (const target of [
+      banner.getByRole('link', { name: 'Biniyam Abera', exact: true }),
+      banner.getByRole('button', { name: 'Talk to my AI' }),
+      banner.getByRole('button', { name: 'Menu' }),
+    ]) {
+      await expect(target).toBeInViewport({ ratio: 1 });
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
 });
 
-test('the planner runs from the first question to a brief', async ({ page }) => {
+test('the planner runs from the first question to a brief', async ({ page, isMobile }) => {
   const errors = collectPageErrors(page);
   await page.goto('/');
-  const plan = hero(page).getByRole('button', { name: 'Plan your project' });
-  await plan.click();
+  const plan = await openPlanner(page, isMobile);
 
   const dialog = assistant(page);
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText('Free. 2 minutes. You keep the brief. Tap any answer to change it.')).toBeVisible();
 
   // Answer every question with its first option until the brief appears.
-  const brief = dialog.getByRole('heading', { name: 'Your project brief' });
-  for (let step = 0; step < 15 && !(await brief.isVisible()); step++) {
-    const question = dialog.getByRole('group').last();
-    const prompt = await question.getAttribute('aria-labelledby');
-    await question.getByRole('button', { pressed: false }).first().click();
-    const next = question.getByRole('button', { name: 'Continue' });
-    if ((await next.isVisible()) && (await next.isEnabled())) await next.click();
-    // Wait for the next question (or the brief) before answering again.
-    await expect
-      .poll(async () => (await brief.isVisible()) || (await dialog.getByRole('group').last().getAttribute('aria-labelledby')) !== prompt)
-      .toBe(true);
-  }
-
-  await expect(brief).toBeVisible();
+  await answerUntilBrief(dialog);
   await expect(dialog.getByText('A test project from the end-to-end suite.')).toBeVisible();
   await expect(dialog.getByRole('link', { name: /Copy brief and message me/ })).toBeVisible();
 
@@ -84,13 +106,30 @@ test('the planner runs from the first question to a brief', async ({ page }) => 
 test('the assistant keeps keyboard focus inside while open', async ({ page, isMobile }) => {
   test.skip(isMobile, 'keyboard journey');
   await page.goto('/');
-  await page.getByRole('button', { name: /Ask the assistant/ }).click();
+  const talk = page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' });
+  await talk.click();
   const dialog = assistant(page);
   await expect(dialog).toBeVisible();
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab');
     expect(await dialog.evaluate((panel) => panel.contains(document.activeElement)), `focus after ${i + 1} tabs`).toBe(true);
   }
+  // Closing returns focus to the header's button.
+  await dialog.getByRole('button', { name: 'Close assistant' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(talk).toBeFocused();
+});
+
+test('phone: the header opens the assistant, and closing it returns there', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'touch journey');
+  await page.goto('/');
+  const talk = page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' });
+  await talk.tap();
+  const dialog = assistant(page);
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close assistant' }).tap();
+  await expect(dialog).toBeHidden();
+  await expect(talk).toBeFocused();
 });
 
 const MOCK_API = `http://localhost:${process.env.E2E_API_PORT ?? 4100}`;
@@ -142,6 +181,34 @@ test('sign up, confirm the email, log out, log back in', async ({ page }) => {
 
   await logIn(page, email, password);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Unlock your dashboard');
+});
+
+test('before subscribing: the sample dashboard leads to settings, not sign-up, and settings names its panels', async ({ page, isMobile }) => {
+  const email = newEmail();
+  await signUp(page, email, 'fixture-password-1');
+  await confirmEmail(page, email, 'fixture-password-1');
+
+  await expect(page.getByRole('button', { name: 'Continue to checkout' })).toBeVisible();
+  if (!isMobile) {
+    // Coming back to the dashboard, the first Tab offers a way past the sidebar.
+    await page.goto('/saas/dashboard');
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+  }
+  const sample = page.locator('#demo');
+  await expect(sample).toContainText('Sample data');
+  await expect(sample.getByRole('link', { name: 'Try it with your accounts' })).toHaveCount(0);
+  const choose = sample.getByRole('link', { name: 'Choose what to track' });
+  await choose.scrollIntoViewIfNeeded();
+  await (isMobile ? choose.tap() : choose.click());
+  await expect(page).toHaveURL(/\/saas\/dashboard\/settings$/);
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
+  // No billing account before the first checkout, so no Billing panel.
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Sources', 'Delete account']);
+  await expect(page.getByRole('region', { name: 'Sources' }).getByLabel('GitHub username')).toBeVisible();
 });
 
 test('a signed-in customer coming back from another site, as from Stripe, is still signed in', async ({ page }) => {

@@ -1,13 +1,16 @@
 'use client';
 
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { OPEN_CHAT_EVENT, type AssistantMode, type OpenChatDetail } from './chat-events';
+import { ASSISTANT_ENTRY_ID, OPEN_CHAT_EVENT, type AssistantMode, type OpenChatDetail } from './chat-events';
+import { loadPanel } from './load-panel';
 
-// The panel (and the chat client it imports) is fetched only when a
-// visitor shows intent: hover, focus or click on the launcher.
-const loadPanel = () => import('./ChatPanel');
 const ChatPanel = lazy(loadPanel);
 
+/**
+ * Hosts the assistant panel on every public page. Any OpenChatButton opens
+ * it (requestOpenChat); the header's "Talk to my AI" is always on screen,
+ * so there is no floating button of its own.
+ */
 export default function ChatLauncher() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
@@ -17,7 +20,6 @@ export default function ChatLauncher() {
   const [seed, setSeed] = useState<{ build: string; nonce: number } | null>(null);
   // A question to place in the chat box, same nonce idea.
   const [prompt, setPrompt] = useState<{ text: string; nonce: number } | null>(null);
-  const launcherRef = useRef<HTMLButtonElement>(null);
   /** The button that opened the panel; focus returns there on close. */
   const openerRef = useRef<HTMLElement | null>(null);
 
@@ -31,8 +33,8 @@ export default function ChatLauncher() {
     const opener = openerRef.current;
     openerRef.current = null;
     opener?.focus();
-    // The opener may be gone or hidden (a closed mobile menu): use the launcher.
-    if (document.activeElement !== opener) launcherRef.current?.focus();
+    // The opener may be gone or hidden (a closed mobile menu): use the header's entry.
+    if (!opener || document.activeElement !== opener) document.getElementById(ASSISTANT_ENTRY_ID)?.focus();
   }, []);
 
   useEffect(() => {
@@ -50,34 +52,10 @@ export default function ChatLauncher() {
     return () => window.removeEventListener(OPEN_CHAT_EVENT, onRequest);
   }, [open]);
 
+  if (!hasOpened) return null;
   return (
-    <>
-      <button
-        ref={launcherRef}
-        type="button"
-        onPointerEnter={loadPanel}
-        onFocus={loadPanel}
-        onClick={() => (isOpen ? close() : open())}
-        aria-expanded={isOpen}
-        aria-controls={hasOpened ? 'assistant-panel' : undefined}
-        className="fixed bottom-[calc(max(1rem,env(safe-area-inset-bottom))+var(--frame))] right-[calc(1rem+var(--frame))] launcher z-40 inline-flex h-11 items-center gap-2.5 rounded-xs pl-3.5 pr-4 font-mono text-xs uppercase tracking-[0.04em] hover:-translate-y-0.5 active:translate-y-0 sm:right-[calc(1.5rem+var(--frame))]"
-      >
-        <span aria-hidden="true" className="h-1.5 w-1.5 bg-current" />
-        {isOpen ? (
-          'Close'
-        ) : (
-          <>
-            <span className="sm:hidden">Ask AI</span>
-            <span className="hidden sm:inline">Ask the assistant</span>
-          </>
-        )}
-      </button>
-
-      {hasOpened && (
-        <Suspense fallback={null}>
-          <ChatPanel isOpen={isOpen} onClose={close} mode={mode} onModeChange={setMode} seed={seed} prompt={prompt} />
-        </Suspense>
-      )}
-    </>
+    <Suspense fallback={null}>
+      <ChatPanel isOpen={isOpen} onClose={close} mode={mode} onModeChange={setMode} seed={seed} prompt={prompt} />
+    </Suspense>
   );
 }

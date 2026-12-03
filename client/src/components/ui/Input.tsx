@@ -21,7 +21,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({ label, error, hint, id
         id={inputId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`${fieldControlClasses} ${className}`}
+        className={`mt-2 ${fieldControlClasses} ${className}`}
         {...props}
       />
       {error && (

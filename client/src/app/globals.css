@@ -1,415 +1,173 @@
 @import "tailwindcss";
-/* Generated: npm run orbit:keyframes. Inlined at build, no extra request. */
-@import "./orbit-keyframes.css";
 
 /*
- * Design system — "Weathering": Corten rust and copper patina on petrol ink.
- * Two materials that age well, like the structures the site is named for:
- * rust is action, verdigris is information and state, petrol ink (not
- * black) gives four visible depth steps, warm bone carries the text. Type
- * stays the reference's: tight grotesk headlines, small uppercase mono labels.
- * Components use the semantic names (background, card, raised, foreground,
- * muted-foreground, accent, signal, border…); the raw palette is only
- * referenced here and in the section themes below.
+ * Design system (docs/rebuild/phase-5-design-system.md): obsidian and deep
+ * teal, warm architectural ivory for text, one aqua accent for the action,
+ * links, focus and the lit edges of the 3D visuals. The site is dark only.
+ *
+ * Components use only the role names in @theme inline.
  */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--foreground);
-  --color-raised: var(--raised);
-  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-muted-foreground: var(--muted-foreground);
-  --color-dim: var(--dim);
-  --color-chart-muted: var(--chart-muted);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary-hover: var(--primary-hover);
-  --color-secondary: var(--muted);
-  --color-secondary-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-accent-bright: var(--accent-bright);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-signal: var(--signal);
-  --color-signal-bright: var(--signal-bright);
-  --color-signal-foreground: var(--signal-foreground);
-  --color-destructive: var(--destructive);
-  --color-success: var(--success);
-  --color-success-foreground: var(--signal-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-path: var(--path);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
   --color-ring: var(--ring);
+  --color-surface: var(--surface);
 
-  --shadow-card: var(--elevation-card);
   --shadow-pop: var(--elevation-pop);
 
+  /* Plus Jakarta Sans, one variable file (app/layout.tsx). Code, the only
+     monospace text, uses the system's monospace: no second download. */
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @theme {
-  /* Tight grotesk scale: large sizes with near-solid leading and negative
-     tracking; body stays at 16px / 1.6. One size per heading role
-     (DESIGN-SYSTEM.md, Type): h1 is the page's one peak, h2 a section, title
-     the middle tier (featured items, closing calls to action), h3 a card. */
-  --text-h1: clamp(2.5rem, 1.4rem + 4.2vw, 5.25rem);
-  --text-h1--line-height: 0.95;
-  --text-h1--letter-spacing: -0.04em;
-  --text-h2: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-  --text-h2--line-height: 1;
-  --text-h2--letter-spacing: -0.04em;
+  /* Light, oversized headlines; weights are set where a size is used:
+     300 for display and headings, 500–600 for labels and buttons. Sizes mix
+     rem and vw, so they still grow when the visitor zooms. */
+  --text-display: clamp(2.75rem, 0.9rem + 5vw, 6rem); /* the hero statement: 44–96px, 64px at 1024 */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.25rem, 1.2rem + 3.4vw, 4rem); /* page title: 36–64px */
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 1.25rem + 2vw, 3rem); /* section: 32–48px */
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.028em;
   --text-title: clamp(1.5rem, 1.15rem + 1.4vw, 2.5rem);
-  --text-title--line-height: 1.04;
-  --text-title--letter-spacing: -0.03em;
-  --text-h3: 1.375rem;
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.02em;
-  --text-lead: clamp(1.125rem, 1.04rem + 0.4vw, 1.375rem);
-  --text-lead--line-height: 1.45;
-  --text-lead--letter-spacing: -0.01em;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+  --text-h3: 1.25rem; /* group heading: 20px */
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.012em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* 17–19px */
+  --text-lead--line-height: 1.55;
 
-  /* Small and UI text: one named step per role instead of one-off sizes.
-     Use text-sm (14px) and text-xs (12px) from Tailwind between them. */
-  --text-body-lg: 1.0625rem; /* 17px: summaries, card headings */
+  /* Small and UI text, one named step per role. */
+  --text-body-lg: 1.0625rem; /* 17px */
   --text-body-lg--line-height: 1.55;
-  --text-body-sm: 0.9375rem; /* 15px: secondary body, lists, links */
-  --text-body-sm--line-height: 1.55;
-  --text-caption: 0.8125rem; /* 13px: captions, chips */
+  --text-body-sm: 0.9375rem; /* 15px: small text and labels */
+  --text-body-sm--line-height: 1.5;
+  --text-caption: 0.8125rem; /* 13px */
   --text-caption--line-height: 1.4;
-  --text-micro: 0.6875rem; /* 11px: mono labels, axis ticks (same as .label) */
+  --text-micro: 0.6875rem; /* 11px: chart ticks and dense metadata */
   --text-micro--line-height: 1.45;
 
-  /* Figures: headline numbers in cards. Tight leading, negative tracking. */
-  --text-figure-sm: 1.625rem; /* 26px: stat rail */
+  /* Figures: headline numbers. Tabular numerals are set where they are used. */
+  --text-figure-sm: 1.625rem;
   --text-figure-sm--line-height: 1;
   --text-figure-sm--letter-spacing: -0.03em;
-  --text-figure-md: 2rem; /* 32px: feature tiles */
+  --text-figure-md: 2rem;
   --text-figure-md--line-height: 1;
-  --text-figure-md--letter-spacing: -0.04em;
-  --text-figure-lg: 2.5rem; /* 40px: feature cards */
-  --text-figure-lg--line-height: 0.9;
-  --text-figure-lg--letter-spacing: -0.045em;
+  --text-figure-md--letter-spacing: -0.035em;
+  --text-figure-lg: 2.5rem;
+  --text-figure-lg--line-height: 0.95;
+  --text-figure-lg--letter-spacing: -0.04em;
 
-  --radius-xs: 2px;
+  /* Buttons are pills (rounded-full); fields 8px; panels and images 14px.
+     The small steps are for chips, skeletons and the dashboard's controls. */
+  --radius-control: 8px;
+  --radius-panel: 14px;
   --radius-sm: 3px;
   --radius-md: 4px;
   --radius-lg: 6px;
   --radius-xl: 8px;
-  --radius-2xl: 12px;
 
+  /* Motion answers the visitor: 150ms for hover and press, 200ms for
+     something that opens. One curve. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --animate-fade-in: fade-in 220ms var(--ease-out) both;
+  --animate-fade-in: fade-in 200ms var(--ease-out) both;
 }
 
+/* Layout values. Gutters 16, 40 and 64px; content up to 1440px. */
 :root {
-  color-scheme: light;
-
-  /* Palette: Deep Teal and Soft Sand as in the reference, two glazed bodies
-     on a sand field. Sand is the field and the larger share of every
-     screen, about two thirds; teal is the concentrated body, about a third:
-     the header, the hero's stack frame, the footer, the assistant, rails
-     and window bars. Type is inverted between them (sand on teal, teal on
-     sand). Each body is lit the same way: a key light from the upper left,
-     a gloss along the top and a reflection down the right edge, shade to
-     the lower right, and a warm studio shadow on the field below it. Burnt
-     Terracotta is only the action. Every text pair is checked against WCAG
-     AA at its worst case, lighting included (DESIGN-SYSTEM.md, Color). */
-
-  /* Teal, lit to shaded (the reference's ramp). */
-  --teal-lit: #136f6e; /* the key light: gloss, rims, and emphasis on sand */
-  --teal-glow: #0f6262; /* the brightest teal any text sits on */
-  --teal: #084c4c; /* Deep Teal: bodies, the solid button on sand */
-  --teal-ink: #063d3d;
-  --teal-deep: #032c2c; /* header, rails */
-  --teal-abyss: #011b1b; /* the deepest shade, in gradients only */
-  --teal-card: #0c5858; /* cards on teal; the solid button's hover */
-  --teal-raised: #0d5a5a;
-  --teal-line: #2a6b69; /* hairlines on teal (decorative) */
-  --teal-input: #86b0ac; /* control borders on teal: 3:1 or more (WCAG 1.4.11) */
-
-  /* Sand, lit to shaded (the reference's ramp), and the field. */
-  --sand-lit: #f7ecdc;
-  --sand-body: #f3e9da; /* cards on sand */
-  --sand-field: #efe4d4; /* the page */
-  --sand-field-lit: #f7efe4;
-  --sand-field-edge: #e7d8c3;
-  --sand-raised: #e9dcc8; /* raised on sand: hover, tracks, active segments */
-  --sand: #e7d4b9; /* Soft Sand: the solid button on teal */
-  --sand-deep: #cbb393; /* shade and hairlines */
-  --sand-shadow: #b09675; /* rims only */
-
-  /* Inverted type. */
-  --sand-text: #ece1ce; /* on teal: 5.5:1 at the lit centre, 7.5:1 on Deep Teal */
-  --sand-text-muted: #d9cdb8; /* on teal: 4.5:1 or more */
-  --teal-text: #062224; /* on sand: 11.9:1 at the field's edge, 8.3:1 on a sand rim */
-  --teal-text-muted: #3e5c59; /* on sand: 5.2:1 or more */
-
-  /* Burnt Terracotta: the action. A fill with ink text (4.9:1); as text or
-     a focus ring, only on deep teal (the light step, 4.8:1 or more). */
-  --terracotta: #d96b52;
-  --terracotta-light: #f2a28c;
-  --terracotta-hover: #e4826b; /* the fill on hover, ink text 6.1:1 */
-
-  /* Sea glass: information and state on teal (4.7:1 or more). */
-  --sea: #9fdfd2;
-  --sea-bright: #b5e8de;
-
-  /* Text on terracotta (4.9:1) and sea-glass fills. */
-  --on-color: #062224;
-
-  /* The warm studio shadow a body casts on the field (the reference's
-     #3a2e21). */
-  --shadow-warm: 58 46 33;
-
-  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
-  --section: clamp(5rem, 3rem + 7vw, 10rem);
+  --gutter: 1rem;
+  --section: clamp(4rem, 2.5rem + 3.5vw, 6rem);
   --header-h: 4rem;
-  /* Width of the frame around the public site (.site-frame). Sticky and
-     fixed elements add it to their offsets. */
-  --frame: clamp(0.375rem, 1.25vw, 1.125rem);
+  /* Netlify's "Powered by Netlify" badge, which the Free plan keeps on: a
+     201x64px frame fixed to the bottom right of every hosted page, above
+     everything. The assistant panel and the end of each frame (the footer,
+     the dashboard, the admin, sign-in) keep their own spacing above it, so
+     it covers nothing (e2e/badge.spec.ts). 0 if the badge ever goes. */
+  --badge-h: 4rem;
 }
 
-/* Semantic roles: components use only these. Sand is the default, the
-   field every screen stands on; the teal themes restate the teal set, so a
-   teal body keeps its own colours wherever it sits, and theme-sand puts
-   the sand set back inside one. */
-:root,
-.theme-sand {
-  --background: var(--sand-field);
-  --foreground: var(--teal-text);
-  --card: var(--sand-body);
-  --raised: var(--sand-raised);
-  --muted: var(--sand-raised);
-  --muted-foreground: var(--teal-text-muted);
-  --dim: var(--teal-text-muted);
-  --primary: var(--teal);
-  --primary-hover: var(--teal-card);
-  --primary-foreground: var(--sand-body); /* 8.1:1, 6.9:1 on hover */
-  --accent: var(--terracotta);
-  --accent-bright: var(--terracotta-hover);
-  --accent-foreground: var(--on-color);
-  --signal: var(--teal-glow); /* 5.1:1 or more */
-  --signal-bright: var(--teal-text);
-  --signal-foreground: var(--sand-body);
-  --destructive: #8f2424; /* 6.1:1 or more */
-  --success: var(--teal-glow);
-  --border: var(--sand-deep);
-  --input: #74674f; /* 3.9:1 or more */
-  --ring: var(--teal-text);
-  /* Comparison marks in charts: 3.5:1 or more against cards. */
-  --chart-muted: #7d705b;
-
-  /* A sand body's edges: a bright rim along the top and left (the
-     softboxes), a darker sand rim along the bottom and right, then the
-     warm studio shadow. */
-  --elevation-card:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    inset 1px 0 0 rgb(255 255 255 / 0.55),
-    inset 0 -1px 0 rgb(176 150 117 / 0.5),
-    inset -1px 0 0 rgb(176 150 117 / 0.3),
-    0 22px 36px -22px rgb(var(--shadow-warm) / 0.24);
-  --elevation-pop:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    inset 0 -1px 0 rgb(176 150 117 / 0.5),
-    0 2px 6px rgb(var(--shadow-warm) / 0.06),
-    0 30px 56px -26px rgb(var(--shadow-warm) / 0.3);
-  /* A sand body's surface, as the reference's sand drop: lit toward the
-     middle (#f7ecdc), shaded toward the corners (#cbb393), with a gloss
-     band along the top and a window reflection down the right edge, both
-     inside the padding. Muted text stays 5:1 or more at the darkest corner.
-     The lit middle and the shaded corners are one gradient (they meet at
-     55%, both clear there), so each card paints three layers, not four. */
-  --glass-surface:
-    linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 14px),
-    linear-gradient(90deg, rgb(255 255 255 / 0) calc(100% - 15px), rgb(255 255 255 / 0.4) calc(100% - 7px), rgb(255 255 255 / 0) calc(100% - 2px)),
-    radial-gradient(farthest-corner at 58% 60%, rgb(247 236 220 / 0.85), rgb(247 236 220 / 0) 55%, rgb(203 179 147 / 0) 55%, rgb(203 179 147 / 0.35) 100%);
-  /* The field: the reference's backdrop, lit in the middle and warmer at
-     the edges. */
-  --surface-lighting: radial-gradient(circle at 50% 45%, var(--sand-field-lit), var(--sand-field-edge));
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
 }
 
-/* The teal body. Its roles, and the reference's volume: lit from the upper
-   left (the glow), Deep Teal through the middle, shade to the lower right. */
-.theme-ink,
-.theme-deep,
-.theme-patina,
-.theme-ember {
+@media (min-width: 80rem) {
+  :root {
+    --gutter: 4rem;
+  }
+}
+
+/* Colour roles. Contrast against the page (obsidian), WCAG formula: text
+   4.5:1 or more, control borders and meaningful lines 3:1 or more. Every
+   pair is in docs/rebuild/phase-5-design-system.md. */
+:root {
   color-scheme: dark;
-  --background: var(--teal);
-  --foreground: var(--sand-text);
-  /* Cards on teal are glass: teal-card at 66%, so the body's light shows through. */
-  --card: rgb(12 88 88 / 0.66);
-  --raised: var(--teal-raised);
-  --muted: var(--teal-raised);
-  --muted-foreground: var(--sand-text-muted);
-  --dim: var(--sand-text-muted);
-  --primary: var(--sand);
-  --primary-hover: var(--sand-lit);
-  --primary-foreground: var(--teal-text); /* 6.9:1 */
-  --accent: var(--terracotta);
-  --accent-bright: var(--terracotta-light);
-  --accent-foreground: var(--on-color);
-  --signal: var(--sea);
-  --signal-bright: var(--sea-bright);
-  --signal-foreground: var(--on-color);
-  /* Rose, not red: an error never reads as the terracotta accent. */
-  --destructive: #ffa8b2;
-  /* Healthy state is sea glass; it ships with an icon or word, never alone. */
-  --success: var(--sea);
-  --border: var(--teal-line);
-  --input: var(--teal-input);
-  --ring: var(--terracotta-light);
-  --chart-muted: #8db3b0;
 
-  /* Glass edges on teal: a lit rim along the top and left, shade along the
-     bottom and right, then a deep teal drop. Floating teal (the assistant,
-     menus) casts the warm studio shadow, since it floats over the field. */
-  --elevation-card:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    inset 1px 0 0 rgb(255 255 255 / 0.06),
-    inset 0 -1px 0 rgb(0 0 0 / 0.26),
-    inset -1px 0 0 rgb(0 0 0 / 0.12),
-    0 22px 40px -28px rgb(1 27 27 / 0.85);
-  --elevation-pop:
-    inset 0 1px 0 rgb(255 255 255 / 0.18),
-    inset 1px 0 0 rgb(255 255 255 / 0.06),
-    inset 0 -1px 0 rgb(0 0 0 / 0.28),
-    0 2px 6px rgb(var(--shadow-warm) / 0.12),
-    0 34px 60px -26px rgb(var(--shadow-warm) / 0.38);
-  /* Teal glass: the top gloss band and the right-edge reflection, inside
-     the padding, where no text sits. */
-  --glass-surface:
-    linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0) 14px),
-    linear-gradient(90deg, rgb(255 255 255 / 0) calc(100% - 15px), rgb(255 255 255 / 0.06) calc(100% - 7px), rgb(255 255 255 / 0) calc(100% - 2px));
-  --surface-lighting: radial-gradient(farthest-corner at 38% 18%, var(--teal-glow), var(--teal) 45%, var(--teal-deep) 85%, var(--teal-abyss));
+  --background: #050b0c; /* obsidian */
+  --deep: #0a2326; /* deep teal: section grounds */
+  --surface: #0c1c1e; /* glass panels: cards, tiles, menu */
+  --subtle: #0b1618; /* sunken areas: dashboard canvas, visitor messages, code */
+  --foreground: #f1eee6; /* warm ivory, 17.1:1 */
+  --muted-foreground: #9fb0ad; /* 8.8:1 */
+  --border: #1d3436; /* dividers and panel edges only */
+  --input: #4f6f6e; /* control borders, 3.6:1 */
+  --primary: #4fd1c1; /* aqua: the action */
+  --primary-hover: #80e2d5;
+  --primary-foreground: #04191a; /* on aqua, 9.7:1 */
+  --path: #4fd1c1; /* lines: current page, hovered link, charts */
+  --destructive: #ff8a7a; /* 8.7:1, always with words */
+  --success: #7bd88f; /* 11.4:1, always with words */
+  --ring: var(--path);
+
+  /* The one shadow, for layers that open (menu, assistant). */
+  --elevation-pop: 0 0 0 1px var(--border), 0 24px 60px -20px rgb(0 0 0 / 0.85);
 }
-
-/* Section themes. Each one re-points the semantic surfaces, so everything
-   inside (cards, borders, tracks) follows without its own colours:
-     theme-sand    the field: every page, unless a body says otherwise
-     theme-patina  a Deep Teal body: the hero's stack frame, the sign-in aside
-     theme-deep    the darker teal: header, dashboard rails, window bars
-     theme-ink     the assistant
-     theme-ember   the footer, the close */
-.theme-ink,
-.theme-deep,
-.theme-patina,
-.theme-ember,
-.theme-sand {
-  background-color: var(--background);
-  background-image: var(--surface-lighting);
-  color: var(--foreground);
-}
-
-.theme-sand {
-  color-scheme: light;
-}
-
-/* The darker teal, lit from the upper left: header, rails, window bars. */
-.theme-deep {
-  --background: var(--teal-deep);
-  --surface-lighting: radial-gradient(farthest-corner at 18% 0%, var(--teal) 0%, var(--teal-deep) 55%, var(--teal-abyss));
-}
-
-/* The footer: the same body, its light from the upper left across the
-   close, its deepest shade in the far corner. */
-.theme-ember {
-  --surface-lighting: radial-gradient(farthest-corner at 30% 0%, var(--teal-glow), var(--teal) 40%, var(--teal-deep) 80%, var(--teal-abyss));
-}
-
-/* The assistant: a little deeper, so its cards and bubbles stand off it. */
-.theme-ink {
-  --background: var(--teal-ink);
-  --surface-lighting: radial-gradient(farthest-corner at 30% 0%, var(--teal), var(--teal-ink) 50%, var(--teal-deep));
-}
-
-@layer components {
-  /* The field is lit per section, as the reference's backdrop: light in the
-     middle, warmer at the edges, so no screen is one flat colour. */
-  .site-frame main > section:not([class*="theme-"]) {
-    background-image: var(--surface-lighting);
-  }
-}
-
-/* The public <main> keeps the sand roles but paints nothing where its
-   sections paint the field (a background here would only be overdraw);
-   on pages built without sections (work, case study) it
-   paints the field itself, once. */
-.site-frame main.theme-sand {
-  background: none;
-}
-
-.site-frame main.theme-sand:not(:has(> section)) {
-  background-image: var(--surface-lighting);
-}
-
-@layer components {
-
-  /* A teal section sits over the field and casts the warm studio shadow
-     onto the sand around it. (Components layer, so a section's own position
-     utilities still win.) */
-  .site-frame :is(section, footer):is(.theme-deep, .theme-patina, .theme-ember) {
-    position: relative;
-    z-index: 1;
-    box-shadow:
-      0 30px 60px -36px rgb(var(--shadow-warm) / 0.45),
-      0 -30px 60px -36px rgb(var(--shadow-warm) / 0.35);
-  }
-}
-
-/* The frame around the public site, lit like the reference: teal from the
-   upper left, through the shade, to sand at the lower right. It sits
-   outside the content. The wrapper is padded by the frame width so no
-   content sits under it; the frame itself is a fixed, pointer-transparent
-   overlay that is painted once and composited, so scrolling never repaints
-   it. */
-.site-frame {
-  padding: var(--frame);
-}
-
-.site-frame::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  border: var(--frame) solid transparent;
-  border-image: linear-gradient(
-      160deg,
-      var(--teal-deep) 0%,
-      var(--teal) 24%,
-      var(--sand-shadow) 52%,
-      var(--sand-deep) 100%
-    )
-    1;
-  /* A hairline where the frame meets the page, like a bezel. */
-  box-shadow: inset 0 0 0 1px rgb(var(--shadow-warm) / 0.3);
-}
-
 
 @layer base {
   * {
     @apply border-border;
   }
 
+  /* Scrolling to a focused element or an anchor leaves it clear of the
+     sticky header, and its focus ring (5px out) clear of the bottom edge. */
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header-h) + var(--frame) + 1rem);
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-bottom: 1rem;
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
-    /* A flat field here: the light is painted once, by whatever covers the
-       page (each public section, a dashboard's or sign-in form's
-       theme-sand area). Lit layers stacked under opaque ones are still
-       rasterised, which measurably slowed phones. */
+    /* 16px on phones, 17px from 1024px: Plus Jakarta Sans has a tall
+       x-height, so it reads at these sizes without growing. */
     font-size: 1rem;
     line-height: 1.6;
-    letter-spacing: -0.006em;
-    font-feature-settings: "kern", "liga", "calt";
+    font-kerning: normal;
+  }
+
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.0625rem;
+    }
   }
 
   h1,
@@ -431,13 +189,14 @@
     border-radius: var(--radius-xs);
   }
 
+  /* A tint of the accent, so selected text keeps its own contrast. */
   ::selection {
-    background-color: var(--accent);
-    color: var(--accent-foreground);
+    background-color: color-mix(in srgb, var(--path) 30%, var(--background));
+    color: var(--foreground);
   }
 
   [id] {
-    scroll-margin-top: calc(var(--header-h) + var(--frame) + 1rem);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
   }
 }
 
@@ -445,9 +204,16 @@
 
 @utility container-page {
   width: 100%;
-  max-width: 84rem;
+  max-width: 90rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* A page's first band, drawn up under the translucent sticky header so its
+   light runs behind it; the padding keeps the content clear of the header. */
+@utility under-header {
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
 }
 
 @utility py-section {
@@ -458,1255 +224,190 @@
   padding-bottom: var(--section);
 }
 
-/* Uppercase mono micro label: navigation, meta, captions, tab notes. */
+/* Small label: sentence case, 15px, semibold. Colour comes from the caller. */
 @utility label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.45;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 600;
 }
 
-/* Text link: the text keeps its colour (and its contrast); the underline is
-   verdigris, so anything you can follow reads as one family across the
-   site. It fills in on hover. Calls to action stay rust buttons. */
+/* Text link: the text keeps its colour and contrast; the underline turns
+   to the path colour and thickens on hover. */
 @utility link {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  text-decoration-color: color-mix(in srgb, var(--signal) 60%, transparent);
-  transition:
-    text-decoration-color 160ms var(--ease-out),
-    color 160ms var(--ease-out);
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 150ms var(--ease-out);
 
   &:hover {
-    color: var(--signal-bright);
-    text-decoration-color: var(--signal);
+    text-decoration-color: var(--path);
+    text-decoration-thickness: 2px;
   }
 }
 
-/* The promise in a headline: the few words that say what the reader gets
-   ("hold up", "One dashboard."). One phrase per leading headline, never a
-   whole line, never body text. Use on <em> so it's emphasis, not styling.
-   Emphasis is one weight heavier in the same colour, so it never reads
-   lighter than the words around it. */
-@utility emph {
-  font-style: normal;
-  font-weight: 600;
-  color: inherit;
-}
+/* ---- Identity: eyebrows, glass, the call to action ------------------- */
 
-/* ---- Drawing devices ---------------------------------------------------- */
-
-/* Hairline drawings: project plates and the stack illustrations. Strokes stay
-   1px-crisp at any size via non-scaling-stroke. */
-.plate {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.d-structure,
-.d-faint,
-.d-dashed,
-.d-accent,
-.d-leader {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.d-structure {
-  stroke: var(--foreground);
-  stroke-width: 1.25;
-}
-
-.d-fill {
-  fill: color-mix(in srgb, var(--foreground) 5%, transparent);
-}
-
-.d-faint {
-  stroke: var(--muted-foreground);
-  stroke-width: 0.75;
-  opacity: 0.7;
-}
-
-.d-dashed {
-  stroke: var(--muted-foreground);
-  stroke-width: 1;
-  stroke-dasharray: 3 4;
-}
-
-.d-accent {
-  stroke: var(--signal);
-  stroke-width: 1;
-}
-
-.d-leader {
-  stroke: var(--signal);
-  stroke-width: 0.75;
-}
-
-.d-node,
-.d-bubble {
-  fill: var(--background);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.d-node {
-  stroke: var(--foreground);
-}
-
-.d-bubble {
-  stroke: var(--signal);
-}
-
-.d-label {
-  fill: var(--muted-foreground);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  letter-spacing: 0.02em;
-}
-
-/* ---- Hero system (home) --------------------------------------------------
-   Default: a normal static layout (intro, heading, the four stack layers as
-   a grid). The pinned scroll scene is layered on further down, only where
-   scroll-driven animations are supported and motion is allowed. */
-
-.hs {
-  --hs-pad: clamp(1.25rem, 3vw, 2.5rem);
-  position: relative;
-  overflow: clip;
-}
-
-.hs-stage {
-  position: relative;
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem);
-}
-
-.hs-guides {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.hs-side,
-.hs-readout,
-.hs-legend,
-.orbit-axis,
-.orbit-axis-label,
-.orbit-scrim {
-  display: none;
-}
-
-.hs-intro {
-  position: relative;
-  text-align: center;
-}
-
-.hs-side,
-.hs-readout,
-.hs-legend-detail {
-  font-family: var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.hs-frame,
-.hs-head,
-.hs-legend {
-  width: calc(100% - 2 * var(--gutter));
-  max-width: calc(84rem - 2 * var(--gutter));
-  margin-inline: auto;
-}
-
-.hs-head {
-  margin-top: clamp(3.5rem, 8vw, 6rem);
-}
-
-.hs-head > h2 {
-  max-width: 32ch;
-}
-
-.hs-frame {
-  position: relative;
-  margin-top: 2rem;
-}
-
-.hs-frame-inner {
-  padding: var(--hs-pad);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  /* The teal body on the sand stage (theme-patina in the markup), glazed
-     like the reference: its volume (the theme's lighting), a gloss band
-     along the top, a window reflection down the right edge and a rim light
-     down the left, all inside the padding, then the warm studio shadow on
-     the sand. The legend's terracotta keys sit low, on the shade (4.8:1 or
-     more). The rim light and the reflection share one horizontal gradient,
-     so the frame paints three layers, not four. */
-  background-image:
-    linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 1.25rem),
-    linear-gradient(
-      90deg,
-      rgb(255 255 255 / 0) 0.2rem,
-      rgb(255 255 255 / 0.05) 0.5rem,
-      rgb(255 255 255 / 0) 1rem,
-      rgb(255 255 255 / 0) calc(100% - 1.25rem),
-      rgb(255 255 255 / 0.08) calc(100% - 0.6rem),
-      rgb(255 255 255 / 0) calc(100% - 0.2rem)
-    ),
-    var(--surface-lighting);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.2),
-    inset 0 -1px 0 rgb(0 0 0 / 0.3),
-    0 2px 6px rgb(var(--shadow-warm) / 0.1),
-    0 28px 48px -22px rgb(var(--shadow-warm) / 0.32);
-}
-
-/* Progress legend (pinned scene only): four layers in a row, an accent bar
-   travelling over the one in front. Static colours; only the bar moves. */
-.hs-legend {
-  position: relative;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.hs-legend-indicator {
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 25%;
-  height: 1px;
-  background-color: var(--signal);
-}
-
-.hs-legend-item {
-  padding: 0.9rem 0 0.25rem;
-  font-size: 0.8125rem;
-}
-
-/* Phones: key above the name, so four columns fit. */
-.hs-legend-key {
-  display: block;
-  color: var(--signal);
-  font-weight: 600;
-}
-
-.hs-legend-detail {
-  display: none;
-  margin-top: 0.4rem;
-  font-size: 0.6875rem;
-  line-height: 1.5;
-  color: var(--muted-foreground);
-}
-
-@media (min-width: 48rem) {
-  .hs-legend-item {
-    font-size: 0.9375rem;
-  }
-
-  .hs-legend-key {
-    display: inline;
-    margin-right: 0.5rem;
-  }
-
-  .hs-legend-detail {
-    display: block;
-  }
-}
-
-/* ---- Stack cards ---------------------------------------------------------
-   One per layer. A dark panel with a hairline edge and a faint top light, so
-   the drawing and text stay legible over the frame gradient and over the
-   cards behind it. No blur, no glow. */
-
-.stack-card {
+/* Section eyebrow: tracked uppercase, an optional index ("01 / About me")
+   and a hairline after it. */
+@utility eyebrow {
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent);
-  border-radius: var(--radius-md);
-  /* A glass card on the glass frame on the stage: layered transparency. */
-  background-color: var(--card);
-  background-image: var(--glass-surface);
-  box-shadow: var(--elevation-card);
-}
-
-.stack-card-art {
-  margin-top: 1rem;
-  aspect-ratio: 2 / 1;
-}
-
-.stack-art {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* ---- Stack orbit ---------------------------------------------------------
-   Static fallback: the four cards as a grid. The orbit itself is in the
-   pinned scene below. */
-
-.orbit-stage {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 40rem) {
-  .orbit-stage {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* The centre line of a structural drawing: dash-dot, fixed in place. */
-.orbit-axis-line {
-  fill: none;
-  stroke: var(--signal);
-  stroke-width: 0.75;
-  stroke-dasharray: 14 4 2 4;
-  opacity: 0.55;
-  vector-effect: non-scaling-stroke;
-}
-
-/* The pinned scene. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* Scroll budget: intro 0–9%, frame zoom 9–24%, then the orbit turns
-       through the four layers from 24% to the end (about 40vh each). */
-    .hs {
-      height: 300vh;
-      view-timeline-name: --hs;
-      view-timeline-inset: calc(var(--header-h) + var(--frame)) var(--frame);
-    }
-
-    .hs-stage {
-      position: sticky;
-      top: calc(var(--header-h) + var(--frame));
-      height: calc(100dvh - var(--header-h) - 2 * var(--frame));
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .hs-side {
-      position: absolute;
-      top: 50%;
-      font-size: 0.75rem;
-      color: var(--muted-foreground);
-      animation: hs-out linear both;
-      animation-timeline: --hs;
-      animation-range: contain 0% contain 7%;
-    }
-
-    .hs-side-left {
-      left: var(--gutter);
-    }
-
-    .hs-side-right {
-      right: var(--gutter);
-    }
-
-    @media (min-width: 64rem) {
-      .hs-side {
-        display: block;
-      }
-    }
-
-    /* The first screen holds only the intro, centred in the stage. It sits
-       above the frame: the frame waits at the centre, invisible but still
-       hit-testable, and would otherwise take the buttons' clicks. Once the
-       intro has gone (hs-hide) it no longer catches pointers, so the frame
-       below is reachable again. */
-    .hs-intro {
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-bottom: 2.5rem;
-      /* Longhands on purpose: the minifier expands a multi-animation
-         shorthand with duration 0s, which breaks scroll-driven timing. */
-      animation-name: hs-out, hs-hide;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --hs;
-      animation-range: contain 0% contain 9%;
-    }
-
-    /* Invisible at rest. Once the intro has gone, it zooms and fades in from
-       the centre to fill the stage, so the two never overlap. */
-    .hs-frame {
-      position: absolute;
-      z-index: 1;
-      inset: 1.5rem var(--gutter) 2.5rem;
-      width: auto;
-      max-width: none;
-      margin: 0;
-      transform-origin: 50% 50%;
-      animation: hs-zoom ease-out both;
-      animation-timeline: --hs;
-      animation-range: contain 9% contain 24%;
-    }
-
-    .hs-frame-inner {
-      position: absolute;
-      inset: 0;
-      padding: 0;
-    }
-
-    /* The band between the heading and the legend; the orbit fills it. */
-    .hs-orbit-box {
-      position: absolute;
-      inset: 6.5rem 1rem 8.5rem;
-    }
-
-    .hs-head,
-    .hs-legend {
-      position: absolute;
-      z-index: 2;
-      left: calc(var(--gutter) + var(--hs-pad));
-      right: calc(var(--gutter) + var(--hs-pad));
-      width: auto;
-      max-width: none;
-      margin: 0;
-      animation: hs-in linear both;
-      animation-timeline: --hs;
-    }
-
-    /* Here the heading and legend sit on the teal frame, not the sand
-       stage, so they take the teal text roles. */
-    .hs-head,
-    .hs-legend {
-      --foreground: var(--sand-text);
-      --muted-foreground: var(--sand-text-muted);
-      --border: var(--teal-line);
-      --signal: var(--sea);
-      color: var(--foreground);
-    }
-
-    .hs-head {
-      top: calc(1.5rem + var(--hs-pad));
-      animation-range: contain 21% contain 27%;
-    }
-
-    .hs-legend {
-      display: grid;
-      bottom: calc(2.5rem + var(--hs-pad) - 0.75rem);
-      animation-range: contain 22% contain 28%;
-    }
-
-    .hs-legend-indicator {
-      animation: legend-move linear both;
-      animation-timeline: --hs;
-      animation-range: contain 24% contain 100%;
-    }
-
-    .hs-readout {
-      position: absolute;
-      z-index: 2;
-      inset: auto var(--gutter) 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.6875rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--muted-foreground);
-    }
-
-    @media (min-width: 64rem) {
-      .hs-orbit-box {
-        inset: 8rem var(--hs-pad) 7.5rem;
-      }
-    }
-
-    /* Orbit: cards are centred in a size container, so poses can be written
-       in cq units and scale with the band. */
-    .orbit {
-      position: absolute;
-      inset: 0;
-      container-type: size;
-    }
-
-    .orbit-axis {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .orbit-axis-label {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      display: block;
-      translate: 0.5rem -0.25rem;
-      color: var(--muted-foreground);
-    }
-
-    .orbit-stage {
-      position: absolute;
-      inset: 0;
-      display: block;
-    }
-
-    .orbit-card {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(20rem, 88cqw);
-      height: min(26rem, 98cqh);
-      translate: -50% -50%;
-      animation: orbit-m-1 linear both;
-      animation-timeline: --hs;
-      animation-range: contain 24% contain 100%;
-    }
-
-    .orbit-card:nth-child(1) {
-      animation-name: orbit-m-1;
-    }
-
-    .orbit-card:nth-child(2) {
-      animation-name: orbit-m-2;
-    }
-
-    .orbit-card:nth-child(3) {
-      animation-name: orbit-m-3;
-    }
-
-    .orbit-card:nth-child(4) {
-      animation-name: orbit-m-4;
-    }
-
-    .orbit-card .stack-card-art {
-      flex: 1 1 auto;
-      min-height: 0;
-      aspect-ratio: auto;
-    }
-
-    /* Phones: flat crossfade, no perspective; the axis drawing stays out. */
-    @media (max-width: 47.99rem) {
-      .orbit-axis,
-      .orbit-axis-label {
-        display: none;
-      }
-    }
-
-    /* Wider screens: real depth. The stage is one 3D rendering context, so
-       the browser sorts the cards by depth itself (no z-index juggling). */
-    @media (min-width: 48rem) {
-      .orbit-stage {
-        perspective: 1100px;
-        transform-style: preserve-3d;
-      }
-
-      /* The front card is the scene's subject: about 1.6 times the area it
-         had (18% of the frame at 1440 by 900), so its type reads at 16px. */
-      .orbit-card {
-        width: clamp(16rem, 36cqw, 27rem);
-        height: min(27rem, 98cqh);
-        backface-visibility: hidden;
-      }
-
-      .orbit-card:nth-child(1) {
-        animation-name: orbit-1;
-      }
-
-      .orbit-card:nth-child(2) {
-        animation-name: orbit-2;
-      }
-
-      .orbit-card:nth-child(3) {
-        animation-name: orbit-3;
-      }
-
-      .orbit-card:nth-child(4) {
-        animation-name: orbit-4;
-      }
-
-      /* Depth by darkening, not transparency: cards stay opaque, so the 3D
-         sort hides what is behind them instead of showing it through. */
-      .orbit-scrim {
-        position: absolute;
-        inset: 0;
-        display: block;
-        border-radius: var(--radius-md);
-        background-color: var(--background);
-        pointer-events: none;
-        animation: orbit-dim-1 linear both;
-        animation-timeline: --hs;
-        animation-range: contain 24% contain 100%;
-      }
-
-      .orbit-card:nth-child(2) .orbit-scrim {
-        animation-name: orbit-dim-2;
-      }
-
-      .orbit-card:nth-child(3) .orbit-scrim {
-        animation-name: orbit-dim-3;
-      }
-
-      .orbit-card:nth-child(4) .orbit-scrim {
-        animation-name: orbit-dim-4;
-      }
-    }
-  }
-}
-
-/* Opacity and transform run on the compositor; visibility (which takes the
-   faded intro links out of the tab order) is a separate, discrete animation. */
-@keyframes hs-out {
-  to {
-    opacity: 0;
-    transform: translateY(-4vh);
-  }
-}
-
-@keyframes hs-hide {
-  to {
-    visibility: hidden;
-  }
-}
-
-@keyframes hs-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes hs-zoom {
-  from {
-    opacity: 0;
-    transform: scale(0.55);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Orbit keyframes: generated into ./orbit-keyframes.css (imported at the top). */
-
-/* ---- Dashboard micro-interactions ----------------------------------------
-   Every motion here answers something the reader did (hover, focus, arrow
-   keys, sort, refresh); nothing animates on load. Hover and keyboard share
-   one path: a chart slot is "on" when hovered or when ChartFrame marks it
-   [data-active]. Transform and opacity, plus one brightness filter on a
-   small bar. In the components layer so utilities can still override. */
-@layer components {
-  /* Glass: anything on the card or raised surface gets the glass edges
-     (rim, refraction hairlines, shade), the glass surface (specular streak,
-     diffused light, the other material reflected) and a tinted drop, so the
-     material is the same everywhere without each component asking. A
-     `shadow-*` or `bg-*` image utility on the element still wins. */
-  .bg-card,
-  .bg-raised {
-    box-shadow: var(--elevation-card);
-    background-image: var(--glass-surface);
-  }
-
-  /* Filled buttons, glazed: a highlight across the top half (gone by the
-     middle, where the label sits, so the fill's contrast holds), a lit top
-     edge, a shaded lower edge and a short drop. */
-  .btn-glaze {
-    background-image:
-      /* The reflection of the light above, with a soft horizon. */
-      linear-gradient(180deg, rgb(255 255 255 / 0.26) 0%, rgb(255 255 255 / 0.08) 44%, rgb(255 255 255 / 0) 50%),
-      /* Light refracted through the body and pooled at the base. */
-      radial-gradient(80% 60% at 50% 125%, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 70%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.5),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06),
-      inset 0 -1px 0 rgb(0 0 0 / 0.18),
-      0 10px 22px -14px rgb(var(--shadow-warm) / 0.5);
-  }
-
-  /* Readout for a chart point. Text in text tokens, never the series colour;
-     hidden from assistive tech (the chart announces values itself). */
-  .chart-tip {
-    position: absolute;
-    bottom: calc(100% + 0.5rem);
-    z-index: 10;
-    width: max-content;
-    max-width: 15rem;
-    padding: 0.4rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xs);
-    background-color: var(--background);
-    font-size: 0.75rem;
-    line-height: 1.35;
-    opacity: 0;
-    transform: translateY(3px);
-    pointer-events: none;
-    transition:
-      opacity 120ms var(--ease-out),
-      transform 180ms var(--ease-out);
-  }
-
-  .chart-cross {
-    opacity: 0;
-    transition: opacity 120ms var(--ease-out);
-  }
-
-  .chart-bar {
-    transition: filter 150ms var(--ease-out);
-  }
-
-  .chart-slot:hover > .chart-tip,
-  .chart-slot[data-active] > .chart-tip {
-    opacity: 1;
-    transform: none;
-  }
-
-  .chart-slot:hover > .chart-cross,
-  .chart-slot[data-active] > .chart-cross {
-    opacity: 1;
-  }
-
-  .chart-slot:hover > .chart-bar,
-  .chart-slot[data-active] > .chart-bar {
-    filter: brightness(1.25);
-  }
-
-  /* The focusable chart: a ring clear of the plot, so it never covers a mark. */
-  .chart-frame {
-    border-radius: var(--radius-xs);
-  }
-
-  .chart-frame:focus-visible {
-    outline-offset: 6px;
-  }
-
-  /* Cards answer the pointer and keyboard focus with a brighter edge. */
-  .dash-card {
-    transition: border-color 160ms var(--ease-out);
-  }
-
-  .dash-card:hover,
-  .dash-card:focus-within {
-    border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
-  }
-
-  /* Sidebar rows: the fill and text brighten together; the focus ring sits
-     inside the row so neighbours never clip it. */
-  .side-link {
-    transition:
-      background-color 150ms var(--ease-out),
-      color 150ms var(--ease-out);
-  }
-
-  .side-link:focus-visible {
-    outline-offset: -2px;
-  }
-
-  /* Project architecture maps (StackMap): a dot grid on the page ground with
-     a faint rust glow, layers joined by a rust request path. The path is a
-     pseudo-element from one layer's node to the next; it brightens when the
-     card around it is hovered. */
-  .stack-map {
-    padding: 1rem 1.125rem 1.125rem;
-    /* A recessed well inside its card, with a drafting dot grid (a pattern,
-       not a gradient: each dot is a hard-edged 1px circle). */
-    background-color: var(--background);
-    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--foreground) 9%, transparent) 1px, transparent 0);
-    background-size: 16px 16px;
-  }
-
-  .stack-layers {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  .stack-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-
-  .stack-chip {
-    transition: border-color 200ms var(--ease-out);
-  }
-
-  .stack-node {
-    transition: background-color 250ms var(--ease-out);
-  }
-
-  .stack-layer:last-child .stack-node {
-    background-color: var(--signal);
-  }
-
-  .stack-layer:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    background-color: color-mix(in srgb, var(--signal) 38%, transparent);
-    transition: background-color 250ms var(--ease-out);
-  }
-
-  /* Lanes: label (with its node) beside the chips, top-aligned so the path
-     joins node to node whatever the rows' heights. */
-  .stack-lanes .stack-layer {
-    display: grid;
-    grid-template-columns: 4.875rem minmax(0, 1fr);
-    align-items: start;
-    column-gap: 0.75rem;
-  }
-
-  .stack-lanes .stack-layer > p {
-    margin-top: 0.375rem;
-  }
-
-  .stack-lanes .stack-layer:not(:last-child)::after,
-  .stack-flow .stack-layer:not(:last-child)::after {
-    top: calc(0.375rem + 0.46875rem);
-    left: 0.21875rem;
-    width: 1px;
-    height: calc(100% + 0.75rem);
-  }
-
-  .stack-flow .stack-layer > p {
-    margin-top: 0;
-  }
-
-  .stack-flow .stack-layer:not(:last-child)::after {
-    top: 0.46875rem;
-    height: calc(100% + 1rem);
-  }
-
-  .stack-flow {
-    gap: 1rem;
-  }
-
-  .stack-flow .stack-chips {
-    display: grid;
-    margin-top: 0.875rem;
-  }
-
-  /* The wide flow is the featured card's visual: roomier, larger marks. */
-  .stack-map:has(.stack-flow) {
-    padding: 1.25rem 1.25rem 1.375rem;
-  }
-
-  .stack-flow .stack-chip {
-    padding: 0.625rem 0.75rem;
-    font-size: 0.875rem;
-  }
-
-  .stack-flow .stack-chip svg {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .stack-line {
-    display: none;
-    flex: 1;
-    height: 1px;
-    background-color: color-mix(in srgb, var(--signal) 38%, transparent);
-    transition: background-color 250ms var(--ease-out);
-  }
-
-  /* Flow, wide enough: layers become columns and the path runs across,
-     from the end of each layer's name to the next layer's node, so it
-     never crosses text: a line inside the label row, then a short bridge
-     over the column gap. */
-  @container (min-width: 34rem) {
-    .stack-flow {
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      column-gap: 1.75rem;
-    }
-
-    .stack-flow .stack-layer:not(:last-child) .stack-line {
-      display: block;
-    }
-
-    .stack-flow .stack-layer:not(:last-child)::after {
-      left: 100%;
-      width: 1.75rem;
-      height: 1px;
-    }
-  }
-
-  .group:hover .stack-layer:not(:last-child)::after,
-  .group:focus-within .stack-layer:not(:last-child)::after,
-  .group:hover .stack-line,
-  .group:focus-within .stack-line {
-    background-color: var(--signal);
-  }
-
-  .group:hover .stack-node,
-  .group:focus-within .stack-node {
-    background-color: var(--signal);
-  }
-
-  .group:hover .stack-chip {
-    border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
-  }
-
-  /* Project cards on the home page and the work index. */
-  .work-card {
-    transition: border-color 200ms var(--ease-out);
-  }
-
-  .work-card:hover,
-  .work-card:focus-within {
-    border-color: color-mix(in srgb, var(--foreground) 24%, transparent);
-  }
-
-  /* Repository showcase: no borders, a quiet fill that lifts on hover. The
-     feature is a step brighter with a verdigris hairline: marked by surface
-     and edge, not a glow. */
-  .repo-tile {
-    background-color: color-mix(in srgb, var(--muted) 55%, transparent);
-    transition: background-color 160ms var(--ease-out);
-  }
-
-  .repo-feature {
-    background-color: color-mix(in srgb, var(--muted) 80%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 28%, transparent);
-    transition: background-color 160ms var(--ease-out);
-  }
-
-  a.repo-tile:hover,
-  a.repo-tile:focus-visible {
-    background-color: var(--muted);
-  }
-
-  a.repo-feature:hover,
-  a.repo-feature:focus-visible {
-    background-color: var(--muted);
-  }
-
-  a.repo-tile:focus-visible,
-  a.repo-feature:focus-visible {
-    outline-offset: 2px;
-  }
-}
-
-/* Reduced motion keeps every state change, without the movement. */
-@media (prefers-reduced-motion: reduce) {
-  .chart-tip {
-    transform: none !important;
-    transition-duration: 0ms;
-  }
-}
-
-/* The assistant launcher, fixed on every screen: a neutral Deep Teal body,
-   so terracotta stays with the view's own call to action. Sand text 7.6:1
-   (6.4:1 on hover); a sand rim (4.8:1 against Deep Teal) keeps it distinct
-   over teal sections, the warm shadow over sand. */
-.launcher {
-  background-color: var(--teal);
-  color: var(--sand-text);
-  box-shadow:
-    inset 0 0 0 1px rgb(203 179 147 / 0.75),
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    0 10px 30px -12px rgb(var(--shadow-warm) / 0.8);
-  transition:
-    background-color 200ms var(--ease-out),
-    transform 200ms var(--ease-out);
-}
-
-.launcher:hover {
-  background-color: var(--teal-card);
-}
-
-/* Outlined accent button with corner brackets (the header's call to action). */
-.btn-bracket {
-  position: relative;
-  display: inline-flex;
   align-items: center;
-  height: 2.25rem;
-  padding: 0 0.9rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
+  gap: 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  /* The light terracotta: 4.5:1 or more on teal, and on the header glass. */
-  color: var(--accent-bright);
-  transition: background-color 200ms var(--ease-out);
-}
 
-.btn-bracket::before,
-.btn-bracket::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border: 0 solid var(--accent);
-}
-
-.btn-bracket::before {
-  top: -1px;
-  left: -1px;
-  border-width: 1px 0 0 1px;
-}
-
-.btn-bracket::after {
-  right: -1px;
-  bottom: -1px;
-  border-width: 0 1px 1px 0;
-}
-
-.btn-bracket:hover {
-  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
-}
-
-/* Striped scroll meter in the header (desktop). Orange stripes sit under a
-   cover of dim stripes that slides right with page progress: transform only. */
-.stripe-meter {
-  position: relative;
-  flex: 1;
-  min-width: 4rem;
-  height: 1.75rem;
-  overflow: hidden;
-  background-image: repeating-linear-gradient(90deg, var(--signal) 0 1px, transparent 1px 4px);
-}
-
-.stripe-meter-cover {
-  position: absolute;
-  inset: 0;
-  background-color: var(--background);
-  background-image: repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px 4px);
-}
-
-@supports (animation-timeline: scroll()) {
-  .stripe-meter-cover {
-    animation: meter-uncover linear both;
-    animation-timeline: scroll(root);
+  &::after {
+    content: "";
+    flex: none;
+    width: 3rem;
+    height: 1px;
+    background-color: color-mix(in srgb, var(--foreground) 30%, transparent);
   }
 }
 
-@keyframes meter-uncover {
-  from {
-    transform: translateX(0);
+/* Glass panel: a translucent teal surface, a hairline edge with a hint of
+   aqua and a faint lit top edge. No backdrop blur: panels sit on solid
+   grounds, so a blur would cost paint time and show nothing. */
+@utility glass {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--surface) 70%, #24484a), var(--surface) 55%);
+  border: 1px solid color-mix(in srgb, var(--primary) 12%, var(--border));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* The pill call to action: the label, then an aqua disc holding an icon.
+   Hover brightens the edge and adds an aqua glow; the icon nudges along. */
+@layer components {
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 3.5rem;
+    padding: 0.3125rem 0.3125rem 0.3125rem 1.625rem;
+    border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--background) 55%, transparent);
+    max-width: 100%;
+    color: var(--foreground);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    /* One line wherever it fits; on the narrowest phones the label wraps
+       inside the pill rather than pushing the disc off screen. */
+    text-wrap: balance;
+    transition:
+      border-color 150ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
   }
-  to {
-    transform: translateX(100%);
+
+  .cta-pill:hover {
+    border-color: var(--primary);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent),
+      0 12px 40px -12px color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+
+  .cta-disc {
+    display: inline-flex;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .cta-disc > svg {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .cta-pill:hover .cta-disc > svg {
+    transform: translateX(2px);
+  }
+
+  /* The main action: the assistant. Filled with a soft aqua light, so it
+     leads every other control on the page. */
+  .cta-pill-ai {
+    border-color: color-mix(in srgb, var(--primary) 80%, transparent);
+    background-image: linear-gradient(100deg, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--primary) 4%, transparent));
+    box-shadow: 0 10px 36px -14px color-mix(in srgb, var(--primary) 55%, transparent);
   }
 }
 
-/* Header scroll meter (below desktop): a hairline that fills with page progress. */
-.scroll-meter {
+/* Section grounds: obsidian with deep-teal light, as in the reference. */
+.ground-hero {
+  background:
+    radial-gradient(55% 70% at 80% 0%, color-mix(in srgb, var(--deep) 90%, #1b5e60) 0%, transparent 70%),
+    linear-gradient(100deg, #020607 30%, #04262a 100%);
+}
+
+.ground-teal {
+  background: linear-gradient(90deg, #04171a 0%, #08272a 55%, #051a1c 100%);
+}
+
+.ground-dark {
+  background: linear-gradient(180deg, #03100f 0%, #020b0c 100%);
+}
+
+/* The closing section is 04 on the home page and unnumbered elsewhere: the
+   footer is shared, so the index shows only beside the home hero. */
+.home-index {
   display: none;
 }
 
-@supports (animation-timeline: scroll()) {
-  .scroll-meter {
-    position: absolute;
-    z-index: 1;
-    inset: auto 0 0;
-    display: block;
-    height: 1px;
-    background-color: var(--signal);
-    transform-origin: left center;
-    animation: scroll-meter linear both;
-    animation-timeline: scroll(root);
-  }
+body:has(#hero-title) .home-index {
+  display: inline;
 }
 
-/* Desktop shows the striped meter instead. */
-@media (min-width: 64rem) {
-  .scroll-meter {
-    display: none;
-  }
+/* A visual that fades into the ground on its left, and (with .fade-bottom
+   on the image) at the bottom, so the 3D render has no edge. */
+.fade-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 32%);
 }
 
-@keyframes scroll-meter {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Scroll-linked reading: words brighten as they reach the middle of the view.
-   The statement is large text (24px+), and 0.45 keeps unread words at 3.7:1
-   on teal. Emphasis is the same colour (one weight heavier), so it reveals
-   like the words around it. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-word {
-      animation: word-in linear both;
-      animation-timeline: view();
-      animation-range: cover 10% cover 40%;
-    }
-
-    /* On sand, words start at 0.6: 4:1 for the ink on the field's edge. */
-    .theme-sand .reveal-word {
-      animation-name: word-in-sand;
-    }
-  }
-}
-
-@keyframes word-in-sand {
-  from {
-    opacity: 0.6;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes word-in {
-  from {
-    opacity: 0.45;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Faint column guides, used once on the hero. */
-.column-guides {
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px);
-  background-size: calc(100% / 6) 100%;
-  background-position: 0 0;
-  /* Guides fade out instead of stopping at the section edge. */
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-}
-
-@media (min-width: 64rem) {
-  .column-guides {
-    background-size: calc(100% / 12) 100%;
-  }
-}
-
-/* ---- Long-form case study ------------------------------------------------- */
-
-.case-study {
-  max-width: 38em;
-  font-size: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
-  line-height: 1.72;
-}
-
-.case-study > * + * {
-  margin-top: 1.15em;
-}
-
-.case-study > p:first-child {
-  font-size: 1.12em;
-  line-height: 1.6;
-}
-
-.case-study h2,
-.case-study h3 {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  scroll-margin-top: calc(var(--header-h) + var(--frame) + 1.5rem);
-}
-
-/* Article headings sit on the scale: a section is a card-title step (22px)
-   above the 18–20px reading text; a subsection is the reading size, one
-   weight heavier. */
-.case-study h2 {
-  margin-top: 2.6em;
-  font-size: var(--text-h3);
-  line-height: 1.25;
-}
-
-.case-study h3 {
-  margin-top: 2em;
-  font-size: 1em;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.case-study h2 + *,
-.case-study h3 + * {
-  margin-top: 0.6em;
-}
-
-.case-study ul {
-  list-style: disc;
-  padding-left: 1.15em;
-}
-
-.case-study li + li {
-  margin-top: 0.4em;
-}
-
-.case-study li::marker {
-  color: var(--muted-foreground);
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 22%);
 }
 
 /* ---- Header --------------------------------------------------------------- */
 
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--border);
-  opacity: 1;
-}
-
-@supports (animation-timeline: scroll()) {
-  .site-header::after {
-    opacity: 0;
-    animation: header-rule linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 96px;
-  }
-}
-
-@keyframes header-rule {
-  to {
-    opacity: 1;
-  }
-}
-
-/* On larger screens the sticky header is real glass: content passes under
-   it, softened by a blur, through 90% deep teal (its text stays 7.5:1 or
-   more with sand behind it). Phones, and anyone who asks for less
-   transparency, keep it solid. Unlayered, so it overrides the header's
-   solid background utility. */
-@media (min-width: 64rem) and (prefers-reduced-transparency: no-preference) {
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .site-header {
-      background-color: rgb(3 44 44 / 0.9);
-      -webkit-backdrop-filter: blur(18px) saturate(1.25);
-      backdrop-filter: blur(18px) saturate(1.25);
-    }
-  }
-}
-
 /* Mobile menu (native popover), sits directly under the header. */
 .site-menu {
   position: fixed;
-  inset: calc(var(--header-h) + var(--frame)) var(--frame) auto;
+  inset: var(--header-h) 0 auto;
   height: auto;
-  max-height: calc(100dvh - var(--header-h) - 2 * var(--frame));
+  max-height: calc(100dvh - var(--header-h));
   overflow-y: auto;
 }
 
+/* The dim starts under the header, so Menu (which closes it) and "Talk
+   to my AI" stay at full strength. The fallback is for browsers where
+   ::backdrop does not inherit custom properties. */
 .site-menu::backdrop {
+  top: var(--header-h, 4rem);
   background-color: rgb(0 0 0 / 0.35);
+}
+
+/* Menu reads as pressed while its menu is open. */
+.site-menu-button:has(+ .site-menu:popover-open) {
+  border-color: var(--color-foreground);
+  background-color: var(--color-subtle);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-menu {
     transition:
       opacity 200ms var(--ease-out),
-      transform 260ms var(--ease-out),
-      overlay 260ms allow-discrete,
-      display 260ms allow-discrete;
+      transform 200ms var(--ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
     opacity: 0;
     transform: translateY(-8px);
   }
@@ -1737,31 +438,8 @@
   }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/*
- * No time-based entrance animations on load: the hero headline is the LCP
- * element, and the drawing is SVG, whose animated transforms repaint on the
- * main thread every frame. Motion is scroll-linked instead.
- */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
+/* Nothing animates on load or with scrolling: motion only answers the
+   visitor (opening, expanding, confirming). */
 
 /* ---- View transitions (route changes) ------------------------------------ */
 

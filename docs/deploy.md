@@ -171,7 +171,9 @@ Render sets `PORT` itself.
 3. **Environment variables** (optional): `GITHUB_API_TOKEN`, a token with no
    scopes, for the home page's GitHub list. Leave `SITE_INDEXING` unset until
    launch: the site then stays out of search engines. At launch, set it for
-   the production context only.
+   the production context only, in all scopes (the default; on the Free plan
+   scopes can't be narrowed): `/projects` and the case studies regenerate on
+   the server and read it again.
 4. **Domain management:** add `new.biniyam.com` (until launch; see **Until
    launch** below). Netlify shows the `CNAME` to add in step 6 and issues the
    HTTPS certificate once DNS points at it. At launch, add `www.biniyam.com`
@@ -188,6 +190,15 @@ Render sets `PORT` itself.
    "Powered by Netlify" badge in a corner of every page. Turn it off under
    **Project configuration > General > Powered by Netlify badge** if the plan
    allows it; on Free the setting may be locked.
+   **It covers controls:** measured on `new.biniyam.com` (2026-12-03), the badge
+   is a 201×64px frame fixed to the bottom right, above everything
+   (`z-index` 2147483645), on phones and desktops. That is where the
+   assistant panel's message box and send button sit, and the footer's last
+   links when scrolled to the end. The setting is locked on this project, so
+   the site keeps that corner clear (2026-12-03): the panel and the end of
+   every page sit above the badge's 64px (`--badge-h` in
+   `client/src/app/globals.css`, checked by `client/e2e/badge.spec.ts`). If
+   the badge can ever be turned off, set `--badge-h` to `0`.
 8. **Changing `netlify.toml` alone doesn't start a build** (Netlify only builds
    when something under `client/` changed). After merging such a change,
    start one under **Deploys > Trigger deploy**.
@@ -320,7 +331,10 @@ reports.
        the right value is 3. If the count keeps falling, vary the middle
        entry instead: a new count each time means 2. Then set the result.
    - **Keep-awake:** after 20 quiet minutes the API still answers at once.
-   - **Search engines:** `robots.txt` disallows everything until launch.
+   - **Search engines:** until launch every response, files included, sends
+     `X-Robots-Tag: noindex, nofollow` and pages also say `noindex`.
+     `robots.txt` lets crawlers in, so they can see that, and lists no
+     sitemap.
 4. Record the results in `docs/rebuild/phase-4-mvp.md`.
 
 ## Launch (end of Phase 5)
@@ -339,7 +353,11 @@ reports.
      from Namecheap.
 1. **Stripe:** switch to live keys, then create a live price, webhook and
    portal settings.
-2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy.
+2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
+   check that `robots.txt` ends with the `Sitemap:` line and that a page's
+   response has no `X-Robots-Tag` header. A minute later, reload `/projects`
+   twice and check its HTML still has no `noindex` (it regenerates on the
+   server, which reads the setting again).
 3. **Search Console:** add the site.
 4. **Always-on API:** consider Render's paid Starter instance (a paid choice,
    yours to make) instead of the free instance kept awake.

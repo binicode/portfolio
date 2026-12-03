@@ -1,19 +1,16 @@
-import ChartFrame from './charts/ChartFrame';
 import StatRail from './StatRail';
 import FeatureTrends from './FeatureTrends';
 import RepoShowcase from './RepoShowcase';
 import ActivityFeed from './ActivityFeed';
 import AccountCard, { type DashboardAccount } from './AccountCard';
 import type { AggregatorStats } from '@/types/saas';
+// Charts, cards and repositories; loaded only where a dashboard renders.
+import './dashboard.css';
 
 /**
  * - live: a subscriber's own numbers. Everything interactive, real links.
  * - demo: the public live demo on sample data. Interactive chart readouts,
  *   but external links are off, because the sample URLs aren't real.
- *
- * The home page's static poster doesn't use this component. It renders the
- * stat rail and the trend features without a chart frame, so the client
- * island imported here never reaches it.
  */
 export type DashboardVariant = 'live' | 'demo';
 
@@ -29,10 +26,13 @@ export default function DashboardBody({
   stats,
   account,
   variant = 'live',
+  demoCta = { href: '/saas/signup', label: 'Try it with your accounts' },
 }: {
   stats: AggregatorStats;
   account: DashboardAccount;
   variant?: DashboardVariant;
+  /** The account card's way in on the demo: sign-up for visitors; a signed-in reader is sent elsewhere. */
+  demoCta?: { href: string; label: string };
 }) {
   const live = variant === 'live';
 
@@ -40,7 +40,7 @@ export default function DashboardBody({
     <div className="@container grid gap-4">
       <StatRail stats={stats} />
 
-      <FeatureTrends stats={stats} links={live} Frame={ChartFrame} />
+      <FeatureTrends stats={stats} links={live} />
 
       <div className="grid items-start gap-4 @5xl:grid-cols-12">
         <RepoShowcase stats={stats} links={live} className="@5xl:col-span-8" />
@@ -48,7 +48,7 @@ export default function DashboardBody({
           <AccountCard
             account={account}
             stats={stats}
-            cta={live ? { href: '/saas/dashboard/settings', label: 'Manage sources' } : { href: '/saas/signup', label: 'Try it with your accounts' }}
+            cta={live ? { href: '/saas/dashboard/settings', label: 'Manage sources' } : demoCta}
           />
           <ActivityFeed stats={stats} limit={5} links={live} />
         </div>

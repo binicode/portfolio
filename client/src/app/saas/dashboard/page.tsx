@@ -22,9 +22,9 @@ export default async function SaasDashboardPage({
     if ((await searchParams).checkout === 'success') {
       return (
         <div className="container-page py-[clamp(3rem,8vw,6rem)]">
-          <div className="border-y border-foreground/80 py-12 lg:py-16">
-            <h1 className="text-h2 font-medium">Payment received</h1>
-            <p className="mt-5 max-w-[36rem] text-lead text-muted-foreground">
+          <div className="glass rounded-panel p-6 sm:p-10 lg:p-12">
+            <h1 className="text-h2 font-light">Payment received</h1>
+            <p className="mt-5 max-w-[36rem] text-lead text-foreground/80">
               Your dashboard unlocks when Stripe confirms the subscription, usually within a minute.
             </p>
             <a href="/saas/dashboard" className="link mt-6 inline-block text-body-sm font-medium">
@@ -37,10 +37,10 @@ export default async function SaasDashboardPage({
 
     return (
       <div className="container-page py-[clamp(3rem,8vw,6rem)]">
-        <div className="grid gap-10 border-y border-foreground/80 py-12 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-16">
+        <div className="glass grid gap-10 rounded-panel p-6 sm:p-10 lg:grid-cols-12 lg:items-end lg:gap-8 lg:p-12">
           <div className="lg:col-span-8">
-            <h1 className="text-h2 font-medium">Unlock your dashboard</h1>
-            <p className="mt-5 max-w-[36rem] text-lead text-muted-foreground">
+            <h1 className="text-h2 font-light">Unlock your dashboard</h1>
+            <p className="mt-5 max-w-[36rem] text-lead text-foreground/80">
               Subscribe to see your reach. The price shows at checkout.
             </p>
           </div>
@@ -48,7 +48,11 @@ export default async function SaasDashboardPage({
             <SubscribeButton />
           </div>
         </div>
-        <DashboardPreview className="mt-12 lg:mt-16" />
+        {/* Signed in already, so the demo's way in is setting up what to track, not signing up. */}
+        <DashboardPreview
+          className="mt-12 lg:mt-16"
+          cta={{ href: '/saas/dashboard/settings', label: 'Choose what to track' }}
+        />
       </div>
     );
   }

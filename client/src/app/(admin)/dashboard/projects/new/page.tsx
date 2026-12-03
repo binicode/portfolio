@@ -8,14 +8,7 @@ import Input from '@/components/ui/Input';
 import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
 import Alert from '@/components/ui/Alert';
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
+import { slugify } from '@/lib/slug';
 
 export default function NewProjectPage() {
   const router = useRouter();
@@ -67,9 +60,9 @@ export default function NewProjectPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-h2 font-medium">New project</h1>
+      <h1 className="text-h2 font-light">New project</h1>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-8 space-y-4 rounded-panel border border-border bg-surface p-5 sm:p-7">
         {error && <Alert variant="error">{error}</Alert>}
 
         <Input label="Title" type="text" required value={title} onChange={(e) => handleTitleChange(e.target.value)} />
@@ -109,15 +102,15 @@ export default function NewProjectPage() {
           onChange={(e) => setCaseStudyBody(e.target.value)}
         />
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-h-11 items-center gap-3">
           <input
             id="published"
             type="checkbox"
             checked={published}
             onChange={(e) => setPublished(e.target.checked)}
-            className="h-4 w-4 rounded-xs border-input accent-[var(--accent)]"
+            className="size-5 accent-[var(--primary)]"
           />
-          <label htmlFor="published" className="text-sm font-medium text-foreground">
+          <label htmlFor="published" className="text-body-sm font-medium text-foreground">
             Publish immediately
           </label>
         </div>

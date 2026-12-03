@@ -1,5 +1,7 @@
-import TechLogo from '@/components/home/tech-stack/TechLogo';
+import TechLogo from '@/components/work/TechLogo';
 import { stackLayers, type LayerSlug, type StackItem } from '@/lib/stack-layers';
+// The maps' styles; loaded only on the pages that show a map.
+import './work.css';
 
 // Where each layer runs, in plain words; shown under the layer names in the wide flow.
 const WHERE: Record<LayerSlug, string> = {
@@ -12,8 +14,7 @@ const WHERE: Record<LayerSlug, string> = {
 function Chip({ tech, block = false }: { tech: StackItem; block?: boolean }) {
   return (
     <li
-      title={tech.name}
-      className={`stack-chip min-w-0 max-w-full items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5 text-caption leading-none text-foreground/90 ${
+      className={`stack-chip min-w-0 max-w-full items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1.5 text-caption leading-none text-foreground/90 ${
         block ? 'flex' : 'inline-flex'
       }`}
     >
@@ -22,15 +23,15 @@ function Chip({ tech, block = false }: { tech: StackItem; block?: boolean }) {
       ) : (
         <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-foreground/40" />
       )}
-      <span className="truncate">{tech.name}</span>
+      <span className="min-w-0 wrap-anywhere">{tech.name}</span>
     </li>
   );
 }
 
 /**
  * A project drawn as the system it is: its technologies placed on the four
- * layers the hero introduces (Interface → API → Data → Services), joined by
- * a rust request path, with real technology marks. Data-driven from the
+ * layers (Interface → API → Data → Services), joined by
+ * an aqua request path, with real technology marks. Data-driven from the
  * CMS stack, so every project gets an accurate visual with no screenshot.
  *
  * - `lanes`: layers stacked as rows (compact cards, case studies).
@@ -52,7 +53,7 @@ export default function StackMap({ techStack, layout = 'lanes', className = '' }
         {layers.map((layer) => (
           <li key={layer.slug} className="stack-layer relative">
             <p className="flex items-center gap-2.5 font-mono text-micro uppercase tracking-[0.08em] text-muted-foreground">
-              <span className="stack-node relative z-10 size-2 shrink-0 rounded-full border border-signal bg-background" />
+              <span className="stack-node relative z-10 size-2 shrink-0 rounded-full border border-path bg-background" />
               {layer.name}
               {/* In the wide flow, the path continues from the end of the name to the column edge. */}
               {layout === 'flow' && <span className="stack-line" />}
