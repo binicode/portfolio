@@ -846,3 +846,56 @@ These are lab values. Field values (real visitors at the 75th percentile) only e
 
 - **Mobile 95+ is not met on every run.** On the second machine, home (93–94) and `/projects` (93 in the batch, 96 in the alternating runs) fall below it. The cause is the framework's start-up task (above), which no page-level change removes; dropping it would mean leaving Next.js and React, which the gain does not justify. Re-measure on the deployed site.
 - Next: 8.8.4, the reviews.
+
+## Closing Phase 5, 8.8.4: the reviews
+
+**Brief:** handover 8.8, step 4: run `security-review`, `code-review` and `simplify` over Phase 5 and fix what they find; rewrite `client/DESIGN-SYSTEM.md`; remove the unused `Card`, `RevealWords` and `DashboardPoster`.
+
+**Scope:** `origin/main...rebuild/phase-5-handover` (151 files), 2026-12-03.
+
+### Security review
+
+No findings. Checked: the new and changed client code for injection and unsafe HTML (only `JsonLd` uses `dangerouslySetInnerHTML`, with its input escaped), links opened in new tabs (`noopener noreferrer`), the assistant and planner inputs (rendered as text; the brief as parsed elements, never HTML), the session cookies (`saas_token` SameSite=Lax, `admin_token` Strict, both HttpOnly, unchanged), the server-side session checks in the dashboard and admin layouts (unchanged), the security headers and CSP (unchanged; `X-Robots-Tag` added before launch), and that no secret or private value reaches client code or the repository.
+
+- **Remaining risk, older than Phase 5:** the CSP allows `'unsafe-inline'` scripts and styles (Next.js's inline runtime). A nonce-based CSP would make every page dynamic; that trade-off is left for after launch.
+- **Dependencies:** `npm audit` finds 0 vulnerabilities in `client/` and `server/` (all and production only). GitHub reports two critical alerts on `main` for `cross-spawn` 7.0.6 (command injection on Windows, a build-time dependency). This branch already has 7.1.2 in both lockfiles, so they close when it merges.
+
+### Code review
+
+Four findings, all minor; all fixed:
+
+| Finding | Fix |
+| --- | --- |
+| Comments still described the home page's dashboard poster, which nothing renders | `DashboardPoster` removed; the charts' poster-only options and comments with it |
+| `Badge`'s aqua variant was still named `signal`, a retired colour role | Renamed `primary`; three callers |
+| The home cards numbered with the string `0` + index (a tenth would read `010`) | `padStart`, as the work cards do; the work page's list too |
+| Legal section ids came from the heading alone, so a heading such as "Contact" would take the footer's `#contact` | Prefixed: `/privacy#section-cookies-and-local-storage`. The site is not launched, so no published link changes |
+
+### Simplify
+
+Four reviews (reuse, simplification, efficiency, altitude). Applied, with no change on screen:
+
+- **Removed:** `Card`, `RevealWords`, `DashboardPoster`; the drawing classes (`.plate`, `.d-*`) and `emph` left by the removed illustrations; the unused `ivory`, `deep` (as a utility; the grounds still use `--deep`), card-shadow, in-out easing and two radius tokens; `PreviewWindow`'s `inert` prop; a QA selector for a radius the chat no longer uses.
+- **One instead of several:** one skip link in the root layout (it was copied into three layouts, and the sign-in screens and 404 had none); one `slugify` (`lib/slug.ts`); one `under-header` utility for the five page headers drawn under the sticky header; field controls without an outer margin, so the planner no longer strips it with a string replace; the theme's `ease-out`, `wrap-anywhere`, `max-w-lg` and `size-4.5` instead of bracketed values that spelled the same thing.
+- **Props with one value became constants:** the charts' `Frame` (they import `ChartFrame`) and height, the work cards' heading level.
+- **Efficiency:** a chart listens for Escape only while the pointer is over it (it listened on every key press on the page, once per chart). The capabilities strip asks for the hero sculpture with the hero's `sizes`, so the browser reuses the hero's file: one request at 1440 and 1024px, checked in Chromium.
+- `TechLogo` moved to `components/work`, beside its only users.
+
+**Skipped, with the reason:**
+
+| Suggestion | Why not |
+| --- | --- |
+| Drop the header's backdrop blur | It is the design (the hero's light runs behind the header); one 64px bar, and the measured interaction latency is at most 96 ms |
+| Bake the footer image's opacity, saturation and fade into the file | Changes an asset for a static, one-off layer; no measured cost |
+| A shared wordmark component, the header pill as `buttonClasses`, `text-sm` for `text-[0.875rem]` | Each copy differs (the header shortens the name; the pill's sizes differ from the button sizes), and `text-sm` brings its own line height: not the same values |
+| The planner's `Field` as `Input`, its buttons as `Button`, the chat box on the shared field styles | The planner moves focus and announces errors in its own way; changing its parts needs its own tested change |
+| `SectionEyebrow` for three unnumbered eyebrows; an arrow-link helper | Two or three short copies of a utility class; a shared component would sit in `components/home` and be imported by the SaaS screens |
+
+### Design system document
+
+`client/DESIGN-SYSTEM.md` is rewritten for this identity: the colour roles and why there is one accent, the type scale, space and grounds, glass and when not to blur, actions with the assistant first, motion, imagery, components, the accessibility rules every component keeps, the case-study format, and the performance rules and budgets. It is the maintained reference; `phase-5-design-system.md` stays as the Phase 5 record.
+
+### Verification
+
+- `npm run lint`, `npx tsc --noEmit`: clean. Unit tests: 44 passed. `next build`: passes; the built CSS has the new utilities and none of the deleted rules.
+- e2e (Playwright, desktop and phone projects): **180 passed, 16 skipped, 0 failed**, including axe on every page, the skip link, the WCAG 1.4.12 text-spacing check, the chart readouts (keyboard and Escape) and the legal deep link.

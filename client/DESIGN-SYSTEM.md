@@ -35,11 +35,10 @@ image.
 | Role | Value | Use |
 | --- | --- | --- |
 | `background` | `#050B0C` obsidian | The page |
-| `deep` | `#0A2326` deep teal | Section grounds (through `.ground-teal`) |
+| `--deep` | `#0A2326` deep teal | Section grounds only (through `.ground-teal` and `.ground-hero`), not a utility |
 | `surface` | `#0C1C1E` | Panels: cards, tiles, the assistant, dashboard panels |
 | `subtle` | `#0B1618` | Sunken areas: dashboard canvas, the visitor's messages, hover fills |
 | `foreground` | `#F1EEE6` warm ivory | Text |
-| `ivory` | `#E6D9BF` | Small warm details |
 | `muted-foreground` | `#9FB0AD` | Secondary text |
 | `border` | `#1D3436` | Dividers and panel edges only |
 | `input` | `#4F6F6E` | Control borders; the quiet series in charts |
@@ -96,8 +95,9 @@ sequence: the home sections are numbered because they are read in order.
   768px, 64px from 1280px. `container-page` is up to 1440px wide including the
   gutters. **Section rhythm** (`py-section`): 64 to 96px.
 - **Header** (`--header-h`, 64px): sticky, the page colour at 75% with a 12px
-  blur, so the hero's light runs up behind it; the hero and the legal pages'
-  title band start under it.
+  blur, so the hero's light runs up behind it. A page's first band starts
+  under it with the `under-header` utility (the home hero, the work, case
+  study, `/saas` and legal page headers).
 - **Radii:** buttons are pills; `rounded-control` 8px for fields and planner
   options; `rounded-panel` 14px for cards, tiles, images and the assistant.
 - **Grounds:** `.ground-hero` (obsidian lit with deep teal from the top right),
