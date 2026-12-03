@@ -3,7 +3,7 @@
 - **Date:** 2026-12-02 (second version: the user's reference redesign).
 - **Brief:** the user's redesign request of 2026-12-02 with an attached reference screenshot: follow the reference closely (obsidian and deep teal, aqua accents, warm architectural ivory, subtle glass, atmospheric light, sculptural 3D architecture, oversized elegant sans headlines), with the AI assistant as the site's main action.
 - **Replaces:** the first version of this file (step 1: light and dark themes, Overpass, flat surfaces and an orange line colour). That identity was shipped only on this branch, never on `main`.
-- **Source of truth in code:** `client/src/app/globals.css` (tokens, utilities, section grounds), `client/src/components/ui/button-styles.ts` (buttons), `client/src/app/layout.tsx` (font, viewport).
+- **Source of truth in code:** `client/src/app/globals.css` (tokens, utilities, section grounds; the component styles that only the dashboard and the project pages use are in `components/saas/dashboard.css` and `components/work/work.css`, imported where those render), `client/src/components/ui/button-styles.ts` (buttons), `client/src/app/layout.tsx` (font, viewport).
 - `client/DESIGN-SYSTEM.md` still describes the previous identity in most sections; it is rewritten at the end of Phase 5. Where the two disagree, this file wins.
 
 ## 1. Colour roles
@@ -103,7 +103,7 @@ Text over the photographs (hero, contact) sits on a gradient of the page colour,
 
 - The 3D architectural visuals (`client/src/assets/visuals/`: hero sculpture, About building, contact roof) are original renders made for this site with three.js in a scratch folder (the library is not a site dependency), saved as WebP. They are decorative (`alt=""`).
 - The project cards show real screenshots of the two products running on the site, with descriptive alt text.
-- The hero image is the LCP element at every width, so it is preloaded (`preload`, a `<link>` in the head); the rest load lazily. On the work page the first product screenshot is the LCP element and is preloaded the same way.
+- The hero image is the LCP element at every width, so it loads eagerly at high priority (`loading="eager"`, `fetchPriority="high"`; React adds the preload `<link>` to the head); the rest load lazily. On the work page the first product screenshot is the LCP element and loads the same way. Still images go through `StaticImage`, next/image's optimisation rendered on the server with no client code.
 
 ## 8. Components
 

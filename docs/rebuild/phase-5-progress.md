@@ -726,3 +726,123 @@ Fixes were checked with the same scripts, in screenshots at 320, 375 and 1440px,
 
 - Next: 8.8.3, performance.
 - Before launch, a short pass with VoiceOver on an iPhone and NVDA on Windows would cover what the scripts can't.
+
+## Closing Phase 5, 8.8.3: the performance pass
+
+**Brief:** handover 8.8, step 3: mobile and desktop Lighthouse 95+ under a recorded setup, and Core Web Vitals within their "good" thresholds.
+
+### How it was measured
+
+2026-12-03, on a local production build set up for launch (`SITE_INDEXING=on`, `NEXT_PUBLIC_SITE_URL=https://www.biniyam.com`), against the mock API.
+
+- **Why local:** this branch has no deploy. A Netlify Deploy Preview needs a pull request, and the staging address still runs `main`. The build sits behind a local HTTP/2 front (Node's `http2`, a self-signed certificate) because Netlify serves HTTP/2. Over HTTP/1.1, Lighthouse's simulation queues the hero image behind the scripts, which is the 2.9 s in the SEO pass.
+- **Lighthouse:** 13.6.0 in Chrome for Testing 158, with the setup in `phase-5-environment.md`. Mobile uses the defaults (simulated 150 ms RTT, 1.6 Mbit/s, CPU slowed 4×); desktop uses `--preset=desktop`. Three runs per page and form factor, reporting the median. The image optimiser's cache was warmed first: it resizes on the first request, and a cold first run scored 94.
+- **Pages:** the five public pages, a case study, and the two sign-in pages. The sign-in pages are not indexed, so their SEO score is the deliberate `noindex`.
+- **Interaction latency** (what INP is made of): Event Timing in Chromium (Playwright) for 12 interactions: the menu; opening the assistant, typing, sending, switching to the planner, answering, closing; "Try the assistant"; a chart's arrow keys; typing in the login form; the footer's button on a case study. Run on a Pixel 7 profile with the CPU slowed 4×, and on desktop.
+- **Bytes:** gzip size of each page's HTML, scripts, render-blocking stylesheets and fonts, loaded in Chromium.
+- **Two machines.** The session's container was replaced partway through. The baseline ran on the first machine and the result on the second. Their benchmark indexes overlap (1,384–2,195 and 867–1,803), but the second has a slower main thread: the same old build scored lower there. So the before-and-after comparison below comes from the second machine only: the old build and this pass's build were served side by side, with runs alternating between them.
+
+### What changed
+
+| Finding | Change |
+| --- | --- |
+| `next/image` is a client component, so every page shipped it and hydrated it just to show still images (the step 1 note: +3.6 KB, which put the public pages over the 141 KB budget) | `StaticImage` (`components/ui/StaticImage.tsx`) renders `getImageProps` on the server: the same `srcset`, sizes and formats, and no client code. All seven users moved to it. The hero and the first `/projects` screenshot use `loading="eager"` and `fetchPriority="high"` (the Next.js docs prefer these to `preload`); React still adds the preload `<link>` to the head |
+| The dashboard's charts, cards, sidebar and repository tiles, and the `/saas` steps, were in the global stylesheet that every page loads | `components/saas/dashboard.css`, imported by the dashboard's components and routes and by `/saas` |
+| The project maps, the case-study cards and a case study's long-form text were in the global stylesheet | `components/work/work.css`, imported by `StackMap`, `ProjectShowcase` and the case-study page |
+| `/projects` and the case studies regenerate on the server (every minute) and read `SITE_INDEXING` again. A server without the setting would turn them back to `noindex` a minute after launch. Found because a local server started without it served `/projects` with `noindex` (SEO 69) | `docs/deploy.md`: set it in all scopes (Netlify's default; the Free plan can't narrow scopes), and after the launch switch, reload `/projects` a minute later and check for `noindex`. The comment in `lib/indexing.ts` says the same |
+
+On client-side navigation, Next.js loads a route's stylesheet before showing the route. A link prefetch preloads it. The styles were checked after going from the home page to `/projects`, and on `/saas`, the dashboard and settings (signed in).
+
+### Results
+
+**Bytes per page** (gzip; budgets in `phase-5-design-system.md` section 9):
+
+| Page | HTML | JavaScript (budget 141 KB) | CSS (budget 14 KB) | Fonts (budget 35 KB) |
+| --- | --- | --- | --- | --- |
+| Home | 14.3 → 13.9 KB | 143.7 → **138.5** KB | 14.7 → **13.4** KB | 23.9 KB |
+| `/projects` | 17.2 → 17.0 KB | 144.5 → **139.3** KB | 14.7 → 14.3 KB (13.4 + 0.9) | 23.9 KB |
+| A case study | 13.2 → 13.0 KB | 143.7 → **138.5** KB | 14.7 → 14.3 KB (13.4 + 0.9) | 23.9 KB |
+| `/saas` | 21.4 KB | 159.4 → 149.4 KB | 14.7 → 14.3 KB (13.4 + 0.9) | 23.9 KB |
+| `/saas/login` | 7.0 → 6.8 KB | 162.5 → 152.5 KB | 14.7 → **13.4** KB | 23.9 KB |
+| `/privacy`, `/terms` | 9.3, 8.2 → 9.1, 8.0 KB | 143.7 → **138.5** KB | 14.7 → **13.4** KB | 23.9 KB |
+
+- **JavaScript:** every public page is now under its budget.
+- **CSS:** under budget on the home page, the legal pages and the sign-in pages. `/projects`, the case studies and `/saas` are 0.3 KB over, because each loads a 0.9 KB stylesheet of its own. Most of the rest of the global stylesheet is Tailwind's one utility sheet for the whole site (9.2 KB): splitting it per area would mean separate Tailwind builds, which is not worth the risk for 0.3 KB.
+- **Not counted:** a prefetched link also preloads its route's stylesheet, at low priority after the page has loaded.
+- **Over budget, as recorded in steps 7 to 9:** `/saas` and the sign-in pages (the forms' and the dashboard's client code).
+
+**Lighthouse, same machine, old build against this pass** (mobile, alternating runs, median of 3):
+
+| Page | Performance | TBT | LCP |
+| --- | --- | --- | --- |
+| Home | 95 (98, 94, 95) → 93 (93, 94, 93) | 230 → 280 ms | 2.0 → 2.1 s |
+| `/projects` | 94 (97, 91, 94) → 96 (96, 97, 95) | 260 → 200 ms | 2.1 → 2.0 s |
+| A case study | 98 (98, 95, 98) → 99 (99, 99, 97) | 180 → 130 ms | 0.9 s |
+| `/saas` | 96 (92, 97, 96) → 96 (99, 96, 93) | 230 → 230 ms | 0.9 s |
+| `/privacy` | 95 (95, 95, 97) → 99 (100, 99, 99) | 250 → 130 ms | 0.9 s |
+
+**This pass's build, all pages** (second machine, median of 3):
+
+| Page | Mobile performance | LCP | TBT | CLS | Desktop performance |
+| --- | --- | --- | --- | --- | --- |
+| Home | 94 (90, 94, 97) | 2.1 s | 250 ms | 0 | 100 |
+| `/projects` | 93 (95, 92, 93) | 2.2 s | 280 ms | 0 | 100 |
+| A case study | 97 (97, 97, 99) | 0.9 s | 200 ms | 0 | 100 |
+| `/saas` | 95 (97, 95, 88) | 0.9 s | 250 ms | 0 | 100 |
+| `/saas/login` | 97 (96, 97, 99) | 0.9 s | 190 ms | 0 | 100 |
+| `/saas/signup` | 99 (100, 98, 99) | 0.9 s | 120 ms | 0 | 100 |
+| `/privacy` | 99 | 0.9 s | 120 ms | 0 | 100 |
+| `/terms` | 97 (97, 97, 99) | 0.9 s | 180 ms | 0 | 100 |
+
+Accessibility and best practices are 100 on every run. SEO is 100 on the public pages; the sign-in pages show 63 or 66 because of their deliberate `noindex`.
+
+On the first machine, the old build scored 96–100 on mobile on every page (home 99, `/projects` 98, case study 97, `/saas` 98). Desktop was 100 on every page, on both machines, in every run.
+
+**What sets the mobile score.** At these values, total blocking time is the only metric that costs points: FCP is 0.9–1.0 s and CLS is 0. LCP at 2.0–2.2 s costs about one point.
+
+- Almost all of the blocking time is one start-up task. In the trace it is 65–80 ms of real CPU: the Turbopack runtime evaluating every module of React, the Next.js router and the page's client components in one go. Next.js then starts hydration in a transition, which React splits into short slices.
+- That task is the same size on `/privacy` (131 elements) as on the home page (227). It is the framework's fixed cost, not the page's.
+- Lighthouse multiplies it by 4. At 65–80 ms, that gives a TBT of 200–300 ms, and a mobile score of 93 to 99 depending on the run and the machine.
+
+Measured directly in Chromium at 4× CPU over four home-page loads, this pass's build runs less script than the old one: 470 ms against 575 ms of script time, and 216 ms against 279 ms of blocking time.
+
+Lighthouse's simulation scores the home page slightly lower even so. In the new build the large framework chunk arrives last, so its work joins the start-up task. In the old build, part of that work ran in a task of its own.
+
+**Interaction latency** (worst interaction, Event Timing):
+
+| | Mobile, CPU 4× | Desktop |
+| --- | --- | --- |
+| Old build, first machine | 72 ms (opening the menu) | 48 ms |
+| This pass, second machine | 96 ms (opening the assistant from a case study's footer: 77 ms of it waiting for the main thread) | 48 ms |
+
+Every interaction is well under INP's 200 ms "good" threshold.
+
+**Core Web Vitals, in the lab:**
+
+- LCP 0.9–2.2 s against a "good" threshold of 2.5 s.
+- CLS 0 on every page, against 0.1.
+- Interaction latency 96 ms at worst, against 200 ms for INP.
+
+These are lab values. Field values (real visitors at the 75th percentile) only exist once the site has traffic.
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | **180 passed, 16 skipped, 0 failed**, including the chart readout's hover and Escape test, which depends on the moved styles |
+| Moved styles | Computed styles checked in Chromium on `/saas` (steps, charts, repository tiles), `/saas/dashboard` and settings (signed in; sidebar, cards), `/projects` and a case study at 1440 and 375px, and after client-side navigation from home to `/projects`; screenshots compared |
+| Rendered images | The hero `<img>` has `loading="eager"`, `fetchpriority="high"`, the same `srcset` and `sizes`, and a preload `<link>` in the head |
+
+### Not measured
+
+- **The live CDN.** Netlify's network, compression and caching were not part of this; a local front stood in. Lighthouse simulates the network, so the scores should carry over, but they need checking on a Deploy Preview or after launch.
+- **Netlify's badge script.** `/.netlify/scripts/hud` cost about 130 ms of main thread at 4× CPU on the staging site (`phase-5-environment.md`), which would add to blocking time. It is handover section 7, item 5, for the user.
+- **Field data.** There is none before launch. After launch, Search Console's Core Web Vitals report and PageSpeed Insights' field section show it once there are enough visits.
+- **Lighthouse on this container.** Results vary with the machine: the same build scored 93 to 99 on home on two machines here. Compare medians of alternating runs, as above, not single runs.
+
+### Open points
+
+- **Mobile 95+ is not met on every run.** On the second machine, home (93–94) and `/projects` (93 in the batch, 96 in the alternating runs) fall below it. The cause is the framework's start-up task (above), which no page-level change removes; dropping it would mean leaving Next.js and React, which the gain does not justify. Re-measure on the deployed site.
+- Next: 8.8.4, the reviews.
