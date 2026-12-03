@@ -553,3 +553,72 @@ The same as step 2's baseline (home mobile 95, LCP 2.9 s): the hero image under 
 - CSS is 14.6 KB against the 14 KB budget, and the public pages' JavaScript 143.7 KB against 141 KB (recorded since step 2). Both are for the 8.8 performance pass.
 - `Card`, `RevealWords` and `DashboardPoster` have no importers (they ship nothing); with `FeatureTrends`' unused `splitAt="poster"`, they are for the `simplify` pass.
 - Not tested here: the panel with a real on-screen keyboard. Emulation has none, so how iOS and Android resize the view while typing needs a check on a phone (the Deploy Preview).
+
+## Closing Phase 5, 8.8.1: the SEO pass
+
+**Brief:** handover 8.8, step 1: titles, descriptions, canonical URLs, structured data, the sitemap and Open Graph images. Checked on a build set up as it will be at launch (`SITE_INDEXING=on`, `NEXT_PUBLIC_SITE_URL=https://www.biniyam.com`), and on the pre-launch build that runs until then.
+
+### What was checked
+
+A crawl of 29 URLs and 8 files, reading the raw HTML as a crawler that runs no scripts does: status, title, description, robots, canonical, Open Graph and X tags, icons, JSON-LD and headings. The URLs: every route, trailing-slash and upper-case variants, the draft and an unknown project, and the old site's paths. The files: `robots.txt`, the sitemap, `llms.txt`, the preview image and the icons.
+
+Already right, unchanged:
+
+- One title per page on the template "… | Biniyam Abera"; descriptions of 63 to 162 characters; one `h1` per page.
+- A canonical URL and `og:url` on every public page, on `www.biniyam.com`; none on 404s and sign-in pages.
+- `noindex` where it belongs: the SaaS sign-in pages `noindex, follow`, the admin sign-in `noindex, nofollow`, every 404 `noindex`.
+- Trailing slashes 308 to the address without one; both dashboards 307 to their sign-in.
+- The sitemap lists the five public pages and the published case studies, not the draft.
+- JSON-LD: `Person` and `WebSite` on the home page, `CreativeWork` on each case study; valid JSON.
+- The preview image (1200 × 630 PNG, with alt text) on every public page.
+
+The old site (`www.biniyam.com`, on Vercel until launch): only its home page and `/favicon.svg` answer. `/resume.pdf`, which it links to, and every other path are already 404, and it has no `robots.txt` or sitemap. So the launch needs no redirects: the one page the old site has keeps its address.
+
+### What changed
+
+| Finding | Change |
+| --- | --- |
+| Every page's X card (`twitter:title`, `twitter:description`) was the home page's: the root layout set them | The layout sets only the card type. Next.js fills the X title, description and image from each page's own Open Graph fields |
+| The browser tab, bookmarks and search results showed the Vercel triangle (the starter's `favicon.ico`); there was no SVG or Apple touch icon | The monogram, ivory on the obsidian ground: `app/icon.svg` (the `LogoMark` path), and rendered from it `favicon.ico` (16, 32 and 48px) and `apple-icon.png` (180px, square for iOS to round) |
+| Before launch, `robots.txt` blocked every crawler. Google: a page blocked in `robots.txt` is never fetched, so its `noindex` is never seen, and its address can still be listed when another site links to it ([Block indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)) | Crawlers may come in (the dashboards stay disallowed). Until launch every response, files included, sends `X-Robots-Tag: noindex, nofollow` (`next.config.ts`), and pages keep their `noindex` meta tag; `robots.txt` lists the sitemap only from launch. `SITE_INDEXING=on` turns all three over, as before. `docs/deploy.md` updated, with a check after the switch |
+| The `/projects` description was 174 characters, more than a search result shows | 155: it ends at "…answers with its sources." (", plus case studies" dropped) |
+| Tests | Each public page's X card matches its Open Graph title and description; the three icons are linked and served with their types; before launch, `robots.txt` allows crawling without a sitemap line and pages and files send `X-Robots-Tag`; without JavaScript, both kinds of 404 answer 404 with the "Page not found" title and `noindex` |
+
+Considered and left as they are:
+
+- **An unknown project address** (`/projects/<slug>` with no such project) answers 404 with the right title and `noindex`, but its HTML body is empty until JavaScript draws the not-found page. Next.js 16.4.6 renders a page's `notFound()` through its error shell (`<html id="__next_error__">`): a bare test page that only calls `notFound()` does the same, in the route group or outside it. Moving the lookup out of `generateMetadata` changed nothing and was reverted. `dynamicParams = false` would make it a static 404, but a case study published in the admin would then not appear until the next build. Search engines need only the status and `noindex`, which are in the HTML. The cost is a blank page for a reader without JavaScript on a mistyped case-study address.
+- **`BreadcrumbList`** on case studies: the page has a back link, not a breadcrumb trail, and structured data should describe what the page shows.
+- **`SoftwareApplication`** on `/saas`: Google's rich result for it needs ratings or reviews, which the product does not have.
+- **`llms.txt`** keeps its relative links: they resolve against the file's own address, and absolute ones would point at the old site until launch.
+
+### Verification
+
+Local production builds against the mock API, 2026-12-03.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 (pre-launch build) | **178 passed, 14 skipped, 0 failed** |
+| Launch-mode crawl | `robots.txt` ends with `Sitemap: https://www.biniyam.com/sitemap.xml`; no `X-Robots-Tag`; `twitter:title` equals `og:title` on `/`, `/projects`, a case study, `/saas`, `/privacy` and `/terms`; three icon links on each |
+| Pre-launch build | `robots.txt` has `Allow: /` and no sitemap line; `X-Robots-Tag: noindex, nofollow` on `/`, `/projects`, `/llms.txt` and `/opengraph-image` (in the suite) |
+
+**Lighthouse 13.6.0**, launch-mode build, mobile, one run each, local HTTP/1.1 (indicative only):
+
+| Page | Performance | LCP | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 95 | 2.9 s | 100 | 100 | 100 |
+| `/projects` | 98 | 2.1 s | 100 | 100 | 100 |
+| A case study | 99 | 0.9 s | 100 | 100 | 100 |
+| `/saas` | 100 | 0.9 s | 100 | 100 | 100 |
+| `/privacy` | 99 | 0.9 s | 100 | 100 | 100 |
+| `/terms` | 100 | 0.9 s | 100 | 100 | 100 |
+
+SEO is 100 on each page. Earlier records show 69 only because the pre-launch build says `noindex`.
+
+Not checked here: Google's Rich Results Test and Search Console, which need the live site. Adding the site to Search Console and submitting the sitemap are launch steps (`docs/deploy.md`).
+
+### Open points
+
+- Next: 8.8.2, the accessibility pass.
+- The unknown-project page needs JavaScript to show its content (above). Revisit if a Next.js release renders `notFound()` from a page on the server.
