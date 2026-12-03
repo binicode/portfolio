@@ -1,5 +1,7 @@
 import TechLogo from '@/components/home/tech-stack/TechLogo';
 import { stackLayers, type LayerSlug, type StackItem } from '@/lib/stack-layers';
+// The maps' styles; loaded only on the pages that show a map.
+import './work.css';
 
 // Where each layer runs, in plain words; shown under the layer names in the wide flow.
 const WHERE: Record<LayerSlug, string> = {

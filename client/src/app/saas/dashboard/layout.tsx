@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { requireSaasSession } from '@/lib/saas-server';
 import SaasNav from '@/components/nav/SaasNav';
 import DashboardSidebar from '@/components/nav/DashboardSidebar';
+// The sidebar's rows (the body imports the same file for its own parts).
+import '@/components/saas/dashboard.css';
 
 export const metadata: Metadata = {
   // A plain string here would stop the root template from applying to child

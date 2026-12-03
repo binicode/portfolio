@@ -4,6 +4,8 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/types/project';
 import { projectYear } from '@/lib/projects';
 import StackMap from './StackMap';
+// The cards' styles (StackMap imports the same file for the maps).
+import './work.css';
 
 type HeadingLevel = 'h2' | 'h3';
 

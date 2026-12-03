@@ -12,6 +12,8 @@ import StackMap from '@/components/work/StackMap';
 import ProjectCta from '@/components/work/ProjectCta';
 import OpenChatButton from '@/components/chat/OpenChatButton';
 import { pageOpenGraph } from '@/lib/open-graph';
+// The case study's long-form text (StackMap imports the same file for the map).
+import '@/components/work/work.css';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;

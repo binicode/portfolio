@@ -5,6 +5,8 @@ import RepoShowcase from './RepoShowcase';
 import ActivityFeed from './ActivityFeed';
 import AccountCard, { type DashboardAccount } from './AccountCard';
 import type { AggregatorStats } from '@/types/saas';
+// Charts, cards and repositories; loaded only where a dashboard renders.
+import './dashboard.css';
 
 /**
  * - live: a subscriber's own numbers. Everything interactive, real links.

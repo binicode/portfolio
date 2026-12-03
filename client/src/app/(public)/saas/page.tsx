@@ -5,6 +5,8 @@ import OpenChatButton from '@/components/chat/OpenChatButton';
 import DashboardPreview from '@/components/saas/DashboardPreview';
 import { PLANNER_NOTE } from '@/lib/site';
 import { pageOpenGraph } from '@/lib/open-graph';
+// The "how it works" steps, and the demo's charts and cards.
+import '@/components/saas/dashboard.css';
 
 export const metadata: Metadata = {
   title: 'Creator Dashboard',
