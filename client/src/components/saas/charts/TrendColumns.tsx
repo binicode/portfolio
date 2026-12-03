@@ -1,4 +1,4 @@
-import type { ChartFrameComponent } from './ChartFrame';
+import ChartFrame from './ChartFrame';
 import type { TrendPoint } from './TrendLine';
 import { formatCount, formatFigure } from '../format';
 import { niceMax } from '../insights';
@@ -9,7 +9,6 @@ interface TrendColumnsProps {
   emphasis: number;
   summary: string;
   unit: string;
-  Frame?: ChartFrameComponent;
   /** Plot height utilities; the feature cards use a shorter plot. */
   height?: string;
 }
@@ -22,7 +21,7 @@ const DEFAULT_HEIGHT = 'h-48 sm:h-56';
  * label under each column (the aqua column's label in aqua too). Each
  * column's full slot is its hover target; arrow keys reach the same readouts.
  */
-export default function TrendColumns({ points, emphasis, summary, unit, Frame, height = DEFAULT_HEIGHT }: TrendColumnsProps) {
+export default function TrendColumns({ points, emphasis, summary, unit, height = DEFAULT_HEIGHT }: TrendColumnsProps) {
   const PLOT = `relative ${height}`;
   const n = points.length;
   const top = niceMax(Math.max(0, ...points.map((point) => point.value)));
@@ -40,14 +39,12 @@ export default function TrendColumns({ points, emphasis, summary, unit, Frame, h
               className={`chart-bar block w-full max-w-11 rounded-t-[4px] ${index === emphasis ? 'bg-primary' : 'bg-input'}`}
               style={{ height: `${Math.max((point.value / top) * 100, point.value > 0 ? 1.5 : 0)}%` }}
             />
-            {Frame && (
-              <span className={`chart-tip ${index >= n / 2 ? 'right-0' : 'left-0'}`}>
-                <span className="block font-medium tabular-nums text-foreground">
-                  {formatCount(point.value)} {unit}
-                </span>
-                <span className="block text-muted-foreground">{point.detail}</span>
+            <span className={`chart-tip ${index >= n / 2 ? 'right-0' : 'left-0'}`}>
+              <span className="block font-medium tabular-nums text-foreground">
+                {formatCount(point.value)} {unit}
               </span>
-            )}
+              <span className="block text-muted-foreground">{point.detail}</span>
+            </span>
           </div>
         ))}
       </div>
@@ -63,15 +60,9 @@ export default function TrendColumns({ points, emphasis, summary, unit, Frame, h
           </span>
         ))}
       </div>
-      {Frame ? (
-        <Frame label={label} readouts={points.map((point) => `${formatCount(point.value)} ${unit}, ${point.detail}`)} className={PLOT}>
-          {plot}
-        </Frame>
-      ) : (
-        <div role="img" aria-label={label} className={PLOT}>
-          {plot}
-        </div>
-      )}
+      <ChartFrame label={label} readouts={points.map((point) => `${formatCount(point.value)} ${unit}, ${point.detail}`)} className={PLOT}>
+        {plot}
+      </ChartFrame>
       <span />
       <div aria-hidden="true" className="mt-2.5 flex text-micro text-muted-foreground">
         {points.map((point, index) => (

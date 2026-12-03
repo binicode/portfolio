@@ -1,4 +1,4 @@
-import type { ChartFrameComponent } from './ChartFrame';
+import ChartFrame from './ChartFrame';
 import { formatCount, formatFigure } from '../format';
 import { niceMax } from '../insights';
 
@@ -16,8 +16,6 @@ interface TrendLineProps {
   /** Accessible name prefix, e.g. "Hacker News mentions per week, oldest first". */
   summary: string;
   unit: string;
-  /** ChartFrame for hover and arrow-key readouts; omit for a static chart. */
-  Frame?: ChartFrameComponent;
   /** Plot height utilities; the feature cards use a shorter plot. */
   height?: string;
 }
@@ -30,7 +28,7 @@ const DEFAULT_HEIGHT = 'h-48 sm:h-56';
  * dates beneath. Server-rendered SVG and HTML; each point's hover target is
  * its full slot, and arrow keys reach the same readouts through the frame.
  */
-export default function TrendLine({ points, summary, unit, Frame, height = DEFAULT_HEIGHT }: TrendLineProps) {
+export default function TrendLine({ points, summary, unit, height = DEFAULT_HEIGHT }: TrendLineProps) {
   const PLOT = `relative ${height}`;
   const n = points.length;
   const top = niceMax(Math.max(0, ...points.map((point) => point.value)));
@@ -71,27 +69,26 @@ export default function TrendLine({ points, summary, unit, Frame, height = DEFAU
           />
         ))}
 
-        {Frame &&
-          points.map((point, index) => (
-            <div
-              key={point.key}
-              data-slot
-              className="chart-slot absolute inset-y-0"
-              style={{ left: `${x(index) - slotWidth / 2}%`, width: `${slotWidth}%` }}
-            >
-              <span className="chart-cross absolute inset-y-0 left-1/2 w-px bg-foreground/30" />
-              <span
-                className="chart-cross absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground ring-2 ring-surface"
-                style={{ top: `${y(point.value)}%` }}
-              />
-              <span className={`chart-tip ${index >= n / 2 ? 'right-1/2' : 'left-1/2'}`}>
-                <span className="block font-medium tabular-nums text-foreground">
-                  {formatCount(point.value)} {unit}
-                </span>
-                <span className="block text-muted-foreground">{point.detail}</span>
+        {points.map((point, index) => (
+          <div
+            key={point.key}
+            data-slot
+            className="chart-slot absolute inset-y-0"
+            style={{ left: `${x(index) - slotWidth / 2}%`, width: `${slotWidth}%` }}
+          >
+            <span className="chart-cross absolute inset-y-0 left-1/2 w-px bg-foreground/30" />
+            <span
+              className="chart-cross absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground ring-2 ring-surface"
+              style={{ top: `${y(point.value)}%` }}
+            />
+            <span className={`chart-tip ${index >= n / 2 ? 'right-1/2' : 'left-1/2'}`}>
+              <span className="block font-medium tabular-nums text-foreground">
+                {formatCount(point.value)} {unit}
               </span>
-            </div>
-          ))}
+              <span className="block text-muted-foreground">{point.detail}</span>
+            </span>
+          </div>
+        ))}
       </div>
     </>
   );
@@ -105,15 +102,9 @@ export default function TrendLine({ points, summary, unit, Frame, height = DEFAU
           </span>
         ))}
       </div>
-      {Frame ? (
-        <Frame label={label} readouts={points.map((point) => `${formatCount(point.value)} ${unit}, ${point.detail}`)} className={PLOT}>
-          {plot}
-        </Frame>
-      ) : (
-        <div role="img" aria-label={label} className={PLOT}>
-          {plot}
-        </div>
-      )}
+      <ChartFrame label={label} readouts={points.map((point) => `${formatCount(point.value)} ${unit}, ${point.detail}`)} className={PLOT}>
+        {plot}
+      </ChartFrame>
       <span />
       <div aria-hidden="true" className="relative mt-2.5 h-4 text-micro text-muted-foreground">
         {points.map((point, index) => (

@@ -1,7 +1,7 @@
 import type { AggregatorStats, GithubRepoSummary } from '@/types/saas';
 
 /**
- * Sample stats for the dashboard's live demo and poster: realistic numbers,
+ * Sample stats for the dashboard's live demo: realistic numbers,
  * every source connected, relative to a fixed date so the pages stay static.
  * URLs are placeholders; the demo renders names without links.
  */

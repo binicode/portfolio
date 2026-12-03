@@ -13,13 +13,6 @@ export interface ChartFrameProps {
 }
 
 /**
- * The frame's type, for charts that accept it as a prop. Charts take the
- * frame rather than importing it, so a static chart (the home page poster)
- * pulls no client code into its page.
- */
-export type ChartFrameComponent = (props: ChartFrameProps) => ReactNode;
-
-/**
  * Makes a server-rendered chart keyboard-readable. Focus it, then use the
  * arrow keys (Home/End to jump, Escape to leave): the active point gets
  * `data-active`, which shows the same readout as hovering, and its value is

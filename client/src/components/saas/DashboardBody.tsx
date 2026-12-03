@@ -1,4 +1,3 @@
-import ChartFrame from './charts/ChartFrame';
 import StatRail from './StatRail';
 import FeatureTrends from './FeatureTrends';
 import RepoShowcase from './RepoShowcase';
@@ -12,10 +11,6 @@ import './dashboard.css';
  * - live: a subscriber's own numbers. Everything interactive, real links.
  * - demo: the public live demo on sample data. Interactive chart readouts,
  *   but external links are off, because the sample URLs aren't real.
- *
- * The home page's static poster doesn't use this component. It renders the
- * stat rail and the trend features without a chart frame, so the client
- * island imported here never reaches it.
  */
 export type DashboardVariant = 'live' | 'demo';
 
@@ -45,7 +40,7 @@ export default function DashboardBody({
     <div className="@container grid gap-4">
       <StatRail stats={stats} />
 
-      <FeatureTrends stats={stats} links={live} Frame={ChartFrame} />
+      <FeatureTrends stats={stats} links={live} />
 
       <div className="grid items-start gap-4 @5xl:grid-cols-12">
         <RepoShowcase stats={stats} links={live} className="@5xl:col-span-8" />
