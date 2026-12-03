@@ -498,3 +498,58 @@ SEO is only `is-crawlable`, the pre-launch `noindex`. Lighthouse does not score 
 
 - The public pages' JavaScript (143.7 KB) is 2.7 KB over the 141 KB budget, as recorded since step 2 (next/image's client component through the footer image).
 - CSS is 15.0 KB against the 14 KB budget; the remaining legacy aliases (`signal`, `accent`, `card`, `muted`, `theme-ink`) belong to the assistant panel, which is step 12.
+
+## Step 12: the assistant panel
+
+**Brief:** the last section in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: the assistant panel's look, with its behaviour unchanged. It opens from every "Talk to my AI" and planner button (`requestOpenChat`), so it is the site's main action. Its copy, the planner's questions, the enquiry form's two fields and privacy line, the focus handling and the ARIA are unchanged.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| The layer | A layer that opens, as the design system defines it: `surface` fill, the one shadow (`shadow-pop`), the panel radius (it had the page colour through the legacy `theme-ink`, its own shadow and a 2px to 12px mix of radii). On phones it runs from just under the header to the bottom edge (it was a 34rem box with the hero showing above); from 640px it is 26rem wide (was 24rem) and up to 36rem tall at the bottom right |
+| Header | The title carries the sparkle of the header's "Talk to my AI", so the panel reads as what that button opened. The two modes ("Ask a question", "Plan a project") are marked as the header marks the current page, with a 2px aqua line, instead of a segmented control. The close button is 44px (it was 36px) |
+| Chat | The visitor's words sit in a sunken bubble on the right; the assistant's answers are plain text at 15px across the panel, easier to read and to copy (both were bubbles, the visitor's filled with aqua). Sources and the bar after an answer are 13px (they were 11px, the chart-tick size). Suggestions are outlined pills, 40px tall (44px on touch screens). "Planning a project?" is a glass panel with the aqua disc of the site's calls to action. The send button is that disc |
+| Planner | The assistant's lines are plain text; the question being asked is the one line in full ivory, 16px. The visitor's answers are the chat's sunken bubbles (still buttons that reopen the question). Recommendations keep their rule, now aqua. Options are 8px controls on the sunken surface, aqua when picked, in one column when the panel is under 18rem (the 320px phone) so no option wraps to four lines; "Other" and "Not sure" are dashed pills. Back, Skip and Start over are quiet pills; the progress line is aqua on the divider colour |
+| Brief and sending | The brief is the planner's one glass panel, with a light 20px heading. "Write my brief", "Continue", "Send brief" and the fallback "Copy brief and message me" are the site's pill buttons; the name and reply fields use the shared field styles (14px labels, 8px fields, 13px errors). "Brief sent" has its tick in the success colour |
+| Motion | The panel's and each question's entrance fade runs only without reduced motion (it ran always) |
+| Legacy colour names | Removed, now that the panel no longer uses them: `card`, `raised`, `muted`, `secondary`, `chart-muted`, `accent*`, `signal*`, `success-foreground` and `.theme-ink`, from `globals.css`, and the `accent` button variant (no consumers). Their few other users moved to the role names with the same values: `StackMap`, `StatRail` and the two dashboard charts, the repository tiles' CSS, `Skeleton` and `Card` |
+| Tests | The assistant's axe test now also checks an answer, a planner question and the brief with its form (it covered the empty chat only). The planner's answer loop is shared in `e2e/support.ts` (`answerUntilBrief`) |
+
+### Verification
+
+Local production build against the mock API, 2026-12-03, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | **170 passed, 14 skipped, 0 failed** (after both commits). Before the colour-name commit, the specs that open the assistant (journeys, axe, home, work, case study, `/saas`): 108 passed, 6 skipped |
+| axe (in the suite) | No serious or critical violations in the panel's four states: empty chat, an answer, a planner question, the brief with its form |
+| Screenshots reviewed, 320, 375, 768, 1024, 1440px, every state (empty chat, an answer, a planner question, a multiple-choice question with picks, the brief, its form, "Brief sent") | No horizontal overflow; no console errors. Fixed after review: at 320px the two-column options wrapped to four lines (one column under an 18rem panel now) and "Have a project in mind? / Plan it in 2 minutes" wrapped on both sides (the prompt is hidden below 360px; the button says it alone) |
+| Phones and the safe area | The panel is anchored between the header and the bottom edge (top and bottom), not sized by a height, so an iPhone's bottom inset can't push it under the header |
+| Keyboard | Opening puts focus in the message box; Tab runs Close, the two modes, the suggestions, "Planning a project?", the message box and Send, and stays inside (test); choosing "Plan a project" focuses the first option. Every stop has the 2px aqua ring (checked on screenshots) |
+| Reduced motion | Computed `animation-name` on the panel and the current question: `none` with reduced motion, `fade-in` (200ms) without |
+| Colour names retired | Full-page screenshots of `/`, `/projects`, a case study, `/saas` and the signed-in dashboard at 1440 and 375px before and after: pixel-identical, apart from the run's own test email in the dashboard sidebar |
+| The panel's code | Its lazily loaded chunk is 11.8 KB gzip (11.6 KB before; raw 35.3 KB, down from 35.7 KB). It still loads only when a visitor reaches for the assistant, never with the page |
+
+**Lighthouse 13.6.0**, local HTTP/1.1, indicative only. Lighthouse loads pages without opening the panel; these confirm the stylesheet change cost nothing:
+
+| Page, form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/`, mobile (simulated throttling, median of 3) | 95 | 0.9 s | 2.8 s | 100 ms | 0 | 100 | 100 | 69 |
+| `/`, desktop | 100 | 0.3 s | 0.7 s | 10 ms | 0 | 100 | 100 | 69 |
+| `/projects`, mobile | 96 | 0.9 s | 2.7 s | 80 ms | 0 | 100 | 100 | 69 |
+
+The same as step 2's baseline (home mobile 95, LCP 2.9 s): the hero image under Lighthouse's slow HTTP/1.1 model. SEO is only `is-crawlable`, the pre-launch `noindex`.
+
+**Bytes** (gzip, home): HTML 14.2 KB, JavaScript 143.7 KB (unchanged), CSS 14.6 KB (15.0 KB before this step), fonts 23.9 KB.
+
+**Dependency advisories:** `npm audit --omit=dev` finds 0 in both packages. GitHub shows 2 critical Dependabot alerts on `main` for `cross-spawn` 7.0.6, a development dependency of eslint (command injection on Windows when spawning batch files). This branch's lockfiles already have 7.1.2, so the alerts close when it merges.
+
+### Open points
+
+- Sections 1 to 12 of handover 8.7 are done. Next is 8.8, closing Phase 5: the SEO, accessibility and performance passes, `security-review`, `code-review` and `simplify` over the phase, the rewrite of `client/DESIGN-SYSTEM.md` (still marked out of date) and the launch checklist.
+- CSS is 14.6 KB against the 14 KB budget, and the public pages' JavaScript 143.7 KB against 141 KB (recorded since step 2). Both are for the 8.8 performance pass.
+- `Card`, `RevealWords` and `DashboardPoster` have no importers (they ship nothing); with `FeatureTrends`' unused `splitAt="poster"`, they are for the `simplify` pass.
+- The panel keeps two behaviours from before, unchanged here as the brief asked: "Talk to my AI" in the header stays clickable behind the open panel, and on phones the on-screen keyboard covers the lower part of the panel while typing, as browsers do by default (the message box scrolls into view).

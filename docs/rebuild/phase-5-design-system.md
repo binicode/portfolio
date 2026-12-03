@@ -44,16 +44,7 @@ The site is **dark only**. Components use only the role names (Tailwind `bg-…`
 
 Text over the photographs (hero, contact) sits on a gradient of the page colour, and axe checks every page.
 
-**Legacy aliases.** Old role names still have consumers on pages not yet rebuilt; each points at a new role and goes with its last consumer.
-
-| Old name | Now |
-| --- | --- |
-| `card` | `surface` |
-| `raised`, `muted`, `secondary` | `subtle` |
-| `dim` | `muted-foreground` |
-| `chart-muted` | `input` |
-| `accent`, `accent-bright`, `accent-foreground`; `signal`, `signal-bright`, `signal-foreground` | `primary`, `primary-hover`, `primary-foreground` |
-| `.theme-sand`, `.theme-deep`, `.theme-patina`, `.theme-ink`, `.theme-ember` | Paint the page colour |
+**Legacy aliases:** none left. Step 12 removed the last ones (`card`, `muted`, `raised`, `secondary`, `chart-muted`, `accent*`, `signal*` and `.theme-ink`) with the assistant panel, their last real consumer. The few other users (`StackMap`, the dashboard charts, `Skeleton`, `Card`, the repository tiles) now use the role names the aliases pointed at (`surface`, `subtle`, `input`, `path`), with no change on screen. The rule from here: a component uses only the roles above.
 
 ## 2. Theme
 
@@ -132,6 +123,7 @@ Text over the photographs (hero, contact) sits on a gradient of the page colour,
 | Portfolio admin | Server Components (the nav, forms and inquiry actions are Client Components) | The Creator Dashboard's frame: rail on the dark ground with a skip link and icon links (text only on phones), an outlined count of new inquiries; flat `surface` panels for the project list, the inquiry counts and list, and the project forms; deleting a project in its own section edged in the error colour |
 | `LegalPage`, `LegalSection` | Server Components | Privacy and terms: the title on the lit ground; one row per section, the heading on the left from 1024px and the text on the right in the reading measure, hairlines between; each section linkable by an id from its heading |
 | `StatusMessage` | Server Component | Not-found and error screens: the status code as the eyebrow, a light h1, the way out as buttons |
+| `ChatPanel`, `DiscoveryFlow` (the assistant) | Client Components, loaded on intent | A layer that opens: `surface`, `shadow-pop`, the panel radius; from under the header to the bottom edge on phones, 26rem wide at the bottom right from 640px. The title carries the header button's sparkle; the two modes are marked with the aqua current-page line. The visitor's words sit in a sunken bubble, the assistant's are plain 15px text, and recommendations have an aqua rule. Aqua is for actions only: the send disc, the glass "Planning a project?" link with its disc, picked options. Planner options are 8px controls (one column under an 18rem panel); "Other" and "Not sure" are dashed pills. The brief is a glass panel with a light heading, its form uses the shared field styles and a pill button, and "Brief sent" is in the success colour. The entrance fade runs only without reduced motion |
 | `ProjectShowcase` | Server Component | Case-study glass cards, numbered with their year; all wide when there are one or two, otherwise the newest wide and the rest two or three to a row so none stands alone; `StackMap` and the view transitions to the case study |
 | `OpenChatButton` | Client Component | Opens the assistant in a mode, optionally with a project type or a question; preloads the panel on hover or focus |
 
