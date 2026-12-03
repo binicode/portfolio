@@ -41,7 +41,7 @@ export default function SiteFooter() {
           <h2 id="contact-title" className="mt-6 max-w-[16ch] text-h2 font-light">
             Have an idea worth building?
           </h2>
-          <p className="mt-4 text-lead text-foreground/80">Let’s turn your vision into reality.</p>
+          <p className="mt-4 text-lead text-foreground/90">Let’s turn your vision into reality.</p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
             <OpenChatButton mode="discovery" className="cta-pill">
