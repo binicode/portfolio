@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectPageErrors } from './support';
+import { answerUntilBrief, collectPageErrors } from './support';
 
 // The journeys a visitor takes, against the fixture API
 // (e2e/mock-api/server.mjs), with reduced motion on.
@@ -92,20 +92,7 @@ test('the planner runs from the first question to a brief', async ({ page, isMob
   await expect(dialog.getByText('Free. 2 minutes. You keep the brief. Tap any answer to change it.')).toBeVisible();
 
   // Answer every question with its first option until the brief appears.
-  const brief = dialog.getByRole('heading', { name: 'Your project brief' });
-  for (let step = 0; step < 15 && !(await brief.isVisible()); step++) {
-    const question = dialog.getByRole('group').last();
-    const prompt = await question.getAttribute('aria-labelledby');
-    await question.getByRole('button', { pressed: false }).first().click();
-    const next = question.getByRole('button', { name: 'Continue' });
-    if ((await next.isVisible()) && (await next.isEnabled())) await next.click();
-    // Wait for the next question (or the brief) before answering again.
-    await expect
-      .poll(async () => (await brief.isVisible()) || (await dialog.getByRole('group').last().getAttribute('aria-labelledby')) !== prompt)
-      .toBe(true);
-  }
-
-  await expect(brief).toBeVisible();
+  await answerUntilBrief(dialog);
   await expect(dialog.getByText('A test project from the end-to-end suite.')).toBeVisible();
   await expect(dialog.getByRole('link', { name: /Copy brief and message me/ })).toBeVisible();
 

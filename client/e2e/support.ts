@@ -41,3 +41,23 @@ export async function expectHitTarget(locator: Locator): Promise<void> {
   });
   expect(hit.reachable, `the topmost element at its centre is ${hit.top}`).toBe(true);
 }
+
+/**
+ * Answers each planner question with its first unpicked option (and
+ * Continue where a question takes several) until the brief appears.
+ */
+export async function answerUntilBrief(dialog: Locator): Promise<void> {
+  const brief = dialog.getByRole('heading', { name: 'Your project brief' });
+  for (let step = 0; step < 15 && !(await brief.isVisible()); step++) {
+    const question = dialog.getByRole('group').last();
+    const prompt = await question.getAttribute('aria-labelledby');
+    await question.getByRole('button', { pressed: false }).first().click();
+    const next = question.getByRole('button', { name: 'Continue' });
+    if ((await next.isVisible()) && (await next.isEnabled())) await next.click();
+    // Wait for the next question (or the brief) before answering again.
+    await expect
+      .poll(async () => (await brief.isVisible()) || (await dialog.getByRole('group').last().getAttribute('aria-labelledby')) !== prompt)
+      .toBe(true);
+  }
+  await expect(brief).toBeVisible();
+}

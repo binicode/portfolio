@@ -7,11 +7,11 @@ import { parseBrief } from '@/lib/discovery/flow';
 export default function BriefText({ text }: { text: string }) {
   if (!text) return null;
   return (
-    <div className="mt-3 space-y-2 text-sm leading-relaxed">
+    <div className="mt-3 space-y-2.5 text-body-sm leading-relaxed">
       {parseBrief(text).map((block, index) => {
         if (block.kind === 'heading') {
           return (
-            <h4 key={index} className="pt-1 text-xs font-semibold text-muted-foreground">
+            <h4 key={index} className="pt-1.5 text-caption font-semibold text-muted-foreground">
               {block.text}
             </h4>
           );
@@ -20,7 +20,7 @@ export default function BriefText({ text }: { text: string }) {
           return (
             <ul key={index} className="space-y-1">
               {block.items.map((item, itemIndex) => (
-                <li key={itemIndex} className="relative pl-3.5 before:absolute before:left-0 before:top-[0.6em] before:h-px before:w-2 before:bg-signal">
+                <li key={itemIndex} className="relative pl-3.5 before:absolute before:left-0 before:top-[0.6em] before:h-px before:w-2 before:bg-path">
                   {item}
                 </li>
               ))}

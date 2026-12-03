@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { answerUntilBrief } from './support';
 
 // axe on the key screens, desktop and phone (the site has one, dark,
 // theme). Serious and critical issues fail the test; the full list
@@ -65,10 +66,29 @@ test('axe: the signed-in dashboard (before subscribing) and settings', async ({ 
   }
 });
 
-test('the assistant panel passes axe when open', async ({ page }) => {
+test('the assistant panel passes axe: chat, an answer, a planner question, the brief and its form', async ({ page }) => {
+  const panel = page.locator('#assistant-panel');
+  const found: string[] = [];
+  const check = async (label: string) => {
+    const results = await new AxeBuilder({ page }).include('#assistant-panel').withTags(TAGS).analyze();
+    found.push(...results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${label}: ${v.id}`));
+  };
+
   await page.goto('/');
   await page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' }).click();
-  await expect(page.locator('#assistant-panel')).toBeVisible();
-  const results = await new AxeBuilder({ page }).include('#assistant-panel').withTags(TAGS).analyze();
-  expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+  await expect(panel).toBeVisible();
+  await check('chat');
+
+  await panel.getByRole('button', { name: 'What have you shipped?' }).click();
+  await expect(panel.getByText('Sources: Fixture notes')).toBeVisible();
+  await check('answer');
+
+  await panel.getByRole('button', { name: 'Plan a project' }).click();
+  await expect(panel.getByRole('group').last()).toBeVisible();
+  await check('planner question');
+
+  await answerUntilBrief(panel);
+  await expect(panel.getByRole('button', { name: 'Send brief' })).toBeVisible();
+  await check('brief');
+  expect(found).toEqual([]);
 });
