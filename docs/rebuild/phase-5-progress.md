@@ -622,3 +622,107 @@ Not checked here: Google's Rich Results Test and Search Console, which need the 
 
 - Next: 8.8.2, the accessibility pass.
 - The unknown-project page needs JavaScript to show its content (above). Revisit if a Next.js release renders `notFound()` from a page on the server.
+
+## Closing Phase 5, 8.8.2: the accessibility pass
+
+**Brief:** handover 8.8, step 2: WCAG 2.2 AA, tested in the browser, and no claim beyond what was tested.
+
+### How it was tested
+
+Local production build against the mock API, Chromium (Playwright 1.64.1), 2026-12-03.
+
+**Views:** four of them.
+- Desktop, 1440 × 900.
+- 200% browser zoom (1280 × 900 at 200%, a 640 × 450 CSS-pixel viewport).
+- A Pixel 7.
+- 320 × 640, the narrowest phone (also what 1280px at 400% gives).
+
+**Screens:** every public page and the 404, the seven sign-in pages, the SaaS dashboard and settings (signed in), the four admin pages (signed in), and the assistant (chat, an answer, the planner). 93 runs of a page in a view.
+
+**Checks on each run:**
+- axe-core: all WCAG 2.0–2.2 A and AA rules, every impact.
+- A keyboard walk, Tab and Shift+Tab through every stop. Each stop needs a visible ring that no ancestor clips and that is not under the sticky header or another layer (sampled with `elementFromPoint`).
+- The heading outline and the landmarks.
+- Target sizes, and the size of the gaps between targets.
+- `autocomplete` on form fields, and paste in password fields.
+- Sideways scrolling.
+- The text-spacing values of 1.4.12, then a 200% root font size. After each, any box that hides its overflow must still hold its text.
+- Motion with reduced motion on, and anything still moving 6 s after load without it.
+
+**Contrast:** axe cannot judge text over gradients, glows and images. For those (506 text nodes), the letters' own pixels are compared with the background under them, taken from two screenshots, one with the text and one without.
+
+Fixes were checked with the same scripts, in screenshots at 320, 375 and 1440px, and with an audit of every button's height (63 buttons, unchanged at normal text settings).
+
+### Results by criterion
+
+| Criterion | Result | How it was checked |
+| --- | --- | --- |
+| 1.1.1 Non-text content | Pass | axe; images have alt text that says what they show; icons beside text are hidden from assistive tech; icon-only buttons have names |
+| 1.3.1 Info and relationships | Pass after a fix | axe; one `h1` per page, no skipped heading levels. Fixed: admin inquiries |
+| 1.3.2 Meaningful sequence, 2.4.3 Focus order | Pass | The keyboard walk follows the reading order on every screen |
+| 1.3.4 Orientation | Pass | Nothing locks the orientation |
+| 1.3.5 Identify input purpose | Pass | `autocomplete` on every field that asks for the visitor's own data (name, email, password) |
+| 1.4.1 Use of colour | Pass | axe (`link-in-text-block`); change pills carry a triangle and words, not colour alone |
+| 1.4.3 Contrast (minimum) | Pass after a fix | axe, and the pixel measurement: all 506 nodes at or above 4.5:1 (3:1 for large text) at the 2nd percentile of letter pixels. Fixed: the footer line at 320px |
+| 1.4.4 Resize text | Pass after fixes | 200% browser zoom loses nothing. A 200% root font size (what a browser's text-size setting does) cut the `/projects` cards' buttons at desktop width and the tech chips' descenders; fixed |
+| 1.4.5 Images of text | Pass | No text set as an image apart from the logo and the product screenshots |
+| 1.4.10 Reflow | Pass after a fix | No sideways scrolling at 320 CSS px or at 200% zoom. Fixed: the `/projects` card at 320px |
+| 1.4.11 Non-text contrast | Pass | Field borders 3.19–3.62:1; the aqua focus ring; the checkbox (seen in a screenshot); chart bars use the field-border colour. The 1.5:1 dividers only separate content, so the criterion does not cover them |
+| 1.4.12 Text spacing | Pass after fixes | The criterion's values on every screen; now an e2e test (below) |
+| 1.4.13 Content on hover or focus | Pass after a fix | The dashboard charts' readouts (below). The change pills' comparison is a browser `title` tooltip, which the criterion leaves to the browser, and is also in the screen-reader text |
+| 2.1.1 Keyboard, 2.1.2 No keyboard trap | Pass | The walk reaches every control. The assistant panel closes with Escape and returns focus to its button (e2e). The charts read out by arrow keys |
+| 2.2.2 Pause, stop, hide; 2.3.1 Three flashes | Pass | Nothing moves on its own 6 s after load; with reduced motion on, only fades run; nothing flashes |
+| 2.4.1 Bypass blocks | Pass | "Skip to content" on every page; every page has a `main` landmark |
+| 2.4.2 Page titled | Pass | One title per page (the SEO pass) |
+| 2.4.4 Link purpose | Pass | No two links share a name but go to different places |
+| 2.4.6 Headings and labels | Pass | Headings name their sections; every field has a visible label |
+| 2.4.7 Focus visible | Pass after a fix | Fixed: the home page's project cards |
+| 2.4.11 Focus not obscured (minimum) | Pass after a fix | Fixed: the sticky header and the assistant's scroll areas. The admin's long text areas are taller than the screen, so part of them is always off screen; their ring shows where they are |
+| 2.5.3 Label in name | Pass | Reviewed: hidden text is added after a visible label, never in its place ("Delete the inquiry from …", "Edit …") |
+| 2.5.7 Dragging movements | Pass | Nothing needs dragging |
+| 2.5.8 Target size (minimum) | Pass | Every target is 24px or more, or has the spacing the exception asks for. The smaller ones are links inside sentences (exempt) and the admin's 20px checkbox, with clear space around it |
+| 3.1.1 Language of page | Pass | `lang="en"` on every page |
+| 3.2.3 Consistent navigation, 3.2.4 Consistent identification | Pass | The same header and footer, in the same order, on every public page |
+| 3.2.6 Consistent help | Pass | "Talk to my AI" and the footer's contact links come in the same order on every public page |
+| 3.3.1 Error identification, 3.3.3 Error suggestion | Pass | Errors are in words, say what to fix, and are announced (`role="alert"`) |
+| 3.3.2 Labels or instructions | Pass | axe, and a visible label on every field |
+| 3.3.7 Redundant entry | Pass | The planner keeps every answer and lets you change it; the brief form asks only for a name and a way to reply, which nothing asks for earlier |
+| 3.3.8 Accessible authentication (minimum) | Pass | Paste works in every password field; `autocomplete` lets password managers fill them; no puzzle or CAPTCHA |
+| 4.1.2 Name, role, value | Pass | axe; the dialog, tabs and charts carry names and roles |
+| 4.1.3 Status messages | Pass | The assistant's log and the charts' readouts are live regions; form errors are alerts |
+
+### What changed
+
+| Finding | Change |
+| --- | --- |
+| Home project cards: the keyboard ring was drawn outside the card, and the card clips what is outside it, so no ring showed (2.4.7) | The ring is drawn just inside the card's edge |
+| The sticky header could cover a focused element; in the planner and chat, the ring of a focused option at the bottom of the scroll area was cut (2.4.11) | Scrolling to a focused element leaves it clear of the header and its ring clear of the bottom edge (`scroll-padding` on the page and the assistant's scroll areas) |
+| Admin inquiries: the sender was not a heading, and the brief's headings were `h4` straight under the page's `h1` (1.3.1) | The sender is an `h2`, the brief's headings are `h3` under it; the planner keeps `h4` |
+| The footer's "Let’s turn your vision into reality." fell just under 4.5:1 over the glow at 320px (1.4.3) | 90% ivory instead of 80% |
+| `/projects` at 320px: the card's grid column grew to the button's width, so the card cut off the button and its ring (1.4.10) | One column that cannot outgrow the card, phone padding of 20px, and the button's side padding from the `md` size |
+| Text cut off under the 1.4.12 spacing, or at a 200% text size (1.4.4): <br>• the dashboard demo's repository names and descriptions, activity rows and stat details; <br>• email addresses in the dashboard, its sidebar and the admin; <br>• the account name; <br>• the inquiry sender's name; <br>• the admin's project titles and addresses; <br>• the sidebar's "Creator Dashboard"; <br>• the tech chips; <br>• buttons in narrow cards | Text wraps instead of being cut. A row is still cut to one line where it links to the full item, which W3C allows. Buttons keep their height while the label fits on one line; with wide spacing or large text, the label wraps and the button grows (`buttonClasses`) |
+| A chart readout could run past the chart's edge (cut by the demo's frame under wide text spacing) | Its width is capped at half the plot, measured from the chart itself (container units), not from the screen |
+| Chart readouts on hover: they cover the chart's heading, yet the pointer could not move onto one without it closing, and nothing closed one without moving the pointer (1.4.13) | A shown readout holds the pointer, with a bridge over the gap to its point. Escape hides it without moving the pointer, and it shows again on the next point. Hidden readouts no longer catch the pointer (`visibility`, not only opacity) |
+| Tests | e2e: <br>• the 1.4.12 spacing on ten screens, at 320 and 1440px, with no text cut and no sideways scrolling; <br>• the inquiry heading levels; <br>• a hovered chart readout that stays under the pointer and closes with Escape. <br>The spacing and hover tests fail on the code before these fixes |
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | **180 passed, 16 skipped, 0 failed** (the skips are tests that apply to one browser only) |
+| Audit after the fixes | axe: 0 violations of any impact on 93 runs. No sideways scrolling. No text cut under the spacing or at 200% text size, except the wordmark's surname, which is hidden on purpose below 380px and stays in the logo link's name. Contrast: 506 of 506 nodes pass |
+
+### Not tested
+
+- **Screen readers.** No screen reader was used (VoiceOver, NVDA or TalkBack). Names, roles and live regions were checked in the DOM and with axe, not listened to.
+- **Real devices.** No real phone or tablet. Touch was Chromium's Pixel 7 emulation; how an on-screen keyboard resizes the assistant was not seen.
+- **Other browsers and modes.** Chromium only: no Safari or Firefox, and no Firefox text-only zoom (the 200% root font size stands in for it). Windows high-contrast mode (forced colours) was not tested.
+- **The subscribed dashboard.** It can't be reached with the mock API (accounts are never subscribed). It uses the same components as the demo, which was tested.
+- **Scope of the claim.** This is an audit by tools and scripted browser checks, not by people who use assistive technology. It shows these criteria passed these tests; it is not a claim that the site conforms to WCAG 2.2 AA.
+
+### Open points
+
+- Next: 8.8.3, performance.
+- Before launch, a short pass with VoiceOver on an iPhone and NVDA on Windows would cover what the scripts can't.
