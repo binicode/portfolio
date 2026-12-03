@@ -23,13 +23,6 @@ export default async function SaasDashboardLayout({ children }: { children: Reac
   // a compact top bar carries the same pages and account.
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-      {/* As on the public pages: past the sidebar's eight stops in one. */}
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2.5 focus:text-body-sm focus:font-semibold focus:text-primary-foreground"
-      >
-        Skip to content
-      </a>
       <DashboardSidebar session={session} />
       <div className="flex min-h-dvh min-w-0 flex-col">
         <header className="ground-dark border-b border-border lg:hidden">

@@ -55,7 +55,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={sans.variable}>
-      <body>{children}</body>
+      <body>
+        {/* One skip link for every frame (public pages, sign-in, dashboard, admin, 404): each has <main id="main">. */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2.5 focus:text-body-sm focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

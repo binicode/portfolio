@@ -22,12 +22,6 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   // work. On phones the rail is a bar above it.
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2.5 focus:text-body-sm focus:font-semibold focus:text-primary-foreground"
-      >
-        Skip to content
-      </a>
       <aside className="ground-dark flex flex-col border-b border-border px-[var(--gutter)] py-4 md:sticky md:top-0 md:h-dvh md:overflow-y-auto md:border-b-0 md:border-r md:px-3 md:py-5">
         <Link href="/dashboard" className="flex min-h-11 items-center gap-3 self-start md:px-3">
           <LogoMark className="h-6 w-6 shrink-0 text-foreground" />

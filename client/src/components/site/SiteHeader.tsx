@@ -24,12 +24,6 @@ export default function SiteHeader() {
       className="sticky top-0 z-40 border-b border-foreground/[0.06] bg-background/75 backdrop-blur-md"
       style={{ viewTransitionName: 'site-header' }}
     >
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2.5 focus:text-body-sm focus:font-semibold focus:text-primary-foreground"
-      >
-        Skip to content
-      </a>
       <nav
         aria-label="Primary"
         className="container-page flex h-[var(--header-h)] items-center gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6"
