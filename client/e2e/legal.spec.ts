@@ -40,6 +40,25 @@ test('terms: its sections in order, and the link to the privacy page', async ({ 
   await expect(page).toHaveURL(/\/privacy$/);
 });
 
+// What a crawler reads without running scripts: the status, the title and
+// noindex. An unmatched URL also has its content in the HTML; a project
+// that doesn't exist gets Next.js's empty error shell, drawn by JavaScript
+// (notFound() from a page, Next 16.4), so only its head is checked here.
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const path of ['/no-such-page', '/projects/no-such-project']) {
+    test(`${path} answers 404, titled and noindex`, async ({ page }) => {
+      const response = await page.goto(path);
+      expect(response!.status()).toBe(404);
+      await expect(page).toHaveTitle('Page not found | Biniyam Abera');
+      await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
+      if (path === '/no-such-page') {
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page doesn’t exist.');
+      }
+    });
+  }
+});
+
 test('the not-found page offers the home page and the work', async ({ page, isMobile }) => {
   await page.goto('/no-such-page');
   const main = page.getByRole('main');
