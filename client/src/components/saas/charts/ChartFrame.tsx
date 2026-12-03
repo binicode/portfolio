@@ -31,14 +31,16 @@ export default function ChartFrame({ label, readouts, className = '', children }
 
   // A hovered point's readout covers the chart's heading, so Escape hides it
   // without moving the pointer (WCAG 1.4.13). It shows again on the next
-  // point, or when the pointer leaves the chart and comes back.
+  // point, or when the pointer leaves the chart and comes back. The key
+  // listener exists only while the pointer is over the chart.
   useEffect(() => {
     const frame = ref.current;
     if (!frame) return;
     let hovered: Element | null = null;
     const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape' && frame.matches(':hover')) frame.setAttribute('data-tips-hidden', '');
+      if (event.key === 'Escape') frame.setAttribute('data-tips-hidden', '');
     };
+    const onEnter = () => document.addEventListener('keydown', onKey);
     const onOver = (event: PointerEvent) => {
       const slot = (event.target as Element).closest('[data-slot]');
       if (slot === hovered) return;
@@ -48,12 +50,14 @@ export default function ChartFrame({ label, readouts, className = '', children }
     const onLeave = () => {
       hovered = null;
       frame.removeAttribute('data-tips-hidden');
+      document.removeEventListener('keydown', onKey);
     };
-    document.addEventListener('keydown', onKey);
+    frame.addEventListener('pointerenter', onEnter);
     frame.addEventListener('pointerover', onOver);
     frame.addEventListener('pointerleave', onLeave);
     return () => {
       document.removeEventListener('keydown', onKey);
+      frame.removeEventListener('pointerenter', onEnter);
       frame.removeEventListener('pointerover', onOver);
       frame.removeEventListener('pointerleave', onLeave);
     };

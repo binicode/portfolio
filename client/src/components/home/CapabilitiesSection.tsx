@@ -23,7 +23,8 @@ export default function CapabilitiesSection() {
           src={sculpture}
           alt=""
           fill
-          sizes="22vw"
+          // The hero's sizes, so the browser picks the file the hero already loaded.
+          sizes="(min-width: 768px) 66vw, 100vw"
           className="object-cover object-[58%_62%] opacity-70 [mask-image:linear-gradient(to_right,#000_30%,transparent)]"
         />
       </div>
