@@ -88,3 +88,16 @@ test('the site icons: the monogram as SVG, the .ico fallback and the Apple touch
     expect(response.headers()['content-type'], selector).toBe(type);
   }
 });
+
+// The e2e build is a pre-launch build (no SITE_INDEXING): crawlers may come
+// in, and every response tells them not to index it.
+test('before launch: crawling allowed, noindex on pages and files, no sitemap line', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  const text = await robots.text();
+  expect(text).toMatch(/^Allow: \/$/m);
+  expect(text).not.toMatch(/^Disallow: \/$/m);
+  expect(text).not.toMatch(/^Sitemap:/m);
+  for (const path of ['/', '/projects', '/llms.txt', '/opengraph-image']) {
+    expect((await request.get(path)).headers()['x-robots-tag'], path).toBe('noindex, nofollow');
+  }
+});

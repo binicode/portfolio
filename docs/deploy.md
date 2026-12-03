@@ -320,7 +320,10 @@ reports.
        the right value is 3. If the count keeps falling, vary the middle
        entry instead: a new count each time means 2. Then set the result.
    - **Keep-awake:** after 20 quiet minutes the API still answers at once.
-   - **Search engines:** `robots.txt` disallows everything until launch.
+   - **Search engines:** until launch every response, files included, sends
+     `X-Robots-Tag: noindex, nofollow` and pages also say `noindex`.
+     `robots.txt` lets crawlers in, so they can see that, and lists no
+     sitemap.
 4. Record the results in `docs/rebuild/phase-4-mvp.md`.
 
 ## Launch (end of Phase 5)
@@ -339,7 +342,9 @@ reports.
      from Namecheap.
 1. **Stripe:** switch to live keys, then create a live price, webhook and
    portal settings.
-2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy.
+2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
+   check that `robots.txt` ends with the `Sitemap:` line and that a page's
+   response has no `X-Robots-Tag` header.
 3. **Search Console:** add the site.
 4. **Always-on API:** consider Render's paid Starter instance (a paid choice,
    yours to make) instead of the free instance kept awake.
