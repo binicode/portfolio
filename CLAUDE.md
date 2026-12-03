@@ -564,7 +564,9 @@ The user prefers direct, honest, practical guidance.
 -   Two independent npm packages, `client/` (Next.js) and `server/`
     (Express), each with its own lockfile. There is no root package.
 -   In each package: `npm ci`, `npm run lint`, `npx tsc --noEmit`,
-    `npm test`, `npm run build`. Client e2e: `npm run test:e2e`
+    `npm test`, `npm run build`. In `client/` on a fresh checkout, run
+    `npx next typegen` before `tsc`: it writes the gitignored
+    `next-env.d.ts` that types image imports. Client e2e: `npm run test:e2e`
     (Playwright; it starts the mock API and a production build on port
     3100 itself). These mirror `.github/workflows/ci.yml`; run the
     relevant ones before every commit that touches code.

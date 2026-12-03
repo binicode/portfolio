@@ -65,8 +65,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # next-env.d.ts (types for image and style imports) and the route
+      # types are generated and gitignored; typegen writes them without a build.
       - name: Type-check
-        run: npx tsc --noEmit
+        run: npx next typegen && npx tsc --noEmit
 
       # Before the build: tests take about a second and fail faster.
       - name: Unit tests
