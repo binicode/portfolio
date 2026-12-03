@@ -29,7 +29,11 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         </Link>
         <AdminNav email={session.email} unreadInquiries={inquiries?.unread ?? 0} />
       </aside>
-      <main id="main" className="min-w-0 px-[var(--gutter)] py-8 md:px-10 md:py-12">
+      {/* The bottom spacing sits above Netlify's badge (--badge-h). */}
+      <main
+        id="main"
+        className="min-w-0 px-[var(--gutter)] pb-[calc(2rem+var(--badge-h))] pt-8 md:px-10 md:pb-[calc(3rem+var(--badge-h))] md:pt-12"
+      >
         {children}
       </main>
     </div>

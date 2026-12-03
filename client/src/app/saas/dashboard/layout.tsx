@@ -33,7 +33,8 @@ export default async function SaasDashboardLayout({ children }: { children: Reac
             <SaasNav email={session.email} subscriptionStatus={session.subscriptionStatus} />
           </div>
         </header>
-        <main id="main" className="flex-1">
+        {/* Each page keeps its own bottom spacing above Netlify's badge (--badge-h). */}
+        <main id="main" className="flex-1 pb-[var(--badge-h)]">
           {children}
         </main>
       </div>

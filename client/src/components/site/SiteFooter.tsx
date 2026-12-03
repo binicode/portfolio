@@ -60,8 +60,9 @@ export default function SiteFooter() {
         </div>
       </section>
 
+      {/* The last line stays 32px above Netlify's badge (--badge-h). */}
       <div className="border-t border-border bg-[#020909]">
-        <div className="container-page flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="container-page flex flex-col gap-6 pb-[calc(2rem+var(--badge-h))] pt-8 lg:flex-row lg:items-center lg:justify-between">
           <Link href="/" className="flex items-center gap-3 self-start lg:self-auto">
             <LogoMark className="h-6 w-6 text-foreground" />
             <span className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em]">{site.name}</span>

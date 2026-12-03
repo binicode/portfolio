@@ -189,9 +189,10 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
         // close button leave, and focus returns to the opener (ChatLauncher).
         if (e.key === 'Tab') trapFocus(e, panelRef.current);
       }}
-      // Phones: from just under the header to the bottom edge, so the brief and
-      // its form have room. From 640px: a 26rem panel at the bottom right.
-      className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 top-[calc(var(--header-h)+0.5rem)] z-40 flex w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-panel bg-surface text-foreground shadow-pop motion-safe:animate-fade-in sm:bottom-6 sm:right-6 sm:top-auto sm:h-[min(36rem,calc(100dvh-6.5rem))] sm:w-[26rem]"
+      // Phones: from just under the header to 12px above Netlify's badge
+      // (--badge-h), so the brief and its form have room. From 640px: a 26rem
+      // panel at the bottom right, 24px in from the edge and above the badge.
+      className="fixed bottom-[calc(max(var(--badge-h),env(safe-area-inset-bottom))+0.75rem)] right-3 top-[calc(var(--header-h)+0.5rem)] z-40 flex w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-panel bg-surface text-foreground shadow-pop motion-safe:animate-fade-in sm:bottom-[calc(var(--badge-h)+1.5rem)] sm:right-6 sm:top-auto sm:h-[min(36rem,calc(100dvh-var(--header-h)-var(--badge-h)-2.5rem))] sm:w-[26rem]"
     >
       {/* The title carries the header button's sparkle, so the panel reads as
           what that button opened; the modes are marked like the header's

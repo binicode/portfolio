@@ -98,6 +98,14 @@ sequence: the home sections are numbered because they are read in order.
   blur, so the hero's light runs up behind it. A page's first band starts
   under it with the `under-header` utility (the home hero, the work, case
   study, `/saas` and legal page headers).
+- **The bottom right corner** (`--badge-h`, 64px): Netlify's Free plan puts a
+  "Powered by Netlify" badge there on every hosted page, a 201×64px frame
+  above everything that can't be turned off. Nothing a visitor needs goes
+  under it: the assistant panel sits 12px above it on phones and 24px from
+  640px; the footer bar, the dashboard, the admin and the sign-in pages add
+  it under their own bottom spacing. `e2e/badge.spec.ts` checks every page's
+  end and the open panel at 320 to 1440px with a stand-in. If the badge goes,
+  set `--badge-h` to 0 and everything returns to its own spacing.
 - **Radii:** buttons are pills; `rounded-control` 8px for fields and planner
   options; `rounded-panel` 14px for cards, tiles, images and the assistant.
 - **Grounds:** `.ground-hero` (obsidian lit with deep teal from the top right),

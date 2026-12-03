@@ -40,8 +40,10 @@ export default function AuthShell({ children, backHref, backLabel, aside }: Auth
             {backLabel}
           </Link>
         </header>
-        {/* Phones: the form starts near the top, so the keyboard does not cover it; from 1024px it is centred. */}
-        <main id="main" className="flex flex-1 justify-center px-[var(--gutter)] pb-16 pt-12 sm:pt-20 lg:items-center lg:py-16">
+        {/* Phones: the form starts near the top, so the keyboard does not cover
+            it, and ends 64px above Netlify's badge (--badge-h); from 1024px it
+            is centred, away from the badge. */}
+        <main id="main" className="flex flex-1 justify-center px-[var(--gutter)] pb-[calc(4rem+var(--badge-h))] pt-12 sm:pt-20 lg:items-center lg:py-16">
           <div className="w-full max-w-sm">{children}</div>
         </main>
       </div>

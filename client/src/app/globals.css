@@ -96,6 +96,12 @@
   --gutter: 1rem;
   --section: clamp(4rem, 2.5rem + 3.5vw, 6rem);
   --header-h: 4rem;
+  /* Netlify's "Powered by Netlify" badge, which the Free plan keeps on: a
+     201x64px frame fixed to the bottom right of every hosted page, above
+     everything. The assistant panel and the end of each frame (the footer,
+     the dashboard, the admin, sign-in) keep their own spacing above it, so
+     it covers nothing (e2e/badge.spec.ts). 0 if the badge ever goes. */
+  --badge-h: 4rem;
 }
 
 @media (min-width: 48rem) {
