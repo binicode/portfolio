@@ -32,7 +32,6 @@
   --color-card-foreground: var(--foreground);
   --color-raised: var(--raised);
   --color-muted: var(--muted);
-  --color-dim: var(--dim);
   --color-chart-muted: var(--chart-muted);
   --color-secondary: var(--muted);
   --color-secondary-foreground: var(--foreground);
@@ -165,7 +164,6 @@
   --card: var(--surface);
   --raised: var(--subtle);
   --muted: var(--subtle);
-  --dim: var(--muted-foreground);
   --chart-muted: var(--input);
   --accent: var(--primary);
   --accent-bright: var(--primary-hover);
@@ -175,14 +173,10 @@
   --signal-foreground: var(--primary-foreground);
 }
 
-/* Legacy section themes. They used to turn a section teal; every section now
-   uses the page's roles, so they only paint the page colour. They go with
-   their consumers. */
-.theme-ink,
-.theme-deep,
-.theme-patina,
-.theme-ember,
-.theme-sand {
+/* Legacy section theme. It used to turn a section teal; every section now
+   uses the page's roles, so it only paints the page colour. Its last
+   consumer is the assistant panel (step 12). */
+.theme-ink {
   background-color: var(--background);
   color: var(--foreground);
 }
