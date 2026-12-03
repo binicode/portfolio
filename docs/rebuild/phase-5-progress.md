@@ -475,7 +475,7 @@ Local production build against the mock API, 2026-12-03, Chromium from Playwrigh
 | --- | --- |
 | Lint, `tsc --noEmit` | Clean |
 | Unit tests | 44 of 44 pass |
-| e2e, full suite, desktop and Pixel 7 | First run: 166 passed, 4 failed, 14 skipped; the 4 were the new legal tests, which counted the footer's contact h2 with the page's own. Scoped to the article, `legal.spec.ts` passes 6 of 6 |
+| e2e, full suite, desktop and Pixel 7 | First run: 166 passed, 4 failed, 14 skipped; the 4 were the new legal tests, which counted the footer's contact h2 with the page's own. Scoped to the article, the full re-run: **170 passed, 14 skipped, 0 failed** |
 | axe (in the suite) | No serious or critical violations on `/privacy`, `/terms` and the not-found page |
 | Horizontal overflow at 320, 375, 768, 1024, 1440px | None on the three pages. The only console message on the not-found page is its own 404 response, which is intended |
 | Screenshots reviewed | Fixed after review: a second hairline under the last section, above the footer's border (the dividers now sit between sections only) |
