@@ -194,8 +194,11 @@ Render sets `PORT` itself.
    is a 201×64px frame fixed to the bottom right, above everything
    (`z-index` 2147483645), on phones and desktops. That is where the
    assistant panel's message box and send button sit, and the footer's last
-   links when scrolled to the end. If it can't be turned off, the panel and
-   footer must be moved clear of it before launch.
+   links when scrolled to the end. The setting is locked on this project, so
+   the site keeps that corner clear (2026-12-03): the panel and the end of
+   every page sit above the badge's 64px (`--badge-h` in
+   `client/src/app/globals.css`, checked by `client/e2e/badge.spec.ts`). If
+   the badge can ever be turned off, set `--badge-h` to `0`.
 8. **Changing `netlify.toml` alone doesn't start a build** (Netlify only builds
    when something under `client/` changed). After merging such a change,
    start one under **Deploys > Trigger deploy**.

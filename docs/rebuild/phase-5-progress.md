@@ -914,10 +914,10 @@ On `new.biniyam.com`, Netlify injects its "Powered by Netlify" badge as a 201×6
 
 In order. Each step says who does it.
 
-1. **Netlify badge (user).** Project configuration > General > Powered by Netlify badge: off. If it can't be turned off, Claude moves the assistant panel and the footer clear of it (a small change, tested like the others) before step 2.
+1. **Netlify badge.** Done: the setting is locked on, so the site now keeps the corner clear (below, "The badge is locked").
 2. **Merge (user, with Claude).** The user asks for the pull request from `rebuild/phase-5-handover` to `main`; CI runs every check; the user reviews and merges. Netlify deploys the new site to `new.biniyam.com`; Render redeploys (the server's lockfile changed: `cross-spawn` 7.1.2).
 3. **Check the deployed site before the domain moves.**
-   - Claude: Lighthouse mobile and desktop on the real host (the local runs needed an HTTP/2 proxy; the host has HTTP/2), headers (`X-Robots-Tag`, CSP), `robots.txt` without a sitemap line, the badge gone, the rate-limit count (`docs/deploy.md` step 7.3).
+   - Claude: Lighthouse mobile and desktop on the real host (the local runs needed an HTTP/2 proxy; the host has HTTP/2), headers (`X-Robots-Tag`, CSP), `robots.txt` without a sitemap line, the badge covering nothing (panel open, page ends), the rate-limit count (`docs/deploy.md` step 7.3).
    - User, on a phone: open the assistant, type a question and send it (the on-screen keyboard was not testable in emulation); plan a project to the brief. In a browser with an inbox: sign up, confirm the email, log in, Stripe test checkout, Manage billing, cancel, delete the account; password reset. Optional and recommended: a short pass with VoiceOver (iPhone) or NVDA (Windows).
 4. **Before live payments (user).** Finish the terms and privacy drafts: refunds, governing law, and where privacy requests go (an email address instead of LinkedIn). Then `docs/deploy.md`, "Launch":
    - 0. Move the domain: `CLIENT_ORIGIN` to `https://www.biniyam.com` on Render; `www.biniyam.com` as Netlify's primary domain; Namecheap `ALIAS @` to `apex-loadbalancer.netlify.com` and `CNAME www` to `portfolio-dser.netlify.app`; remove `biniyam.com` from Vercel; afterwards remove `new.biniyam.com`.
@@ -934,7 +934,7 @@ In order. Each step says who does it.
 | 2 | Admin password reset | Not built; the proposal is in the handover (finding 29). Recovery today: a new bcrypt hash in Render's `ADMIN_PASSWORD_HASH` | User decision: build it or not. Not needed to launch |
 | 3 | No published projects | The site works without them: the work page shows the live products and hides the case-study section; case studies were checked with fixtures | User: publish in the admin when ready |
 | 4 | Privacy and terms | Drafts live; refunds, governing law and the privacy contact are open | User, before live payments (checklist step 4) |
-| 5 | Netlify badge | Now a launch blocker (above) | User, checklist step 1 |
+| 5 | Netlify badge | Locked on; the site keeps the corner clear (below) | Done |
 | 6 | Knowledge-base wording | Optional re-seed (`npm run seed:kb` from `server/`, `docs/deploy.md` step 7.2) | User |
 | 7 | Gemini model order | Provisional order kept (Flash-Lite first) | User, optional: a Gemini key through the session's secure form |
 | 8 | Fallback model health warning | Watch; did not recur | Nobody unless it recurs |
@@ -943,3 +943,28 @@ In order. Each step says who does it.
 | 11 | `cross-spawn` alerts | Fixed on this branch (7.1.2 in both lockfiles); the alerts close when it merges | Done |
 
 **From Phase 5:** the footer's Email link appears once `NEXT_PUBLIC_CONTACT_EMAIL` is set in Netlify (optional); an unknown project's 404 page needs JavaScript to show its content (Next.js behaviour, revisit on a later release); the CSP allows inline scripts (older than Phase 5, for after launch); the JavaScript budget is not met on `/saas`, the sign-in screens and the dashboard (the framework's own share), and mobile Lighthouse 95+ is not met on every run for the home page and `/projects` (re-measured on the host in step 3).
+
+### The badge is locked
+
+**Brief (user, 2026-12-03):** the badge setting is locked on the Free plan; move the assistant panel and the footer clear of it.
+
+**Measured again on `new.biniyam.com`:** the frame `#nl-badge-frame` is 201×64px at `right: 0; bottom: 0`, `position: fixed`, `z-index` 2147483645, and takes the pointer over its whole box (also where it looks empty around the pill). It doesn't grow on hover. Same box at 390, 768 and 1440px.
+
+**First, a test that finds what it covers.** `client/e2e/badge.spec.ts` adds a stand-in of the same size and place, then at 320×640, 390×664, 768×1024 and 1440×900 scrolls 14 screens to their end (public pages, 404, sign-in, the Creator Dashboard and settings, the admin) and opens the assistant (chat, an answer, the planner's brief), and lists every control or visible text under it. Before the change it found more than the footer:
+
+| Where | Covered |
+| --- | --- |
+| Footer, every public page and the 404 (320, 390, 1440px) | Privacy, Terms, Admin |
+| Assistant panel (all four widths) | the message box and send button; the brief's "Start over" |
+| Creator Dashboard, locked, on phones | the demo's last line |
+| Settings, on phones | "Delete my account" |
+| Admin projects and inquiries, on phones | a project's Edit link; "Brief and answers" |
+
+**The change: one token, `--badge-h` (64px), and each frame keeps its own spacing above it** rather than below it, so nothing changes shape and `--badge-h: 0` returns everything to how it was.
+
+- **Assistant panel:** phones, from under the header to 12px above the badge (it was 12px above the screen's edge); from 640px, 24px above the badge, as it is 24px from the right edge, and its height drops by the same 64px (still up to 36rem; 576px at 1440×900).
+- **Footer bar:** its 32px bottom padding now sits above the badge, so the bar is 64px taller and the badge sits in it.
+- **Creator Dashboard frame** (all its pages, the live dashboard too, which the fixture API can't show), **admin** and **sign-in pages** (below 1024px; from 1024px the form is centred, away from the corner): the same.
+- **Not changed:** the phone menu is a native popover in the top layer, above the badge, so it isn't covered. Putting the panel in the top layer too would cover the badge instead, which the plan keeps on, so the panel moves.
+
+**Checked:** after the change the badge test passes at all four widths (8 tests). Lint, types, 44 unit tests, build, and the full e2e suite on both projects: 188 passed, 24 skipped (tests that set their own sizes run on the desktop project only). Compiled CSS checked for the new `calc()` values. Screenshots at 390 and 1440px with a stand-in badge: the panel's message box and the footer's legal line sit clear above it.
