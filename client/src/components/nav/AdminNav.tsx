@@ -85,7 +85,7 @@ export default function AdminNav({ email, unreadInquiries = 0 }: AdminNavProps) 
       </ul>
 
       <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3 md:mt-auto md:px-3 md:pt-5">
-        <p className="min-w-0 truncate text-caption text-muted-foreground" title={email}>
+        <p className="min-w-0 text-caption text-muted-foreground [overflow-wrap:anywhere]">
           {email}
         </p>
         <button

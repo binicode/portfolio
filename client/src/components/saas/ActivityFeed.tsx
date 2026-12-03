@@ -29,7 +29,8 @@ const KIND: Record<ActivityKind, { icon: ReactNode; describe: (item: ActivityIte
  * One timeline across sources, newest first: repository pushes, uploads and
  * Hacker News mentions. Times are relative to when the numbers were fetched.
  * In the demo (`links` off) titles are plain text, as the sample URLs aren't
- * real.
+ * real. A row is cut to one line only when it links to the full item; without
+ * a link it wraps, so no text is lost (WCAG 1.4.12).
  */
 export default function ActivityFeed({ stats, limit, links = true, className = '' }: { stats: AggregatorStats; limit: number; links?: boolean; className?: string }) {
   const now = Date.parse(stats.fetchedAt);
@@ -62,7 +63,7 @@ export default function ActivityFeed({ stats, limit, links = true, className = '
                 >
                   {kind.icon}
                 </span>
-                <p className="truncate text-sm">
+                <p className={`text-sm ${links ? 'truncate' : ''}`}>
                   {links ? (
                     <a href={item.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-primary-hover">
                       {title}
@@ -72,7 +73,7 @@ export default function ActivityFeed({ stats, limit, links = true, className = '
                   )}
                 </p>
                 <p className="mt-0.5 flex gap-2 text-xs text-muted-foreground">
-                  <span className="min-w-0 truncate">{kind.describe(item)}</span>
+                  <span className={`min-w-0 ${links ? 'truncate' : ''}`}>{kind.describe(item)}</span>
                   <time dateTime={item.at} className="ml-auto shrink-0 text-micro">
                     {formatTimeAgo(item.at, now)}
                   </time>

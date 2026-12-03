@@ -10,8 +10,10 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 //   danger    outline in the error colour
 // Hover is a step in colour (150ms), never movement. The home page's large
 // pill with an aqua disc is `.cta-pill` (globals.css).
+// A label stays on one line while it fits; with wide text spacing or a large
+// text size it wraps and the button grows, so nothing is cut (WCAG 1.4.12).
 const BASE =
-  'group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap ' +
+  'group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-center font-semibold ' +
   'transition-[background-color,color,border-color] duration-150 ease-[var(--ease-out)] ' +
   'disabled:pointer-events-none disabled:opacity-45';
 
@@ -22,11 +24,11 @@ const VARIANTS: Record<ButtonVariant, string> = {
   danger: 'border border-destructive text-destructive hover:bg-destructive/[0.08]',
 };
 
-// Heights 40, 44 and 48px: 44 and up for a main touch target.
+// Heights 40, 44 and 48px (minimums): 44 and up for a main touch target.
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-10 px-4 text-body-sm',
-  md: 'h-11 px-5 text-base',
-  lg: 'h-12 px-6 text-base',
+  sm: 'min-h-10 px-4 py-2 text-body-sm',
+  md: 'min-h-11 px-5 py-2 text-base',
+  lg: 'min-h-12 px-6 py-2 text-base',
 };
 
 export function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className = ''): string {

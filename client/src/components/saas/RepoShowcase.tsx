@@ -60,7 +60,9 @@ function Meta({ repo, stars = true }: { repo: GithubRepoSummary; stars?: boolean
  * compact tiles with name, a two-line description, language, stars and forks.
  * Forks, archived and never-pushed repositories are left out. No borders on
  * the tiles: a quiet fill that lifts on hover, an arrow that slides in on
- * links. Server-rendered, no client JavaScript.
+ * links. Names and descriptions are cut short only when the tile links to
+ * the repository (WCAG 1.4.12); in the demo they wrap. Server-rendered, no
+ * client JavaScript.
  */
 export default function RepoShowcase({ stats, links, className = '' }: { stats: AggregatorStats; links: boolean; className?: string }) {
   const github = stats.github;
@@ -124,10 +126,10 @@ export default function RepoShowcase({ stats, links, className = '' }: { stats: 
               <div className="min-w-0">
                 <p className="text-xs font-medium text-primary-hover">Most starred</p>
                 <p className="mt-1 flex items-center gap-2">
-                  <span className="truncate text-lg font-medium tracking-[-0.01em]">{feature.name}</span>
+                  <span className={`${links ? 'truncate' : 'min-w-0 break-words'} text-lg font-medium tracking-[-0.01em]`}>{feature.name}</span>
                   <Arrow show={links} />
                 </p>
-                {feature.description && <p className="mt-1 line-clamp-2 max-w-[42rem] text-sm text-muted-foreground">{feature.description}</p>}
+                {feature.description && <p className={`mt-1 max-w-[42rem] text-sm text-muted-foreground ${links ? 'line-clamp-2' : ''}`}>{feature.description}</p>}
                 <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-muted-foreground tabular-nums">
                   <Meta repo={feature} stars={false} />
                   {feature.pushedAt && <span>pushed {formatTimeAgo(feature.pushedAt, now)}</span>}
@@ -151,10 +153,10 @@ export default function RepoShowcase({ stats, links, className = '' }: { stats: 
             <li key={repo.name} className={`min-w-0 ${index >= 4 ? '@max-lg:hidden' : ''}`}>
               <Tile href={links ? repo.url : null} className="repo-tile flex h-full flex-col rounded-lg p-3.5">
                 <p className="flex items-center justify-between gap-2">
-                  <span className="truncate text-body-sm font-medium">{repo.name}</span>
+                  <span className={`${links ? 'truncate' : 'min-w-0 break-words'} text-body-sm font-medium`}>{repo.name}</span>
                   <Arrow show={links} />
                 </p>
-                {repo.description && <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted-foreground">{repo.description}</p>}
+                {repo.description && <p className={`mt-1 text-sm leading-snug text-muted-foreground ${links ? 'line-clamp-2' : ''}`}>{repo.description}</p>}
                 <p className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-micro text-muted-foreground tabular-nums">
                   <Meta repo={repo} />
                 </p>

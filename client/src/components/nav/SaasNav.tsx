@@ -23,7 +23,7 @@ export default function SaasNav({ email, subscriptionStatus }: SaasNavProps) {
         <Badge variant={subscriptionStatus === 'active' ? 'signal' : 'muted'}>
           {subscriptionStatus === 'active' ? 'Pro' : 'Free'}
         </Badge>
-        <span className="max-w-[12rem] truncate text-sm text-muted-foreground" title={email}>
+        <span className="min-w-0 max-w-[12rem] text-sm text-muted-foreground [overflow-wrap:anywhere]">
           {email}
         </span>
         <LogoutButton className="label py-2 text-muted-foreground transition-colors duration-150 hover:text-foreground disabled:opacity-40" />

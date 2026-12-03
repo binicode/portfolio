@@ -53,7 +53,7 @@ export default function DashboardSidebar({ session }: { session: SaasMeResponse 
           <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-control bg-primary text-primary-foreground">
             <ChartNoAxesColumn className="size-4" strokeWidth={2.25} />
           </span>
-          <span className="truncate">Creator Dashboard</span>
+          <span className="min-w-0">Creator Dashboard</span>
         </Link>
         <Badge variant={pro ? 'signal' : 'muted'}>{pro ? 'Pro' : 'Free'}</Badge>
       </div>
@@ -110,7 +110,7 @@ export default function DashboardSidebar({ session }: { session: SaasMeResponse 
           {initials(session.email)}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm" title={session.email}>
+          <span className="block text-sm [overflow-wrap:anywhere]">
             {session.email}
           </span>
           <span className="block text-xs text-muted-foreground">{pro ? 'Pro · Active' : 'Free plan'}</span>

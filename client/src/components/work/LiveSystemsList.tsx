@@ -14,7 +14,7 @@ export default function LiveSystemsList({ headingLevel: Heading = 'h3' }: { head
   return (
     <ol className="grid gap-5 lg:gap-6">
       {LIVE_SYSTEMS.map((system, i) => (
-        <li key={system.name} className="glass grid overflow-hidden rounded-panel lg:grid-cols-12">
+        <li key={system.name} className="glass grid grid-cols-1 overflow-hidden rounded-panel lg:grid-cols-12">
           <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-subtle lg:col-span-7 lg:aspect-auto lg:min-h-[22rem] lg:border-b-0 lg:border-r">
             <Image
               src={system.image}
@@ -26,7 +26,7 @@ export default function LiveSystemsList({ headingLevel: Heading = 'h3' }: { head
             />
           </div>
 
-          <div className="flex flex-col p-6 sm:p-8 lg:col-span-5 lg:p-10">
+          <div className="flex flex-col p-5 sm:p-8 lg:col-span-5 lg:p-10">
             <Heading className="text-h3 font-semibold">
               <span aria-hidden="true" className="text-primary">
                 0{i + 1}.{' '}
@@ -40,14 +40,15 @@ export default function LiveSystemsList({ headingLevel: Heading = 'h3' }: { head
               <dd className="mt-2 text-foreground/85">{system.stack.join(', ')}</dd>
             </dl>
 
+            {/* md's 20px side padding (not lg's 24px) keeps the label on one line in a 320px-wide card. */}
             <div className="mt-auto pt-8">
               {system.action.kind === 'chat' ? (
-                <OpenChatButton mode="chat" className={buttonClasses('secondary', 'lg', 'gap-3 px-7')}>
+                <OpenChatButton mode="chat" className={buttonClasses('secondary', 'md', 'min-h-12 gap-3 sm:px-7')}>
                   {system.action.label}
                   <MessageSquareText aria-hidden="true" className="h-4 w-4 text-primary" strokeWidth={1.75} />
                 </OpenChatButton>
               ) : (
-                <Link href={system.action.href} className={buttonClasses('secondary', 'lg', 'gap-3 px-7')}>
+                <Link href={system.action.href} className={buttonClasses('secondary', 'md', 'min-h-12 gap-3 sm:px-7')}>
                   {system.action.label}
                   <ArrowRight aria-hidden="true" className="h-4 w-4 text-primary" strokeWidth={1.75} />
                 </Link>

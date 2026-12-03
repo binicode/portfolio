@@ -12,7 +12,6 @@ const WHERE: Record<LayerSlug, string> = {
 function Chip({ tech, block = false }: { tech: StackItem; block?: boolean }) {
   return (
     <li
-      title={tech.name}
       className={`stack-chip min-w-0 max-w-full items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1.5 text-caption leading-none text-foreground/90 ${
         block ? 'flex' : 'inline-flex'
       }`}
@@ -22,7 +21,7 @@ function Chip({ tech, block = false }: { tech: StackItem; block?: boolean }) {
       ) : (
         <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-foreground/40" />
       )}
-      <span className="truncate">{tech.name}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">{tech.name}</span>
     </li>
   );
 }

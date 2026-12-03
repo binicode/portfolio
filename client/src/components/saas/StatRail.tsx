@@ -27,7 +27,7 @@ function Cell({ icon, label, value, title, children, className = '' }: { icon: R
       <dd title={title} className="mt-2 text-figure-sm font-medium tabular-nums">
         {value}
       </dd>
-      {children && <dd className="mt-1.5 truncate text-xs text-muted-foreground">{children}</dd>}
+      {children && <dd className="mt-1.5 text-xs text-muted-foreground">{children}</dd>}
     </div>
   );
 }
