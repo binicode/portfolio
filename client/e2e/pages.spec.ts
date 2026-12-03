@@ -65,6 +65,11 @@ for (const path of ['/', '/projects', '/projects/fixture-storefront', '/saas', '
     const response = await request.get(new URL(image!).pathname);
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toBe('image/png');
-    expect(await page.locator('meta[name="twitter:image"]').getAttribute('content')).toMatch(/\/opengraph-image$/);
+    // The X card is filled from the page's own Open Graph fields, not the home page's.
+    const twitter = async (name: string) => page.locator(`meta[name="twitter:${name}"]`).getAttribute('content');
+    expect(await twitter('card')).toBe('summary_large_image');
+    expect(await twitter('title')).toBe(await og('title'));
+    expect(await twitter('description')).toBe(await og('description'));
+    expect(await twitter('image')).toMatch(/\/opengraph-image$/);
   });
 }

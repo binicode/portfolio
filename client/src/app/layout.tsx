@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { clientEnv } from '@/lib/config';
 import { indexingAllowed } from '@/lib/indexing';
-import { OG_IMAGE, pageOpenGraph } from '@/lib/open-graph';
+import { pageOpenGraph } from '@/lib/open-graph';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -36,12 +36,10 @@ export const metadata: Metadata = {
     title: `${site.name} | ${site.role}`,
     description: site.description,
   }),
-  twitter: {
-    card: 'summary_large_image',
-    title: `${site.name} | ${site.role}`,
-    description: site.description,
-    images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
-  },
+  // Only the card type: Next.js fills twitter:title, description and image
+  // from each page's Open Graph fields. Setting them here made every page's
+  // X card carry the home page's title.
+  twitter: { card: 'summary_large_image' },
 };
 
 // The site is dark only: the browser's own colours match the page.
