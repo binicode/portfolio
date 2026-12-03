@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "100000000000000000000001",
+    "name": "Fixture Visitor",
+    "contact": { "kind": "email", "value": "visitor@example.com" },
+    "brief": "## Fixture brief\nA test enquiry from the end-to-end suite.\n## Must have\n- Sign-up\n- Payments",
+    "transcript": [
+      { "q": "What are you building?", "a": ["A SaaS product"] },
+      { "q": "What does it need?", "a": ["Sign-up", "Payments"] }
+    ],
+    "readAt": null,
+    "createdAt": "2026-11-30T09:15:00.000Z"
+  },
+  {
+    "_id": "100000000000000000000002",
+    "name": "Second Fixture",
+    "contact": { "kind": "linkedin", "value": "https://www.linkedin.com/in/fixture-profile" },
+    "brief": "## Fixture brief\nAn enquiry that has been read.",
+    "transcript": [{ "q": "What are you building?", "a": ["A portfolio site"] }],
+    "readAt": "2026-11-21T12:00:00.000Z",
+    "createdAt": "2026-11-20T16:40:00.000Z"
+  }
+]

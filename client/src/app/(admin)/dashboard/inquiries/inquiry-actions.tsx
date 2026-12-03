@@ -53,7 +53,7 @@ export default function InquiryActions({ id, name, read }: InquiryActionsProps) 
         </Button>
       </div>
       {error && (
-        <p role="alert" className="text-xs text-destructive">
+        <p role="alert" className="text-caption text-destructive">
           {error}
         </p>
       )}

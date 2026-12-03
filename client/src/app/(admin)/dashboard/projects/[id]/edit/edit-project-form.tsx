@@ -73,14 +73,9 @@ export default function EditProjectForm({ project }: EditProjectFormProps) {
 
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center justify-between">
-        <h1 className="text-h2 font-medium">Edit project</h1>
-        <Button variant="danger" onClick={handleDelete} isLoading={isDeleting} loadingText="Deleting…">
-          Delete
-        </Button>
-      </div>
+      <h1 className="text-h2 font-light">Edit project</h1>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-8 space-y-4 rounded-panel border border-border bg-surface p-5 sm:p-7">
         {error && <Alert variant="error">{error}</Alert>}
 
         <Input label="Title" type="text" required value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -117,15 +112,15 @@ export default function EditProjectForm({ project }: EditProjectFormProps) {
           onChange={(e) => setCaseStudyBody(e.target.value)}
         />
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-h-11 items-center gap-3">
           <input
             id="published"
             type="checkbox"
             checked={published}
             onChange={(e) => setPublished(e.target.checked)}
-            className="h-4 w-4 rounded-xs border-input accent-[var(--accent)]"
+            className="size-5 accent-[var(--primary)]"
           />
-          <label htmlFor="published" className="text-sm font-medium text-foreground">
+          <label htmlFor="published" className="text-body-sm font-medium text-foreground">
             Published
           </label>
         </div>
@@ -134,6 +129,17 @@ export default function EditProjectForm({ project }: EditProjectFormProps) {
           Save changes
         </Button>
       </form>
+
+      {/* The one irreversible action, apart from the form and edged in the error colour, as in the Creator Dashboard's settings. */}
+      <section aria-labelledby="delete-project" className="mt-6 rounded-panel border border-destructive/35 bg-surface p-5 sm:p-7">
+        <h2 id="delete-project" className="text-h3 font-semibold">
+          Delete project
+        </h2>
+        <p className="mt-2 mb-5 text-body-sm text-muted-foreground">Removes the project and its case study. This can’t be undone.</p>
+        <Button variant="danger" onClick={handleDelete} isLoading={isDeleting} loadingText="Deleting…">
+          Delete project
+        </Button>
+      </section>
     </div>
   );
 }
