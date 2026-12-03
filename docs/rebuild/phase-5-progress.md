@@ -401,3 +401,53 @@ SEO is only `is-crawlable`: the dashboard is private and `noindex` by design.
 - The JavaScript budget (141 KB) is not met on the dashboard, the sign-in screens or `/saas` (152.8, about 160, 154.8 KB); see "Shared client code" above. On these routes the budget is above what the framework itself costs, so meeting it would mean dropping framework features.
 - The figure caption under the sample dashboard says "Hover the charts", which does not fit touch screens; the charts also answer taps and arrow keys. It is shared with `/saas` (step 7) and left as approved.
 - `client/src/components/saas/DashboardPoster.tsx` still renders nowhere (nothing imports it). It and the poster-only option in `FeatureTrends` (`splitAt="poster"`) can be removed in a separate change.
+
+## Step 10: portfolio admin
+
+**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: the admin sign-in (`/login`), the project list (`/dashboard`), new and edit project, and the planner's inquiries (`/dashboard/inquiries`), in the approved identity. The API calls, the session check (`requireAdminSession` in the layout and every data function) and the admin cookie are unchanged.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Frame | The Creator Dashboard's: a rail on the dark ground (sticky from 768px) with a skip link, the monogram and "Portfolio admin", icon links 44px tall (the icon aqua on the current page, a sunken fill behind it; text only on phones, so the three links fit on one row at 375px), and the email with an icon "Log out" at the foot. The legacy `theme-deep` and `theme-sand` classes are gone from the admin |
+| New inquiries | The count beside "Inquiries" is an outlined aqua pill, like the status chips; it was a filled block in the action colour |
+| Projects | One flat `surface` panel, a row per project with its path, the Published or Draft chip and "Edit"; each Edit link names its project for screen readers ("Edit Fixture Storefront") |
+| Inquiries | Light h1; the three counts (Total, New, Last 30 days) in a panel with dividers, at the title size; the list in a panel. "Brief and answers" shows an aqua chevron that turns when open (the native marker was hidden by `inline-flex`). "Mark read" and "Delete" also read out the sender, so a list of buttons tells the rows apart |
+| New and edit project | Light h1; the form in a `surface` panel; the Published checkbox 20px in aqua with a 44px row. Deleting a project moves from beside the heading into its own section below the form, "Delete project", edged in the error colour, as in the Creator Dashboard's settings. The confirmation prompt is unchanged |
+| Admin sign-in | The h1 at the title size, light, like the other sign-in screens (the frame changed in step 8) |
+| e2e mock API | It now serves the admin, which had no browser tests: a fixture account (`admin@example.com` / `fixture-admin-password`, test-only) with its own `admin_token` cookie (HttpOnly, SameSite=Strict, like the real API), the session, all projects (the two published fixtures and a draft), and two inquiries (`e2e/fixtures/inquiries.json`) that can be marked read or unread and deleted, with the real API's status codes. Project writes stay out of its scope |
+| Tests | New `e2e/admin.spec.ts`: signed out, `/dashboard` sends you to sign in and a wrong password is refused; the project list shows the three projects with their state, "Edit Fixture Storefront" opens its form, and "Delete project" is its own section; the inquiries count, the mailto link, the brief opening, the named buttons, and marking read then unread (desktop only, since it writes to the shared mock, and restores it); log out closes the admin; axe on sign-in and the four signed-in pages |
+
+### Verification
+
+Local production build against the mock API, 2026-12-03, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | 164 passed, 14 skipped (the desktop-only and phone-only splits), with the admin spec new. After the last change (the named inquiry buttons), `admin.spec.ts` and `auth-frame.spec.ts` again: 17 passed, 1 skipped |
+| axe | No serious or critical violations on `/login`, `/dashboard`, `/dashboard/inquiries`, new and edit project, desktop and phone |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px | None on the four signed-in pages; no console errors |
+| Screenshots reviewed | Fixed after review: the phone bar was 250px tall (links wrapped with their icons); the brief disclosure had no visible sign it opens. At 320px "View site" wraps to a second row, which is acceptable |
+| Keyboard (1440px, inquiries) | Skip link, "Portfolio admin", Projects, Inquiries, View site, Log out, then per inquiry the contact link, Mark read or unread, Delete, "Brief and answers"; every stop shows the 2px ring |
+
+**Lighthouse 13.6.0**, local HTTP/1.1, indicative only (signed in through the fixture admin where it applies):
+
+| Page, form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/login`, mobile (simulated throttling) | 99 | 0.9 s | 0.9 s | 140 ms | 0 | 100 | 100 | 63 |
+| `/dashboard`, mobile | 100 | 0.9 s | 0.9 s | 60 ms | 0 | 100 | 100 | 63 |
+| `/dashboard/inquiries`, mobile | 98 | 0.6 s | 0.6 s | 150 ms | 0 | 100 | 100 | 63 |
+| `/login`, `/dashboard`, `/dashboard/inquiries`, desktop | 100 each | 0.2 s | 0.2 s | 0 ms | 0 | 100 | 100 | 63 |
+
+SEO is only `is-crawlable`: the admin is `noindex` by design.
+
+**Bytes** (gzip): `/dashboard` HTML 7.2 KB, JavaScript 153.8 KB, CSS 15.1 KB, fonts 23.9 KB; `/dashboard/inquiries` HTML 8.8 KB, JavaScript 155.0 KB; `/login` JavaScript 154.3 KB.
+
+### Open points
+
+- JavaScript is over the 141 KB budget here too, for the reason recorded in step 9: about 135 KB is the framework on every route.
+- The stylesheet is 15.1 KB (budget 14): it holds every page's styles, and still the legacy aliases and section themes that the last steps remove with their consumers (the public layout's `theme-sand`, the chat's `bg-signal`).
+- Deleting an inquiry or a project still asks through the browser's own confirmation dialog, as before. It works and is keyboard-accessible; it is not styled.
