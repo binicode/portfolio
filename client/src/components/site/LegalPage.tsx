@@ -21,7 +21,9 @@ export default function LegalPage({ title, updated, intro, children }: { title: 
   );
 }
 
-// The section's id is its heading, so a part of the page can be linked to (/privacy#cookies-and-local-storage).
+// The section's id is its heading, so a part of the page can be linked to
+// (/privacy#section-cookies-and-local-storage). The prefix keeps it clear of
+// the page's own ids, such as the footer's #contact.
 const slug = (text: string) =>
   text
     .toLowerCase()
@@ -30,7 +32,7 @@ const slug = (text: string) =>
 
 /** One part of a legal page. Text in muted ivory at a relaxed measure; list markers in aqua. */
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
-  const id = slug(title);
+  const id = `section-${slug(title)}`;
   return (
     <section aria-labelledby={id} className="grid gap-4 border-t border-border py-10 first:border-t-0 lg:grid-cols-12 lg:gap-x-8 lg:py-14">
       <h2 id={id} className="text-h3 font-semibold lg:col-span-4">

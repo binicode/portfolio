@@ -61,9 +61,9 @@ function InquiryRow({ inquiry }: { inquiry: Inquiry }) {
         <div className="min-w-0">
           {/* The sender heads the inquiry, so the brief's headings sit under it (h3). */}
           <h2 className="flex flex-wrap items-center gap-2 font-medium">
-            <span className="min-w-0 [overflow-wrap:anywhere]">{inquiry.name}</span>
+            <span className="min-w-0 wrap-anywhere">{inquiry.name}</span>
             {isNew && (
-              <Badge variant="signal" dot>
+              <Badge variant="primary" dot>
                 New
               </Badge>
             )}

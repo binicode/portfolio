@@ -55,7 +55,7 @@ export default function DashboardSidebar({ session }: { session: SaasMeResponse 
           </span>
           <span className="min-w-0">Creator Dashboard</span>
         </Link>
-        <Badge variant={pro ? 'signal' : 'muted'}>{pro ? 'Pro' : 'Free'}</Badge>
+        <Badge variant={pro ? 'primary' : 'muted'}>{pro ? 'Pro' : 'Free'}</Badge>
       </div>
 
       <div className="mt-8">

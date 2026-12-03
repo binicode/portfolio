@@ -49,14 +49,14 @@ export default function ProjectsSection() {
                   {project.action.kind === 'link' ? (
                     <Link href={project.action.href} className={TARGET}>
                       <span aria-hidden="true" className="text-primary">
-                        0{i + 1}.{' '}
+                        {String(i + 1).padStart(2, '0')}.{' '}
                       </span>
                       {project.name}
                     </Link>
                   ) : (
                     <OpenChatButton mode="chat" className={TARGET}>
                       <span aria-hidden="true" className="text-primary">
-                        0{i + 1}.{' '}
+                        {String(i + 1).padStart(2, '0')}.{' '}
                       </span>
                       {project.name}
                     </OpenChatButton>

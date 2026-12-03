@@ -18,7 +18,7 @@ test('privacy: its sections in order, each one linkable', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Cookies and local storage' })).toContainText('up to 7 days');
 
   // A link to one part lands on its heading, clear of the sticky header.
-  await page.goto('/privacy#cookies-and-local-storage');
+  await page.goto('/privacy#section-cookies-and-local-storage');
   const heading = page.getByRole('heading', { level: 2, name: 'Cookies and local storage' });
   await expect(heading).toBeInViewport();
   const headerBottom = await page.getByRole('banner').evaluate((el) => el.getBoundingClientRect().bottom);

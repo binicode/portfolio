@@ -20,10 +20,10 @@ export default function SaasNav({ email, subscriptionStatus }: SaasNavProps) {
       <DashboardNavLinks items={LINKS} variant="bar" />
 
       <div className="flex min-w-0 items-center gap-3">
-        <Badge variant={subscriptionStatus === 'active' ? 'signal' : 'muted'}>
+        <Badge variant={subscriptionStatus === 'active' ? 'primary' : 'muted'}>
           {subscriptionStatus === 'active' ? 'Pro' : 'Free'}
         </Badge>
-        <span className="min-w-0 max-w-[12rem] text-sm text-muted-foreground [overflow-wrap:anywhere]">
+        <span className="min-w-0 max-w-[12rem] text-sm text-muted-foreground wrap-anywhere">
           {email}
         </span>
         <LogoutButton className="label py-2 text-muted-foreground transition-colors duration-150 hover:text-foreground disabled:opacity-40" />

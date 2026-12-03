@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /** Status chips are information: outlined, never filled, so the aqua one doesn't read as a button. */
-export type BadgeVariant = 'signal' | 'muted' | 'success';
+export type BadgeVariant = 'primary' | 'muted' | 'success';
 
 interface BadgeProps {
   variant?: BadgeVariant;
@@ -11,7 +11,7 @@ interface BadgeProps {
 }
 
 const VARIANT_STYLES: Record<BadgeVariant, string> = {
-  signal: 'border-primary/45 text-primary',
+  primary: 'border-primary/45 text-primary',
   muted: 'border-border text-muted-foreground',
   success: 'border-success/40 text-success',
 };
