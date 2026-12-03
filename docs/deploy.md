@@ -190,6 +190,12 @@ Render sets `PORT` itself.
    "Powered by Netlify" badge in a corner of every page. Turn it off under
    **Project configuration > General > Powered by Netlify badge** if the plan
    allows it; on Free the setting may be locked.
+   **It covers controls:** measured on `new.biniyam.com` (2026-12-03), the badge
+   is a 201×64px frame fixed to the bottom right, above everything
+   (`z-index` 2147483645), on phones and desktops. That is where the
+   assistant panel's message box and send button sit, and the footer's last
+   links when scrolled to the end. If it can't be turned off, the panel and
+   footer must be moved clear of it before launch.
 8. **Changing `netlify.toml` alone doesn't start a build** (Netlify only builds
    when something under `client/` changed). After merging such a change,
    start one under **Deploys > Trigger deploy**.

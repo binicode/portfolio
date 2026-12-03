@@ -501,9 +501,13 @@ browser).
 
 ### Phase 5 --- UI/UX
 
-**Status:** in progress on `rebuild/phase-5-handover` (continued from `rebuild/phase-5-redesign`), following
-`PORTFOLIO-REDESIGN-HANDOVER.md` section 8, one gated step at a time.
-Records: `docs/rebuild/phase-5-*.md`.
+**Status:** work done 2026-12-03 on `rebuild/phase-5-handover`
+(continued from `rebuild/phase-5-redesign`), following
+`PORTFOLIO-REDESIGN-HANDOVER.md` section 8; not yet merged. The launch is
+the user's decision: checklist and leftovers in
+`docs/rebuild/phase-5-progress.md`, "8.8.5". Records:
+`docs/rebuild/phase-5-*.md`; the maintained design reference is
+`client/DESIGN-SYSTEM.md`.
 
 **Model:** Opus 5.5, High for design-system decisions; Sonnet 5.5,
 Medium / High for implementation.

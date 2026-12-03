@@ -899,3 +899,47 @@ Four reviews (reuse, simplification, efficiency, altitude). Applied, with no cha
 
 - `npm run lint`, `npx tsc --noEmit`: clean. Unit tests: 44 passed. `next build`: passes; the built CSS has the new utilities and none of the deleted rules.
 - e2e (Playwright, desktop and phone projects): **180 passed, 16 skipped, 0 failed**, including axe on every page, the skip link, the WCAG 1.4.12 text-spacing check, the chart readouts (keyboard and Escape) and the legal deep link.
+
+## Closing Phase 5, 8.8.5: the launch handover
+
+**Brief:** handover 8.8, step 5: give the user the launch checklist from `docs/deploy.md` and the leftovers from handover section 7. The launch is the user's decision.
+
+**State on 2026-12-03:** `rebuild/phase-5-handover` contains `main` and is 63 commits ahead; no pull request is open. `new.biniyam.com` still serves `main` (the Phase 4 design) and the API answers `"database":"connected"`.
+
+### New finding: Netlify's badge covers the assistant's send button
+
+On `new.biniyam.com`, Netlify injects its "Powered by Netlify" badge as a 201×64px frame fixed to the bottom right, at `z-index` 2147483645 (measured in Chromium at 1440×900 and on an iPhone 13 profile). The redesigned assistant panel opens in that corner: from 640px it is 26rem wide, 24px from the right and bottom edges, and on phones it runs to 12px above the bottom. The badge would sit over the panel's message box and send button, and over the footer's Terms and Admin links at the end of a page. The badge script also costs about 130 ms of main thread at 4× CPU (`phase-5-environment.md`). Turning the badge off is a Netlify setting only the user can change; if the Free plan locks it on, the panel and footer move clear of it before launch. Added to `docs/deploy.md`, step 4.7.
+
+### Launch checklist
+
+In order. Each step says who does it.
+
+1. **Netlify badge (user).** Project configuration > General > Powered by Netlify badge: off. If it can't be turned off, Claude moves the assistant panel and the footer clear of it (a small change, tested like the others) before step 2.
+2. **Merge (user, with Claude).** The user asks for the pull request from `rebuild/phase-5-handover` to `main`; CI runs every check; the user reviews and merges. Netlify deploys the new site to `new.biniyam.com`; Render redeploys (the server's lockfile changed: `cross-spawn` 7.1.2).
+3. **Check the deployed site before the domain moves.**
+   - Claude: Lighthouse mobile and desktop on the real host (the local runs needed an HTTP/2 proxy; the host has HTTP/2), headers (`X-Robots-Tag`, CSP), `robots.txt` without a sitemap line, the badge gone, the rate-limit count (`docs/deploy.md` step 7.3).
+   - User, on a phone: open the assistant, type a question and send it (the on-screen keyboard was not testable in emulation); plan a project to the brief. In a browser with an inbox: sign up, confirm the email, log in, Stripe test checkout, Manage billing, cancel, delete the account; password reset. Optional and recommended: a short pass with VoiceOver (iPhone) or NVDA (Windows).
+4. **Before live payments (user).** Finish the terms and privacy drafts: refunds, governing law, and where privacy requests go (an email address instead of LinkedIn). Then `docs/deploy.md`, "Launch":
+   - 0. Move the domain: `CLIENT_ORIGIN` to `https://www.biniyam.com` on Render; `www.biniyam.com` as Netlify's primary domain; Namecheap `ALIAS @` to `apex-loadbalancer.netlify.com` and `CNAME www` to `portfolio-dser.netlify.app`; remove `biniyam.com` from Vercel; afterwards remove `new.biniyam.com`.
+   - 1. Stripe live keys, live price, webhook and portal settings.
+   - 2. `SITE_INDEXING=on` in Netlify (all scopes), redeploy; `robots.txt` ends with the `Sitemap:` line, pages send no `X-Robots-Tag`, and `/projects` reloaded a minute later still has no `noindex`.
+   - 3. Search Console: add the site and submit the sitemap.
+   - 4. and 5. Paid options (always-on API, backups): the user's choice, not needed to launch.
+
+### Leftovers (handover section 7)
+
+| # | Item | Status | Who |
+| --- | --- | --- | --- |
+| 1 | `GITHUB_API_TOKEN` on Render | Open. Without it the dashboard's GitHub numbers share GitHub's 60 requests an hour | User: a GitHub token with no scopes, in Render's Environment |
+| 2 | Admin password reset | Not built; the proposal is in the handover (finding 29). Recovery today: a new bcrypt hash in Render's `ADMIN_PASSWORD_HASH` | User decision: build it or not. Not needed to launch |
+| 3 | No published projects | The site works without them: the work page shows the live products and hides the case-study section; case studies were checked with fixtures | User: publish in the admin when ready |
+| 4 | Privacy and terms | Drafts live; refunds, governing law and the privacy contact are open | User, before live payments (checklist step 4) |
+| 5 | Netlify badge | Now a launch blocker (above) | User, checklist step 1 |
+| 6 | Knowledge-base wording | Optional re-seed (`npm run seed:kb` from `server/`, `docs/deploy.md` step 7.2) | User |
+| 7 | Gemini model order | Provisional order kept (Flash-Lite first) | User, optional: a Gemini key through the session's secure form |
+| 8 | Fallback model health warning | Watch; did not recur | Nobody unless it recurs |
+| 9 | QA suite `e2e/qa/saas.qa.ts` assumes sign-up signs in | Still open; the suite is not part of CI and needs a database | Claude, when the QA suite next runs |
+| 10 | Launch | The checklist above | User |
+| 11 | `cross-spawn` alerts | Fixed on this branch (7.1.2 in both lockfiles); the alerts close when it merges | Done |
+
+**From Phase 5:** the footer's Email link appears once `NEXT_PUBLIC_CONTACT_EMAIL` is set in Netlify (optional); an unknown project's 404 page needs JavaScript to show its content (Next.js behaviour, revisit on a later release); the CSP allows inline scripts (older than Phase 5, for after launch); the JavaScript budget is not met on `/saas`, the sign-in screens and the dashboard (the framework's own share), and mobile Lighthouse 95+ is not met on every run for the home page and `/projects` (re-measured on the host in step 3).
