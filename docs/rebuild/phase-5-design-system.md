@@ -4,7 +4,7 @@
 - **Brief:** the user's redesign request of 2026-12-02 with an attached reference screenshot: follow the reference closely (obsidian and deep teal, aqua accents, warm architectural ivory, subtle glass, atmospheric light, sculptural 3D architecture, oversized elegant sans headlines), with the AI assistant as the site's main action.
 - **Replaces:** the first version of this file (step 1: light and dark themes, Overpass, flat surfaces and an orange line colour). That identity was shipped only on this branch, never on `main`.
 - **Source of truth in code:** `client/src/app/globals.css` (tokens, utilities, section grounds; the component styles that only the dashboard and the project pages use are in `components/saas/dashboard.css` and `components/work/work.css`, imported where those render), `client/src/components/ui/button-styles.ts` (buttons), `client/src/app/layout.tsx` (font, viewport).
-- `client/DESIGN-SYSTEM.md` still describes the previous identity in most sections; it is rewritten at the end of Phase 5. Where the two disagree, this file wins.
+- **Maintained reference:** `client/DESIGN-SYSTEM.md`, rewritten for this identity in step 8.8.4. This file is the Phase 5 record (with the full contrast table); where the two disagree, `client/DESIGN-SYSTEM.md` wins.
 
 ## 1. Colour roles
 
