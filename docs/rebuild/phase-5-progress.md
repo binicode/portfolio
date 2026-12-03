@@ -451,3 +451,50 @@ SEO is only `is-crawlable`: the admin is `noindex` by design.
 - JavaScript is over the 141 KB budget here too, for the reason recorded in step 9: about 135 KB is the framework on every route.
 - The stylesheet is 15.1 KB (budget 14): it holds every page's styles, and still the legacy aliases and section themes that the last steps remove with their consumers (the public layout's `theme-sand`, the chat's `bg-signal`).
 - Deleting an inquiry or a project still asks through the browser's own confirmation dialog, as before. It works and is keyboard-accessible; it is not styled.
+
+## Step 11: privacy, terms and not-found
+
+**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/privacy`, `/terms` and the not-found page, with the error screens that share its layout, in the approved identity. The wording of the privacy and terms pages is unchanged.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Legal header (`LegalPage`) | The title on the lit ground under the header, as on the case study: light h1, "Last updated" in plain small text (it was a label in the legacy dim colour), the intro in ivory at 85% |
+| Legal sections (`LegalSection`) | Each section is a row, its heading (20px, semibold) on the left from 1024px and the text on the right in the reading measure, the two columns of the engineering list on `/saas`; rows divided by hairlines; text in ivory at 80%, list markers in aqua. The pages pass each section's title to `LegalSection` instead of writing `<section><h2>`. Each section is a named region with an id from its heading, so a part of the page can be linked to (`/privacy#cookies-and-local-storage`); the heading lands clear of the sticky header |
+| Not-found and error screens (`StatusMessage`) | The status code is the page's eyebrow ("404" with its rule); the h1 is light and balanced; the text in ivory at 80%. The admin and dashboard error screens share it |
+| Root error page (`global-error.tsx`) | Light h1, and its button a pill in aqua with the hover step, like `Button` (it stands alone, without the root layout) |
+| Legacy styles | The public layout no longer sets `theme-sand`; the `theme-deep`, `theme-patina`, `theme-ember` and `theme-sand` rules and the `dim` colour alias are removed (no consumers left). `theme-ink` stays for the assistant panel (step 12) |
+| Tests | New `e2e/legal.spec.ts`: the privacy and terms sections in order, a section's text, the deep link landing below the header, the terms page's link to privacy, and the not-found page's two ways out. The existing checks stay (`pages.spec.ts` h1s, the 404 status in `journeys.spec.ts`, axe on all three) |
+
+### Verification
+
+Local production build against the mock API, 2026-12-03, Chromium from Playwright 1.64.1.
+
+| Check | Result |
+| --- | --- |
+| Lint, `tsc --noEmit` | Clean |
+| Unit tests | 44 of 44 pass |
+| e2e, full suite, desktop and Pixel 7 | First run: 166 passed, 4 failed, 14 skipped; the 4 were the new legal tests, which counted the footer's contact h2 with the page's own. Scoped to the article, `legal.spec.ts` passes 6 of 6 |
+| axe (in the suite) | No serious or critical violations on `/privacy`, `/terms` and the not-found page |
+| Horizontal overflow at 320, 375, 768, 1024, 1440px | None on the three pages. The only console message on the not-found page is its own 404 response, which is intended |
+| Screenshots reviewed | Fixed after review: a second hairline under the last section, above the footer's border (the dividers now sit between sections only) |
+| Keyboard | Unchanged from the shared header and footer; the only links in the text are "message me on LinkedIn" and "privacy page", each with the 2px ring |
+
+**Lighthouse 13.6.0**, local HTTP/1.1, indicative only:
+
+| Page, form factor | Performance | FCP | LCP | TBT | CLS | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/privacy`, mobile (simulated throttling) | 100 | 0.9 s | 0.9 s | 80 ms | 0 | 100 | 100 | 66 |
+| `/terms`, mobile | 99 | 0.9 s | 0.9 s | 110 ms | 0 | 100 | 100 | 66 |
+| `/privacy`, desktop | 100 | 0.2 s | 0.2 s | 30 ms | 0 | 100 | 100 | 66 |
+| `/terms`, desktop | 100 | 0.2 s | 0.2 s | 10 ms | 0 | 100 | 100 | 66 |
+
+SEO is only `is-crawlable`, the pre-launch `noindex`. Lighthouse does not score the not-found page: it stops at the 404 status (`ERRORED_DOCUMENT_REQUEST`), which is the status the page should return.
+
+**Bytes** (gzip): `/privacy` HTML 9.2 KB, JavaScript 143.7 KB (the public pages' shared code, as on home), CSS 15.0 KB (15.1 before the legacy rules went), fonts 23.9 KB. The not-found page: HTML 6.8 KB, JavaScript 143.7 KB.
+
+### Open points
+
+- The public pages' JavaScript (143.7 KB) is 2.7 KB over the 141 KB budget, as recorded since step 2 (next/image's client component through the footer image).
+- CSS is 15.0 KB against the 14 KB budget; the remaining legacy aliases (`signal`, `accent`, `card`, `muted`, `theme-ink`) belong to the assistant panel, which is step 12.
