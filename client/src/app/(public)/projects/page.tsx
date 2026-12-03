@@ -27,7 +27,7 @@ export default async function ProjectsPage() {
     <>
       <section
         aria-labelledby="work-page-title"
-        className="ground-hero -mt-[var(--header-h)] border-b border-border pt-[var(--header-h)]"
+        className="ground-hero under-header border-b border-border"
       >
         <div className="container-page pb-14 pt-14 md:pb-20 md:pt-20">
           <h1 id="work-page-title" className="text-h1 font-light">
@@ -66,7 +66,7 @@ export default async function ProjectsPage() {
             </h2>
             <div className="mt-10 lg:mt-14">
               {projects.length > 0 ? (
-                <ProjectShowcase projects={projects} headingLevel="h3" />
+                <ProjectShowcase projects={projects} />
               ) : (
                 <p className="max-w-[40rem] text-foreground/80">Case studies didn’t load. Please try again in a minute.</p>
               )}

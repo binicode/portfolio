@@ -9,11 +9,10 @@ interface TrendColumnsProps {
   emphasis: number;
   summary: string;
   unit: string;
-  /** Plot height utilities; the feature cards use a shorter plot. */
-  height?: string;
 }
 
-const DEFAULT_HEIGHT = 'h-48 sm:h-56';
+// The feature cards' plot height.
+const PLOT = 'relative h-32 sm:h-36';
 
 /**
  * The large column chart: one gray series with a single aqua column, 4px
@@ -21,8 +20,7 @@ const DEFAULT_HEIGHT = 'h-48 sm:h-56';
  * label under each column (the aqua column's label in aqua too). Each
  * column's full slot is its hover target; arrow keys reach the same readouts.
  */
-export default function TrendColumns({ points, emphasis, summary, unit, height = DEFAULT_HEIGHT }: TrendColumnsProps) {
-  const PLOT = `relative ${height}`;
+export default function TrendColumns({ points, emphasis, summary, unit }: TrendColumnsProps) {
   const n = points.length;
   const top = niceMax(Math.max(0, ...points.map((point) => point.value)));
   const label = `${summary}: ${points.map((point) => `${point.detail}, ${formatCount(point.value)} ${unit}`).join('; ')}.`;

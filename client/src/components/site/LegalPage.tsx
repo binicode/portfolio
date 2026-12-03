@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { slugify } from '@/lib/slug';
 
 /**
  * The reading layout shared by the privacy and terms pages: the title on the
@@ -9,7 +10,7 @@ import type { ReactNode } from 'react';
 export default function LegalPage({ title, updated, intro, children }: { title: string; updated: string; intro: ReactNode; children: ReactNode }) {
   return (
     <article>
-      <header className="ground-hero -mt-[var(--header-h)] border-b border-border pt-[var(--header-h)]">
+      <header className="ground-hero under-header border-b border-border">
         <div className="container-page pb-14 pt-12 md:pb-20 md:pt-16">
           <h1 className="text-h1 font-light">{title}</h1>
           <p className="mt-4 text-body-sm text-foreground/70">Last updated {updated}</p>
@@ -21,18 +22,14 @@ export default function LegalPage({ title, updated, intro, children }: { title: 
   );
 }
 
-// The section's id is its heading, so a part of the page can be linked to
-// (/privacy#section-cookies-and-local-storage). The prefix keeps it clear of
-// the page's own ids, such as the footer's #contact.
-const slug = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-
-/** One part of a legal page. Text in muted ivory at a relaxed measure; list markers in aqua. */
+/**
+ * One part of a legal page. Text in muted ivory at a relaxed measure; list
+ * markers in aqua. The section's id is its heading, so a part of the page can
+ * be linked to (/privacy#section-cookies-and-local-storage); the prefix keeps
+ * it clear of the page's own ids, such as the footer's #contact.
+ */
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
-  const id = `section-${slug(title)}`;
+  const id = `section-${slugify(title)}`;
   return (
     <section aria-labelledby={id} className="grid gap-4 border-t border-border py-10 first:border-t-0 lg:grid-cols-12 lg:gap-x-8 lg:py-14">
       <h2 id={id} className="text-h3 font-semibold lg:col-span-4">

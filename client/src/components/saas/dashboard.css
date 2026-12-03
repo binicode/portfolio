@@ -120,7 +120,8 @@
   /* Repository showcase: no borders, a quiet fill that lifts on hover. The
      feature is a step brighter with a verdigris hairline: marked by surface
      and edge, not a glow. */
-  .repo-tile {
+  .repo-tile,
+  .repo-feature {
     background-color: color-mix(in srgb, var(--subtle) 55%, transparent);
     transition: background-color 160ms var(--ease-out);
   }
@@ -128,21 +129,13 @@
   .repo-feature {
     background-color: color-mix(in srgb, var(--subtle) 80%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--path) 28%, transparent);
-    transition: background-color 160ms var(--ease-out);
   }
 
-  a.repo-tile:hover,
-  a.repo-tile:focus-visible {
+  a:is(.repo-tile, .repo-feature):is(:hover, :focus-visible) {
     background-color: var(--subtle);
   }
 
-  a.repo-feature:hover,
-  a.repo-feature:focus-visible {
-    background-color: var(--subtle);
-  }
-
-  a.repo-tile:focus-visible,
-  a.repo-feature:focus-visible {
+  a:is(.repo-tile, .repo-feature):focus-visible {
     outline-offset: 2px;
   }
 }

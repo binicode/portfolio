@@ -7,17 +7,15 @@ import StackMap from './StackMap';
 // The cards' styles (StackMap imports the same file for the maps).
 import './work.css';
 
-type HeadingLevel = 'h2' | 'h3';
-
 /**
  * The project title is the card's one primary link, stretched over the whole
  * card (::after); the external links sit above it (z-10) so they stay
  * separately clickable and focusable.
  */
-function TitleLink({ project, as: Heading, className }: { project: Project; as: HeadingLevel; className: string }) {
+function TitleLink({ project, className }: { project: Project; className: string }) {
   return (
     <ViewTransition name={`project-title-${project.slug}`}>
-      <Heading className={`w-fit ${className}`}>
+      <h3 className={`w-fit ${className}`}>
         <Link
           href={`/projects/${project.slug}`}
           // The ring is drawn inside the card: the card clips anything outside its edge.
@@ -25,7 +23,7 @@ function TitleLink({ project, as: Heading, className }: { project: Project; as: 
         >
           {project.title}
         </Link>
-      </Heading>
+      </h3>
     </ViewTransition>
   );
 }
@@ -68,7 +66,7 @@ function CaseStudyCue() {
   );
 }
 
-function Featured({ project, heading, index }: { project: Project; heading: HeadingLevel; index: number }) {
+function Featured({ project, index }: { project: Project; index: number }) {
   return (
     <article className="work-card glass group relative overflow-hidden rounded-panel p-5 sm:p-8 lg:p-10">
       <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -78,7 +76,7 @@ function Featured({ project, heading, index }: { project: Project; heading: Head
               <span className="text-primary">{String(index).padStart(2, '0')}</span> / {projectYear(project)}
             </span>
           </p>
-          <TitleLink project={project} as={heading} className="mt-5 text-title font-light" />
+          <TitleLink project={project} className="mt-5 text-title font-light" />
         </div>
         <div className="lg:col-span-5">
           <p className="max-w-[34rem] text-foreground/80">{project.summary}</p>
@@ -96,7 +94,7 @@ function Featured({ project, heading, index }: { project: Project; heading: Head
   );
 }
 
-function Compact({ project, heading, index }: { project: Project; heading: HeadingLevel; index: number }) {
+function Compact({ project, index }: { project: Project; index: number }) {
   return (
     <article className="work-card glass group relative flex h-full flex-col overflow-hidden rounded-panel p-5 sm:p-6">
       <ViewTransition name={`project-plate-${project.slug}`}>
@@ -108,7 +106,7 @@ function Compact({ project, heading, index }: { project: Project; heading: Headi
           <span className="text-primary">{String(index).padStart(2, '0')}</span> / {projectYear(project)}
         </span>
       </p>
-      <TitleLink project={project} as={heading} className="mt-3 text-h3 font-semibold" />
+      <TitleLink project={project} className="mt-3 text-h3 font-semibold" />
       <p className="mt-2 line-clamp-3 text-body-sm text-muted-foreground">{project.summary}</p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 pt-4">
         <CaseStudyCue />
@@ -128,7 +126,7 @@ function Compact({ project, heading, index }: { project: Project; heading: Headi
  * names with the case study, so both carry across the navigation.
  * `projects` must be in the site-wide newest-first order.
  */
-export default function ProjectShowcase({ projects, headingLevel = 'h3' }: { projects: Project[]; headingLevel?: HeadingLevel }) {
+export default function ProjectShowcase({ projects }: { projects: Project[] }) {
   if (projects.length === 0) return null;
 
   if (projects.length <= 2) {
@@ -136,7 +134,7 @@ export default function ProjectShowcase({ projects, headingLevel = 'h3' }: { pro
       <ol className="grid gap-4 lg:gap-5">
         {projects.map((project, index) => (
           <li key={project._id}>
-            <Featured project={project} heading={headingLevel} index={index + 1} />
+            <Featured project={project} index={index + 1} />
           </li>
         ))}
       </ol>
@@ -152,14 +150,14 @@ export default function ProjectShowcase({ projects, headingLevel = 'h3' }: { pro
   return (
     <ol className={`grid gap-4 md:grid-cols-2 lg:gap-5 ${threeUp ? 'lg:grid-cols-3' : ''}`}>
       <li className={threeUp ? 'md:col-span-2 lg:col-span-3' : 'md:col-span-2'}>
-        <Featured project={featured} heading={headingLevel} index={1} />
+        <Featured project={featured} index={1} />
       </li>
       {rest.map((project, index) => (
         <li
           key={project._id}
           className={lastSpans && index === rest.length - 1 ? (threeUp ? 'md:col-span-2 lg:col-span-1' : 'md:col-span-2') : ''}
         >
-          <Compact project={project} heading={headingLevel} index={index + 2} />
+          <Compact project={project} index={index + 2} />
         </li>
       ))}
     </ol>

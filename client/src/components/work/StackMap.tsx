@@ -1,4 +1,4 @@
-import TechLogo from '@/components/home/tech-stack/TechLogo';
+import TechLogo from '@/components/work/TechLogo';
 import { stackLayers, type LayerSlug, type StackItem } from '@/lib/stack-layers';
 // The maps' styles; loaded only on the pages that show a map.
 import './work.css';

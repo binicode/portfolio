@@ -41,7 +41,7 @@ export default function SaasPage() {
     <>
       <section
         aria-labelledby="saas-title"
-        className="ground-hero -mt-[var(--header-h)] overflow-hidden border-b border-border pt-[var(--header-h)]"
+        className="ground-hero under-header overflow-hidden border-b border-border"
       >
         <div className="container-page pb-section pt-12 md:pt-16">
           {/* The product's name stays part of the h1, as the eyebrow. */}

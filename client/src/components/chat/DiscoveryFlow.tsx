@@ -745,7 +745,7 @@ function QuestionCard({ question, answers, draft, otherDraft, onToggle, onPick, 
               }
             }}
             placeholder="Describe it in a few words"
-            className={fieldControlClasses.replace('mt-2 ', '')}
+            className={fieldControlClasses}
           />
         </div>
       )}
@@ -814,7 +814,7 @@ function Field({ id, label, error, ref, ...input }: FieldProps) {
         type="text"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={fieldControlClasses}
+        className={`mt-2 ${fieldControlClasses}`}
         {...input}
       />
       {error && (

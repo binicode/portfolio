@@ -5,10 +5,9 @@ import type { ReactNode } from 'react';
  * "Sample data" marker and the dashboard's (decorative) navigation, then the
  * page greeting. Shared by the demo on /saas and the locked dashboard.
  */
-export default function PreviewWindow({ inert = false, children }: { inert?: boolean; children: ReactNode }) {
+export default function PreviewWindow({ children }: { children: ReactNode }) {
   return (
     <div
-      inert={inert}
       className="overflow-hidden rounded-panel border border-[color-mix(in_srgb,var(--primary)_14%,var(--border))] bg-background shadow-pop"
     >
       {/* An app window: a title bar with the "Sample data" marker and

@@ -10,7 +10,7 @@ import { buttonClasses } from '@/components/ui/button-styles';
  * product, then what it does, what it runs on and the way in. The first
  * screenshot is the work page's largest image, so it loads first.
  */
-export default function LiveSystemsList({ headingLevel: Heading = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
+export default function LiveSystemsList() {
   return (
     <ol className="grid gap-5 lg:gap-6">
       {LIVE_SYSTEMS.map((system, i) => (
@@ -28,12 +28,12 @@ export default function LiveSystemsList({ headingLevel: Heading = 'h3' }: { head
           </div>
 
           <div className="flex flex-col p-5 sm:p-8 lg:col-span-5 lg:p-10">
-            <Heading className="text-h3 font-semibold">
+            <h3 className="text-h3 font-semibold">
               <span aria-hidden="true" className="text-primary">
-                0{i + 1}.{' '}
+                {String(i + 1).padStart(2, '0')}.{' '}
               </span>
               {system.name}
-            </Heading>
+            </h3>
             <p className="mt-4 max-w-lg text-foreground/80">{system.detail}</p>
 
             <dl className="mt-6 text-body-sm">

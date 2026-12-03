@@ -92,7 +92,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     <article>
       <JsonLdScript data={jsonLd} />
 
-      <header className="ground-hero -mt-[var(--header-h)] border-b border-border pt-[var(--header-h)]">
+      <header className="ground-hero under-header border-b border-border">
         <div className="container-page pb-14 pt-8 md:pb-20 md:pt-12">
           <Link
             href="/projects"

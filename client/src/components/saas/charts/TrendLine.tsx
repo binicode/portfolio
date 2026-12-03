@@ -16,11 +16,10 @@ interface TrendLineProps {
   /** Accessible name prefix, e.g. "Hacker News mentions per week, oldest first". */
   summary: string;
   unit: string;
-  /** Plot height utilities; the feature cards use a shorter plot. */
-  height?: string;
 }
 
-const DEFAULT_HEIGHT = 'h-48 sm:h-56';
+// The feature cards' plot height.
+const PLOT = 'relative h-32 sm:h-36';
 
 /**
  * The large time-series chart: a 2px aqua line over a flat, faint area, a dot
@@ -28,8 +27,7 @@ const DEFAULT_HEIGHT = 'h-48 sm:h-56';
  * dates beneath. Server-rendered SVG and HTML; each point's hover target is
  * its full slot, and arrow keys reach the same readouts through the frame.
  */
-export default function TrendLine({ points, summary, unit, height = DEFAULT_HEIGHT }: TrendLineProps) {
-  const PLOT = `relative ${height}`;
+export default function TrendLine({ points, summary, unit }: TrendLineProps) {
   const n = points.length;
   const top = niceMax(Math.max(0, ...points.map((point) => point.value)));
   const x = (index: number) => (n === 1 ? 50 : (index / (n - 1)) * 100);

@@ -113,7 +113,7 @@ test.describe('general chat', () => {
     await page.goto('/');
     const dialog = await openAssistant(page);
     await dialog.getByRole('button', { name: 'What have you shipped?' }).click();
-    const bubble = dialog.getByRole('log').locator('div.rounded-2xl').last();
+    const bubble = dialog.getByRole('log').locator('.whitespace-pre-wrap').last();
     await expect(bubble).not.toHaveText('Thinking…');
     diag.note('rateLimitMessageShown', await bubble.innerText());
     await media.shot('errors', 'chat-rate-limited-429', { locator: dialog });

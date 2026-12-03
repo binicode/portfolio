@@ -22,7 +22,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={textareaId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={`${fieldControlClasses} leading-relaxed ${className}`}
+          className={`mt-2 ${fieldControlClasses} leading-relaxed ${className}`}
           {...props}
         />
         {error && (

@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="ground-hero relative -mt-[var(--header-h)] flex flex-col overflow-hidden pt-[var(--header-h)] md:block"
+      className="ground-hero relative under-header flex flex-col overflow-hidden md:block"
     >
       <div
         aria-hidden="true"
