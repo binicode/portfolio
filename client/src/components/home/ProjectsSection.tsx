@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import StaticImage from '@/components/ui/StaticImage';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
@@ -36,7 +36,7 @@ export default function ProjectsSection() {
               className="glass group relative flex flex-col overflow-hidden rounded-panel transition-[border-color] duration-200 hover:border-primary/40"
             >
               <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-subtle">
-                <Image
+                <StaticImage
                   src={project.image}
                   alt={project.alt}
                   fill

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import StaticImage from '@/components/ui/StaticImage';
 import { ArrowRight } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
 import building from '@/assets/visuals/about-building.webp';
@@ -37,7 +37,7 @@ export default function AboutSection() {
         </div>
 
         <div className="relative aspect-[16/9] overflow-hidden rounded-panel border border-foreground/10 md:col-span-6 md:-mr-[var(--gutter)] lg:col-span-7 md:aspect-[2/1] md:rounded-r-none md:border-r-0">
-          <Image
+          <StaticImage
             src={building}
             alt=""
             fill

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import StaticImage from '@/components/ui/StaticImage';
 import Link from 'next/link';
 import { ArrowRight, MessageSquareText } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
@@ -24,12 +24,13 @@ export default function Hero() {
         aria-hidden="true"
         className="fade-left pointer-events-none relative order-last h-[22rem] sm:h-[28rem] md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[66%]"
       >
-        <Image
+        <StaticImage
           src={sculpture}
           alt=""
           fill
           sizes="(min-width: 768px) 66vw, 100vw"
-          preload
+          loading="eager"
+          fetchPriority="high"
           className="fade-bottom object-cover object-[35%_center]"
         />
       </div>

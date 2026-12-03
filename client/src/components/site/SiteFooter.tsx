@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import StaticImage from '@/components/ui/StaticImage';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
@@ -24,7 +24,7 @@ export default function SiteFooter() {
     <footer>
       <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-border bg-background">
         <div aria-hidden="true" className="fade-left pointer-events-none absolute inset-y-0 right-0 w-full md:w-[70%]">
-          <Image src={roof} alt="" fill sizes="(min-width: 768px) 70vw, 100vw" className="object-cover object-[75%_center] opacity-75 saturate-[0.85]" />
+          <StaticImage src={roof} alt="" fill sizes="(min-width: 768px) 70vw, 100vw" className="object-cover object-[75%_center] opacity-75 saturate-[0.85]" />
         </div>
         {/* Keeps the words legible where the image runs under them on phones. */}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/10 md:via-background/40 md:to-transparent" />

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import StaticImage from '@/components/ui/StaticImage';
 import Link from 'next/link';
 import { ArrowRight, MessageSquareText } from 'lucide-react';
 import { LIVE_SYSTEMS } from '@/lib/systems';
@@ -16,12 +16,13 @@ export default function LiveSystemsList({ headingLevel: Heading = 'h3' }: { head
       {LIVE_SYSTEMS.map((system, i) => (
         <li key={system.name} className="glass grid grid-cols-1 overflow-hidden rounded-panel lg:grid-cols-12">
           <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-subtle lg:col-span-7 lg:aspect-auto lg:min-h-[22rem] lg:border-b-0 lg:border-r">
-            <Image
+            <StaticImage
               src={system.image}
               alt={system.alt}
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
-              preload={i === 0}
+              loading={i === 0 ? 'eager' : undefined}
+              fetchPriority={i === 0 ? 'high' : undefined}
               className="object-cover object-left-top"
             />
           </div>

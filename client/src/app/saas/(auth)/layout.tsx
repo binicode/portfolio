@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import StaticImage from '@/components/ui/StaticImage';
 import AuthShell from '@/components/site/AuthShell';
 import dashboardShot from '@/assets/visuals/project-dashboard.webp';
 
@@ -41,7 +41,7 @@ export default function SaasAuthLayout({ children }: { children: ReactNode }) {
             </ul>
           </div>
           <div className="fade-bottom relative ml-12 mt-auto aspect-[16/10] overflow-hidden rounded-tl-panel border-l border-t border-border xl:ml-16">
-            <Image
+            <StaticImage
               src={dashboardShot}
               alt=""
               fill

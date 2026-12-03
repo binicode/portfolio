@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import StaticImage from '@/components/ui/StaticImage';
 import { BrainCircuit, Cloud, CodeXml, Database, type LucideIcon } from 'lucide-react';
 import OpenChatButton from '@/components/chat/OpenChatButton';
 import sculpture from '@/assets/visuals/hero-sculpture.webp';
@@ -19,7 +19,7 @@ export default function CapabilitiesSection() {
     <section aria-labelledby="capabilities-title" className="ground-teal relative overflow-hidden border-y border-border">
       {/* A fragment of the hero's sculpture, curling in at the left edge. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden w-[22%] lg:block">
-        <Image
+        <StaticImage
           src={sculpture}
           alt=""
           fill
