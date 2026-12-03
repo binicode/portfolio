@@ -359,7 +359,7 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
 
   return (
     <>
-      <div ref={scrollRef} tabIndex={-1} className="relative flex-1 overflow-y-auto overscroll-contain px-5 py-5 outline-none">
+      <div ref={scrollRef} tabIndex={-1} className="relative flex-1 scroll-py-3 overflow-y-auto overscroll-contain px-5 py-5 outline-none">
         <div role="log" aria-live="polite" aria-busy={streaming?.kind === 'insight'} className="space-y-4">
           <Said>
             {PLANNER_NOTE} Tap any answer to change it.

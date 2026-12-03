@@ -7,9 +7,10 @@ import { LIVE_SYSTEMS } from '@/lib/systems';
 import SectionEyebrow from './SectionEyebrow';
 
 // The title's link or button covers the whole card (::after), so the card
-// is one target with the title as its name.
+// is one target with the title as its name. Its focus ring is drawn inside
+// the card's edge: the card clips anything outside it.
 const TARGET =
-  'text-left after:absolute after:inset-0 after:rounded-panel after:content-[""] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring';
+  'text-left after:absolute after:inset-0 after:rounded-panel after:content-[""] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ring';
 
 /** 02, Selected projects: the two live products, then the full list. */
 export default function ProjectsSection() {

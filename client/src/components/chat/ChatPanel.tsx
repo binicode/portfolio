@@ -239,7 +239,7 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
         role="log"
         aria-live="polite"
         aria-busy={isStreaming}
-        className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5"
+        className="flex-1 scroll-py-3 space-y-5 overflow-y-auto overscroll-contain px-5 py-5"
       >
         {messages.length === 0 && (
           <div>

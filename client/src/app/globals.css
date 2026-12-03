@@ -149,9 +149,12 @@
     @apply border-border;
   }
 
+  /* Scrolling to a focused element or an anchor leaves it clear of the
+     sticky header, and its focus ring (5px out) clear of the bottom edge. */
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-bottom: 1rem;
   }
 
   body {
