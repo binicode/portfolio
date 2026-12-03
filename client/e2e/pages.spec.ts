@@ -73,3 +73,18 @@ for (const path of ['/', '/projects', '/projects/fixture-storefront', '/saas', '
     expect(await twitter('image')).toMatch(/\/opengraph-image$/);
   });
 }
+
+test('the site icons: the monogram as SVG, the .ico fallback and the Apple touch icon', async ({ page, request }) => {
+  await page.goto('/');
+  const icons = [
+    { selector: 'link[rel="icon"][type="image/svg+xml"]', type: 'image/svg+xml' },
+    { selector: 'link[rel="icon"][href*="favicon.ico"]', type: 'image/x-icon' },
+    { selector: 'link[rel="apple-touch-icon"]', type: 'image/png' },
+  ];
+  for (const { selector, type } of icons) {
+    const href = await page.locator(selector).getAttribute('href');
+    const response = await request.get(href!);
+    expect(response.status(), selector).toBe(200);
+    expect(response.headers()['content-type'], selector).toBe(type);
+  }
+});

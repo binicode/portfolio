@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The monogram from components/site/LogoMark.tsx, ivory on the obsidian ground so it reads on light and dark tabs. favicon.ico and apple-icon.png are rendered from this file. -->
+  <rect width="32" height="32" rx="7" fill="#050b0c"/>
+  <path transform="translate(3.46 2.8) scale(1.1)" fill="#f1eee6" fill-rule="evenodd" d="M3 2h10.2l4.6 4.4-3.4 4.3 4.6 5.1L13.8 22H9.2L3 15.6zM8 6.2v3.9h4.3l1.5-1.9-2-2zm0 7.6v4h5l1.7-2-1.8-2zM3 18.2 6.6 22H3z"/>
+</svg>
