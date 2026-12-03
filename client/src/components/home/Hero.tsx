@@ -44,7 +44,7 @@ export default function Hero() {
               digital products<span className="text-primary">.</span>
             </span>
           </h1>
-          <p className="mt-7 max-w-[32rem] text-lead text-foreground/80">
+          <p className="mt-7 max-w-lg text-lead text-foreground/80">
             I’m Biniyam Abera, a full-stack and AI engineer trained as a civil engineer. I build SaaS platforms,
             AI applications and the integrations between them.
           </p>

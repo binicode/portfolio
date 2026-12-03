@@ -25,8 +25,8 @@ export default async function DashboardPage() {
           {projects.map((project: Project) => (
             <li key={project._id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4 sm:px-7">
               <div className="min-w-0">
-                <p className="font-medium [overflow-wrap:anywhere]">{project.title}</p>
-                <p className="text-body-sm text-muted-foreground [overflow-wrap:anywhere]">/projects/{project.slug}</p>
+                <p className="font-medium wrap-anywhere">{project.title}</p>
+                <p className="text-body-sm text-muted-foreground wrap-anywhere">/projects/{project.slug}</p>
               </div>
               <div className="flex items-center gap-4">
                 <Badge variant={project.published ? 'success' : 'muted'}>

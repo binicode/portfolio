@@ -40,10 +40,10 @@ export default function AccountCard({
           {initials(account.name)}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 id="account-title" className="text-body-sm font-medium [overflow-wrap:anywhere]">
+          <h2 id="account-title" className="text-body-sm font-medium wrap-anywhere">
             {account.name}
           </h2>
-          <p className="text-xs text-muted-foreground [overflow-wrap:anywhere]">
+          <p className="text-xs text-muted-foreground wrap-anywhere">
             {account.email}
           </p>
         </div>

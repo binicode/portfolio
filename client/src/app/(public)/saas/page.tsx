@@ -54,7 +54,7 @@ export default function SaasPage() {
               <span className="block">One dashboard.</span>
             </span>
           </h1>
-          <p className="mt-6 max-w-[32rem] text-lead text-foreground/80">GitHub, YouTube and Hacker News, side by side.</p>
+          <p className="mt-6 max-w-lg text-lead text-foreground/80">GitHub, YouTube and Hacker News, side by side.</p>
           <div className="mt-9">
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/saas/signup" size="lg">

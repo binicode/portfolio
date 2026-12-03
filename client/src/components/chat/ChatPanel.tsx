@@ -208,7 +208,7 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
             aria-label="Close assistant"
             className="-mr-3 grid size-11 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-subtle hover:text-foreground"
           >
-            <X aria-hidden="true" className="size-[1.125rem]" strokeWidth={1.75} />
+            <X aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
           </button>
         </div>
         <div role="group" aria-label="Assistant mode" className="-mb-px flex gap-6">
@@ -351,7 +351,7 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
           aria-label="Send message"
           className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-[background-color,opacity] duration-150 hover:bg-primary-hover disabled:opacity-40"
         >
-          <ArrowUp aria-hidden="true" className="size-[1.125rem]" strokeWidth={2} />
+          <ArrowUp aria-hidden="true" className="size-4.5" strokeWidth={2} />
         </button>
       </form>
         </>

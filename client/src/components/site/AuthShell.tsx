@@ -34,7 +34,7 @@ export default function AuthShell({ children, backHref, backLabel, aside }: Auth
           >
             <ArrowLeft
               aria-hidden="true"
-              className="h-4 w-4 text-primary transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-x-0.5"
+              className="h-4 w-4 text-primary transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
               strokeWidth={1.75}
             />
             {backLabel}

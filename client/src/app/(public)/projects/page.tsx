@@ -33,7 +33,7 @@ export default async function ProjectsPage() {
           <h1 id="work-page-title" className="text-h1 font-light">
             Work
           </h1>
-          <p className="mt-5 max-w-[32rem] text-lead text-foreground/80">
+          <p className="mt-5 max-w-lg text-lead text-foreground/80">
             What I built, how, and why. The products below run on this site, so you can try them.
           </p>
           <OpenChatButton mode="chat" className="cta-pill cta-pill-ai mt-9">

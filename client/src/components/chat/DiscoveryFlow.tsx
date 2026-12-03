@@ -588,7 +588,7 @@ export default function DiscoveryFlow({ seed, onAsk }: DiscoveryFlowProps) {
         <div className="min-w-0 flex-1">
           <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-border">
             <div
-              className="h-full origin-left rounded-full bg-path transition-transform duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
+              className="h-full origin-left rounded-full bg-path transition-transform duration-200 ease-out motion-reduce:transition-none"
               style={{ transform: `scaleX(${pct})` }}
             />
           </div>

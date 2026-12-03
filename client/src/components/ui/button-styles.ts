@@ -14,7 +14,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 // text size it wraps and the button grows, so nothing is cut (WCAG 1.4.12).
 const BASE =
   'group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-center font-semibold ' +
-  'transition-[background-color,color,border-color] duration-150 ease-[var(--ease-out)] ' +
+  'transition-[background-color,color,border-color] duration-150 ease-out ' +
   'disabled:pointer-events-none disabled:opacity-45';
 
 const VARIANTS: Record<ButtonVariant, string> = {

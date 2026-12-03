@@ -7,7 +7,7 @@ import type { SaasMeResponse } from '@/types/saas';
 import DashboardNavLinks from './DashboardNavLinks';
 import LogoutButton from './LogoutButton';
 
-const ICON = 'size-[1.125rem]';
+const ICON = 'size-4.5';
 
 function GroupLabel({ id, children }: { id: string; children: ReactNode }) {
   return (
@@ -110,7 +110,7 @@ export default function DashboardSidebar({ session }: { session: SaasMeResponse 
           {initials(session.email)}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm [overflow-wrap:anywhere]">
+          <span className="block text-sm wrap-anywhere">
             {session.email}
           </span>
           <span className="block text-xs text-muted-foreground">{pro ? 'Pro · Active' : 'Free plan'}</span>

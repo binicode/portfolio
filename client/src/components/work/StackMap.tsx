@@ -23,7 +23,7 @@ function Chip({ tech, block = false }: { tech: StackItem; block?: boolean }) {
       ) : (
         <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-foreground/40" />
       )}
-      <span className="min-w-0 [overflow-wrap:anywhere]">{tech.name}</span>
+      <span className="min-w-0 wrap-anywhere">{tech.name}</span>
     </li>
   );
 }

@@ -13,7 +13,7 @@ interface AdminNavProps {
 }
 
 // On phones the links are text only, so the three fit on one row.
-const ICON = 'hidden size-[1.125rem] shrink-0 md:block';
+const ICON = 'hidden size-4.5 shrink-0 md:block';
 
 const LINKS = [
   {
@@ -85,7 +85,7 @@ export default function AdminNav({ email, unreadInquiries = 0 }: AdminNavProps) 
       </ul>
 
       <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3 md:mt-auto md:px-3 md:pt-5">
-        <p className="min-w-0 text-caption text-muted-foreground [overflow-wrap:anywhere]">
+        <p className="min-w-0 text-caption text-muted-foreground wrap-anywhere">
           {email}
         </p>
         <button
@@ -94,7 +94,7 @@ export default function AdminNav({ email, unreadInquiries = 0 }: AdminNavProps) 
           disabled={isLoggingOut}
           className="grid size-11 shrink-0 place-items-center rounded-control text-muted-foreground transition-colors duration-150 hover:bg-subtle hover:text-foreground disabled:opacity-45"
         >
-          <LogOut aria-hidden="true" className="size-[1.125rem]" strokeWidth={1.75} />
+          <LogOut aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
           <span className="sr-only">{isLoggingOut ? 'Logging out…' : 'Log out'}</span>
         </button>
       </div>

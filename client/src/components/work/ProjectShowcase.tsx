@@ -61,7 +61,7 @@ function CaseStudyCue() {
     <span aria-hidden="true" className="inline-flex min-h-11 items-center gap-2 text-body-sm font-semibold">
       Read the case study
       <ArrowRight
-        className="size-4 text-primary transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5"
+        className="size-4 text-primary transition-transform duration-200 ease-out group-hover:translate-x-0.5"
         strokeWidth={1.75}
       />
     </span>

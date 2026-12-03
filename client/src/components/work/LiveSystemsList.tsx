@@ -34,7 +34,7 @@ export default function LiveSystemsList({ headingLevel: Heading = 'h3' }: { head
               </span>
               {system.name}
             </Heading>
-            <p className="mt-4 max-w-[32rem] text-foreground/80">{system.detail}</p>
+            <p className="mt-4 max-w-lg text-foreground/80">{system.detail}</p>
 
             <dl className="mt-6 text-body-sm">
               <dt className="eyebrow text-muted-foreground">Runs on</dt>

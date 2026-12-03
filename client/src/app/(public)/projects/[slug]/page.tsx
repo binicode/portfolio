@@ -100,7 +100,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           >
             <ArrowLeft
               aria-hidden="true"
-              className="h-4 w-4 text-primary transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-x-0.5"
+              className="h-4 w-4 text-primary transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
               strokeWidth={1.75}
             />
             All work
@@ -190,7 +190,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </span>
               <ArrowRight
                 aria-hidden="true"
-                className="mb-2 h-7 w-7 shrink-0 text-primary transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-1"
+                className="mb-2 h-7 w-7 shrink-0 text-primary transition-transform duration-200 ease-out group-hover:translate-x-1"
                 strokeWidth={1.5}
               />
             </Link>

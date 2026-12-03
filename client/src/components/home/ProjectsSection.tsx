@@ -41,7 +41,7 @@ export default function ProjectsSection() {
                   alt={project.alt}
                   fill
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover object-left-top transition-transform duration-500 ease-[var(--ease-out)] motion-safe:group-hover:scale-[1.03]"
+                  className="object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
                 />
               </div>
               <div className="flex flex-1 flex-col p-5 sm:p-6">
