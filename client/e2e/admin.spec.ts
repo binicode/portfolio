@@ -65,6 +65,10 @@ test('inquiries: the count, the brief, and marking read and unread', async ({ pa
 
   await first.getByText('Brief and answers').click();
   await expect(first.getByText('A test enquiry from the end-to-end suite.')).toBeVisible();
+  // The sender heads the inquiry (h2 under the page's h1); the brief's headings sit under it.
+  await expect(first.getByRole('heading', { level: 2 })).toContainText('Fixture Visitor');
+  await expect(first.getByRole('heading', { level: 3 }).first()).toBeVisible();
+  await expect(first.getByRole('heading', { level: 4 })).toHaveCount(0);
 
   await first.getByRole('button', { name: 'Mark read' }).click();
   await expect(first.getByRole('button', { name: 'Mark unread' })).toBeVisible();

@@ -59,14 +59,15 @@ function InquiryRow({ inquiry }: { inquiry: Inquiry }) {
     <li className="px-5 py-5 sm:px-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-2 font-medium">
-            <span className="truncate">{inquiry.name}</span>
+          {/* The sender heads the inquiry, so the brief's headings sit under it (h3). */}
+          <h2 className="flex flex-wrap items-center gap-2 font-medium">
+            <span className="min-w-0 [overflow-wrap:anywhere]">{inquiry.name}</span>
             {isNew && (
               <Badge variant="signal" dot>
                 New
               </Badge>
             )}
-          </p>
+          </h2>
           <p className="mt-1 flex flex-wrap gap-x-3 text-body-sm text-muted-foreground">
             <ContactLink contact={inquiry.contact} />
             <time dateTime={inquiry.createdAt}>{dateFormat.format(new Date(inquiry.createdAt))} UTC</time>
@@ -86,7 +87,7 @@ function InquiryRow({ inquiry }: { inquiry: Inquiry }) {
           />
         </summary>
         <div className="mt-2 grid gap-6 md:grid-cols-2">
-          <BriefText text={inquiry.brief} />
+          <BriefText text={inquiry.brief} headingLevel="h3" />
           <dl className="mt-3 space-y-2 text-body-sm">
             {inquiry.transcript.map((entry, index) => (
               <div key={index}>
