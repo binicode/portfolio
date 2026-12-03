@@ -171,7 +171,9 @@ Render sets `PORT` itself.
 3. **Environment variables** (optional): `GITHUB_API_TOKEN`, a token with no
    scopes, for the home page's GitHub list. Leave `SITE_INDEXING` unset until
    launch: the site then stays out of search engines. At launch, set it for
-   the production context only.
+   the production context only, in all scopes (the default; on the Free plan
+   scopes can't be narrowed): `/projects` and the case studies regenerate on
+   the server and read it again.
 4. **Domain management:** add `new.biniyam.com` (until launch; see **Until
    launch** below). Netlify shows the `CNAME` to add in step 6 and issues the
    HTTPS certificate once DNS points at it. At launch, add `www.biniyam.com`
@@ -344,7 +346,9 @@ reports.
    portal settings.
 2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
    check that `robots.txt` ends with the `Sitemap:` line and that a page's
-   response has no `X-Robots-Tag` header.
+   response has no `X-Robots-Tag` header. A minute later, reload `/projects`
+   twice and check its HTML still has no `noindex` (it regenerates on the
+   server, which reads the setting again).
 3. **Search Console:** add the site.
 4. **Always-on API:** consider Render's paid Starter instance (a paid choice,
    yours to make) instead of the free instance kept awake.
