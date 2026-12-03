@@ -10,7 +10,7 @@ import { pageOpenGraph } from '@/lib/open-graph';
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'Products Biniyam Abera designed and built, running on this site: a subscription SaaS with Stripe billing and an AI assistant that answers with its sources, plus case studies.',
+    'Products Biniyam Abera designed and built, running on this site: a subscription SaaS with Stripe billing and an AI assistant that answers with its sources.',
   alternates: { canonical: '/projects' },
   openGraph: pageOpenGraph({ url: '/projects' }),
 };
