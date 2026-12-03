@@ -483,12 +483,25 @@ body:has(#hero-title) .home-index {
     background-color: var(--background);
     font-size: 0.75rem;
     line-height: 1.35;
+    /* Hidden tips take no pointer (visibility, switched after the fade). A
+       shown one does: it covers the chart's heading, so the pointer can
+       move onto it and it stays (WCAG 1.4.13); Escape hides it (ChartFrame). */
+    visibility: hidden;
     opacity: 0;
     transform: translateY(3px);
-    pointer-events: none;
     transition:
       opacity 120ms var(--ease-out),
-      transform 180ms var(--ease-out);
+      transform 180ms var(--ease-out),
+      visibility 0s linear 120ms;
+  }
+
+  /* Bridges the gap down to the slot, so the pointer stays on the point. */
+  .chart-tip::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: calc(0.5rem + 2px);
   }
 
   .chart-cross {
@@ -502,8 +515,17 @@ body:has(#hero-title) .home-index {
 
   .chart-slot:hover > .chart-tip,
   .chart-slot[data-active] > .chart-tip {
+    visibility: visible;
     opacity: 1;
     transform: none;
+    transition-delay: 0s;
+  }
+
+  /* Escape over the chart hides the hovered tip until the pointer moves to
+     another point; the keyboard's active point keeps its own. */
+  .chart-frame[data-tips-hidden] .chart-slot:not([data-active]) > .chart-tip {
+    visibility: hidden;
+    opacity: 0;
   }
 
   .chart-slot:hover > .chart-cross,
@@ -735,6 +757,7 @@ body:has(#hero-title) .home-index {
   .chart-tip {
     transform: none !important;
     transition-duration: 0ms;
+    transition-delay: 0ms;
   }
 }
 

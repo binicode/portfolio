@@ -24,7 +24,7 @@ export type ChartFrameComponent = (props: ChartFrameProps) => ReactNode;
  * arrow keys (Home/End to jump, Escape to leave): the active point gets
  * `data-active`, which shows the same readout as hovering, and its value is
  * announced. The plot itself stays server-rendered; this island only moves
- * an attribute and owns the live region.
+ * attributes and owns the live region.
  */
 export default function ChartFrame({ label, readouts, className = '', children }: ChartFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -35,6 +35,36 @@ export default function ChartFrame({ label, readouts, className = '', children }
       slot.toggleAttribute('data-active', index === active);
     });
   }, [active]);
+
+  // A hovered point's readout covers the chart's heading, so Escape hides it
+  // without moving the pointer (WCAG 1.4.13). It shows again on the next
+  // point, or when the pointer leaves the chart and comes back.
+  useEffect(() => {
+    const frame = ref.current;
+    if (!frame) return;
+    let hovered: Element | null = null;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape' && frame.matches(':hover')) frame.setAttribute('data-tips-hidden', '');
+    };
+    const onOver = (event: PointerEvent) => {
+      const slot = (event.target as Element).closest('[data-slot]');
+      if (slot === hovered) return;
+      hovered = slot;
+      frame.removeAttribute('data-tips-hidden');
+    };
+    const onLeave = () => {
+      hovered = null;
+      frame.removeAttribute('data-tips-hidden');
+    };
+    document.addEventListener('keydown', onKey);
+    frame.addEventListener('pointerover', onOver);
+    frame.addEventListener('pointerleave', onLeave);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      frame.removeEventListener('pointerover', onOver);
+      frame.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const last = readouts.length - 1;

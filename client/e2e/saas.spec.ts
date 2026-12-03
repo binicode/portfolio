@@ -56,6 +56,29 @@ test('the demo shows the dashboard on sample data, and its charts read out by ke
   await expect(chart.locator('[aria-live="polite"]')).not.toBeEmpty();
 });
 
+// WCAG 1.4.13: a hovered point's readout covers the chart's heading, so the
+// pointer can move onto it without it closing, and Escape closes it.
+test('a chart readout on hover stays under the pointer and closes with Escape', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'mouse hover');
+  await page.goto('/saas');
+  const slot = hero(page).locator('#demo [data-slot]').nth(2);
+  const tip = slot.locator('.chart-tip');
+  await slot.scrollIntoViewIfNeeded();
+  const box = (await slot.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 4);
+  await expect(tip).toBeVisible();
+
+  // Straight up onto the readout (it starts above its point), then across it.
+  const tipBox = (await tip.boundingBox())!;
+  const x = Math.max(tipBox.x + 4, Math.min(box.x + box.width / 2, tipBox.x + tipBox.width - 4));
+  await page.mouse.move(x, tipBox.y + tipBox.height / 2, { steps: 10 });
+  await page.mouse.move(tipBox.x + tipBox.width - 6, tipBox.y + tipBox.height / 2, { steps: 5 });
+  await expect(tip).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+});
+
 test('"Plan a similar product" opens the planner with a SaaS chosen', async ({ page, isMobile }) => {
   await page.goto('/saas');
   const plan = page.getByRole('button', { name: 'Plan a similar product' });
