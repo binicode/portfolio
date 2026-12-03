@@ -9,7 +9,7 @@ const ICON = 'size-3.5';
 // Status segments, most alive first: one hue for "Active", neutral steps for the rest.
 const STATUS_FILL: Record<RepoStatusKey, string> = {
   active: 'bg-success',
-  quiet: 'bg-chart-muted',
+  quiet: 'bg-input',
   dormant: 'bg-foreground/25',
   archived: 'bg-foreground/15',
   empty: 'bg-foreground/15',

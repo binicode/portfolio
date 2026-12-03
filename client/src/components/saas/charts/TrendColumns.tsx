@@ -37,7 +37,7 @@ export default function TrendColumns({ points, emphasis, summary, unit, Frame, h
         {points.map((point, index) => (
           <div key={point.key} data-slot className="chart-slot relative flex h-full flex-1 items-end justify-center px-1 sm:px-1.5">
             <span
-              className={`chart-bar block w-full max-w-11 rounded-t-[4px] ${index === emphasis ? 'bg-primary' : 'bg-chart-muted'}`}
+              className={`chart-bar block w-full max-w-11 rounded-t-[4px] ${index === emphasis ? 'bg-primary' : 'bg-input'}`}
               style={{ height: `${Math.max((point.value / top) * 100, point.value > 0 ? 1.5 : 0)}%` }}
             />
             {Frame && (

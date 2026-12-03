@@ -1,11 +1,10 @@
-export type ButtonVariant = 'accent' | 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 // Buttons (docs/rebuild/phase-5-design-system.md, Components): semibold, in
 // sentence case, pill-shaped. Aqua is the one action colour, so the label
 // always says what happens:
 //   primary   aqua fill: the main action of a view
-//   accent    the same aqua fill (the old name, kept until its consumers are rebuilt)
 //   secondary outline: the alternative next to it
 //   ghost     text only, for toolbars
 //   danger    outline in the error colour
@@ -17,7 +16,6 @@ const BASE =
   'disabled:pointer-events-none disabled:opacity-45';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  accent: 'bg-primary text-primary-foreground hover:bg-primary-hover',
   primary: 'bg-primary text-primary-foreground hover:bg-primary-hover',
   secondary: 'border border-primary/55 text-foreground hover:border-primary hover:bg-primary/[0.08]',
   ghost: 'text-foreground hover:bg-subtle',

@@ -64,7 +64,7 @@ export default function TrendLine({ points, summary, unit, Frame, height = DEFAU
         {points.map((point, index) => (
           <span
             key={point.key}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-card ${
+            className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-surface ${
               index === n - 1 ? 'size-2.5 bg-primary-hover' : 'size-2 bg-primary'
             }`}
             style={{ left: `${x(index)}%`, top: `${y(point.value)}%` }}
@@ -81,7 +81,7 @@ export default function TrendLine({ points, summary, unit, Frame, height = DEFAU
             >
               <span className="chart-cross absolute inset-y-0 left-1/2 w-px bg-foreground/30" />
               <span
-                className="chart-cross absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground ring-2 ring-card"
+                className="chart-cross absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground ring-2 ring-surface"
                 style={{ top: `${y(point.value)}%` }}
               />
               <span className={`chart-tip ${index >= n / 2 ? 'right-1/2' : 'left-1/2'}`}>

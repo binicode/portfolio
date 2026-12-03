@@ -5,8 +5,7 @@
  * teal, warm architectural ivory for text, one aqua accent for the action,
  * links, focus and the lit edges of the 3D visuals. The site is dark only.
  *
- * Components use only the role names in @theme inline. Names marked
- * "legacy" alias the roles until their last consumers are rebuilt.
+ * Components use only the role names in @theme inline.
  */
 
 @theme inline {
@@ -26,22 +25,6 @@
   --color-surface: var(--surface);
   --color-deep: var(--deep);
   --color-ivory: var(--ivory);
-
-  /* Legacy aliases. */
-  --color-card: var(--card);
-  --color-card-foreground: var(--foreground);
-  --color-raised: var(--raised);
-  --color-muted: var(--muted);
-  --color-chart-muted: var(--chart-muted);
-  --color-secondary: var(--muted);
-  --color-secondary-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-accent-bright: var(--accent-bright);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-signal: var(--signal);
-  --color-signal-bright: var(--signal-bright);
-  --color-signal-foreground: var(--signal-foreground);
-  --color-success-foreground: var(--signal-foreground);
 
   --shadow-card: var(--elevation-card);
   --shadow-pop: var(--elevation-pop);
@@ -159,26 +142,6 @@
   --elevation-card: none;
   /* The one shadow, for layers that open (menu, assistant). */
   --elevation-pop: 0 0 0 1px var(--border), 0 24px 60px -20px rgb(0 0 0 / 0.85);
-
-  /* Legacy aliases (see the header comment). */
-  --card: var(--surface);
-  --raised: var(--subtle);
-  --muted: var(--subtle);
-  --chart-muted: var(--input);
-  --accent: var(--primary);
-  --accent-bright: var(--primary-hover);
-  --accent-foreground: var(--primary-foreground);
-  --signal: var(--primary);
-  --signal-bright: var(--primary-hover);
-  --signal-foreground: var(--primary-foreground);
-}
-
-/* Legacy section theme. It used to turn a section teal; every section now
-   uses the page's roles, so it only paints the page colour. Its last
-   consumer is the assistant panel (step 12). */
-.theme-ink {
-  background-color: var(--background);
-  color: var(--foreground);
 }
 
 @layer base {
@@ -612,13 +575,13 @@ body:has(#hero-title) .home-index {
   }
 
   .stack-layer:last-child .stack-node {
-    background-color: var(--signal);
+    background-color: var(--path);
   }
 
   .stack-layer:not(:last-child)::after {
     content: "";
     position: absolute;
-    background-color: color-mix(in srgb, var(--signal) 38%, transparent);
+    background-color: color-mix(in srgb, var(--path) 38%, transparent);
     transition: background-color 250ms var(--ease-out);
   }
 
@@ -680,7 +643,7 @@ body:has(#hero-title) .home-index {
     display: none;
     flex: 1;
     height: 1px;
-    background-color: color-mix(in srgb, var(--signal) 38%, transparent);
+    background-color: color-mix(in srgb, var(--path) 38%, transparent);
     transition: background-color 250ms var(--ease-out);
   }
 
@@ -710,12 +673,12 @@ body:has(#hero-title) .home-index {
   .group:focus-within .stack-layer:not(:last-child)::after,
   .group:hover .stack-line,
   .group:focus-within .stack-line {
-    background-color: var(--signal);
+    background-color: var(--path);
   }
 
   .group:hover .stack-node,
   .group:focus-within .stack-node {
-    background-color: var(--signal);
+    background-color: var(--path);
   }
 
   .group:hover .stack-chip {
@@ -736,24 +699,24 @@ body:has(#hero-title) .home-index {
      feature is a step brighter with a verdigris hairline: marked by surface
      and edge, not a glow. */
   .repo-tile {
-    background-color: color-mix(in srgb, var(--muted) 55%, transparent);
+    background-color: color-mix(in srgb, var(--subtle) 55%, transparent);
     transition: background-color 160ms var(--ease-out);
   }
 
   .repo-feature {
-    background-color: color-mix(in srgb, var(--muted) 80%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 28%, transparent);
+    background-color: color-mix(in srgb, var(--subtle) 80%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--path) 28%, transparent);
     transition: background-color 160ms var(--ease-out);
   }
 
   a.repo-tile:hover,
   a.repo-tile:focus-visible {
-    background-color: var(--muted);
+    background-color: var(--subtle);
   }
 
   a.repo-feature:hover,
   a.repo-feature:focus-visible {
-    background-color: var(--muted);
+    background-color: var(--subtle);
   }
 
   a.repo-tile:focus-visible,

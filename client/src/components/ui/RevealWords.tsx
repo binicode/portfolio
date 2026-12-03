@@ -5,7 +5,7 @@
  * strength. Server-rendered; no JavaScript.
  *
  * `emphasis`: a phrase inside `text` that carries the promise; its words
- * reveal into the signal colour (an <em> with `emph`).
+ * reveal into aqua (an <em> with `emph`).
  */
 export default function RevealWords({ text, emphasis }: { text: string; emphasis?: string }) {
   const start = emphasis ? text.indexOf(emphasis) : -1;
