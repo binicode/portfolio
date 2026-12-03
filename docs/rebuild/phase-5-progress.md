@@ -552,4 +552,4 @@ The same as step 2's baseline (home mobile 95, LCP 2.9 s): the hero image under 
 - Sections 1 to 12 of handover 8.7 are done. Next is 8.8, closing Phase 5: the SEO, accessibility and performance passes, `security-review`, `code-review` and `simplify` over the phase, the rewrite of `client/DESIGN-SYSTEM.md` (still marked out of date) and the launch checklist.
 - CSS is 14.6 KB against the 14 KB budget, and the public pages' JavaScript 143.7 KB against 141 KB (recorded since step 2). Both are for the 8.8 performance pass.
 - `Card`, `RevealWords` and `DashboardPoster` have no importers (they ship nothing); with `FeatureTrends`' unused `splitAt="poster"`, they are for the `simplify` pass.
-- The panel keeps two behaviours from before, unchanged here as the brief asked: "Talk to my AI" in the header stays clickable behind the open panel, and on phones the on-screen keyboard covers the lower part of the panel while typing, as browsers do by default (the message box scrolls into view).
+- Not tested here: the panel with a real on-screen keyboard. Emulation has none, so how iOS and Android resize the view while typing needs a check on a phone (the Deploy Preview).
