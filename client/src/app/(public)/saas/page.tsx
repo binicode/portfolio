@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   { title: 'Sign up', body: 'Email and password.' },
-  { title: 'Subscribe', body: 'Stripe Checkout.' },
+  { title: 'Subscribe', body: 'Stripe Checkout, in test mode.' },
   { title: 'Connect', body: 'GitHub, YouTube, Hacker News.' },
   { title: 'Read', body: 'Your reach, side by side.' },
 ];
@@ -65,7 +65,7 @@ export default function SaasPage() {
               </ButtonLink>
             </div>
             <p className="mt-4 text-body-sm text-foreground/70">
-              Free to sign up. The subscription price shows at checkout.
+              Free to sign up. The subscription runs in Stripe&apos;s test mode: no real payment is taken.
             </p>
           </div>
 

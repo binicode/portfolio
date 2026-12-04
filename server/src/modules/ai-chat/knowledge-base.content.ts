@@ -84,8 +84,8 @@ I take freelance client projects and contract work, and I am open to full-time F
     sourceTitle: 'Creator Dashboard (SaaS)',
     sourceType: 'project',
     content: `CREATOR DASHBOARD: A WORKING SUBSCRIPTION SAAS (live on this site at /saas)
-A paid SaaS with Stripe billing that puts a creator's reach in one dashboard: GitHub stars and followers, YouTube subscribers and views, and Hacker News mentions, side by side.
-How it works: sign up with email and password, subscribe through Stripe Checkout, connect GitHub, YouTube and Hacker News, then read your numbers. Signing up is free; the dashboard needs a subscription, and the price shows at checkout.
+A SaaS with Stripe subscription billing that puts a creator's reach in one dashboard: GitHub stars and followers, YouTube subscribers and views, and Hacker News mentions, side by side.
+How it works: sign up with email and password, subscribe through Stripe Checkout, connect GitHub, YouTube and Hacker News, then read your numbers. Signing up is free and the dashboard needs a subscription, but checkout runs in Stripe's test mode, so no real payment is taken: subscribe with Stripe's test card 4242 4242 4242 4242, any future expiry date and any CVC.
 How it is built: Next.js, Express, MongoDB, Stripe and TypeScript.
 - Verified payments: every Stripe webhook is signature-checked.
 - Server-side access: the API checks the subscription on every request, not just the interface.

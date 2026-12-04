@@ -41,7 +41,8 @@ export default async function SaasDashboardPage({
           <div className="lg:col-span-8">
             <h1 className="text-h2 font-light">Unlock your dashboard</h1>
             <p className="mt-5 max-w-[36rem] text-lead text-foreground/80">
-              Subscribe to see your reach. The price shows at checkout.
+              Subscribe to see your reach. Checkout runs in Stripe&apos;s test mode, so no real payment is taken: use the
+              card 4242 4242 4242 4242 with any future date and any CVC.
             </p>
           </div>
           <div className="lg:col-span-4 lg:justify-self-end">

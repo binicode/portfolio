@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalPage, { LegalSection } from '@/components/site/LegalPage';
-import { contactHref, site } from '@/lib/site';
+import ContactLink from '@/components/site/ContactLink';
+import { site } from '@/lib/site';
 import { pageOpenGraph } from '@/lib/open-graph';
 
 export const metadata: Metadata = {
@@ -11,15 +12,20 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({ url: '/terms' }),
 };
 
+// No real payment is taken: Stripe stays in test mode (the owner's decision,
+// 2026-12-04; docs/deploy.md, "Launch"). Cancelling follows the billing
+// setup: the customer portal cancels at the end of the period, and deleting
+// an account deletes its Stripe customer, which cancels at once
+// (server stripe.service.ts).
 export default function TermsPage() {
   return (
     <LegalPage
       title="Terms"
-      updated="23 November 2026"
+      updated="4 December 2026"
       intro={
         <p>
-          These terms cover the Creator Dashboard, a subscription run by {site.name}. By creating an account you agree to
-          them.
+          These terms cover the Creator Dashboard, a working demonstration of a subscription product, run by {site.name} in
+          Addis Ababa, Ethiopia. By creating an account you agree to them.
         </p>
       }
     >
@@ -39,30 +45,53 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Subscription and payment">
+      <LegalSection title="The subscription">
         <p>
-          The price and billing period are shown at checkout, before you pay. Stripe takes the payment, and the
+          The subscription runs in Stripe&apos;s test mode: no real payment is taken, and a real card is declined. To
+          subscribe, use Stripe&apos;s test card 4242 4242 4242 4242 with any future expiry date and any CVC. The
           subscription renews each period until you cancel it.
         </p>
+      </LegalSection>
+
+      <LegalSection title="Cancelling">
         <p>
-          You can cancel at any time in Settings, under Manage billing. Deleting your account also cancels the
-          subscription, at once.
+          You can cancel at any time in Settings, under Manage billing: the subscription stops renewing, and you keep the
+          dashboard until the end of the current period. Deleting your account also cancels the subscription, at once.
+          Nothing is paid, so there is nothing to refund.
         </p>
       </LegalSection>
 
       <LegalSection title="Ending and changes">
         <p>
           You can delete your account at any time; the <Link href="/privacy" className="link text-foreground">privacy page</Link>{' '}
-          says what that removes. These terms may change; the date at the top shows when they last did.
+          says what that removes. I may suspend or close an account that breaks these terms, and I may change or close the
+          dashboard; if I close it, I&apos;ll email account holders first. These terms may change; the date at the top shows
+          when they last did.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Liability">
+        <p>
+          The dashboard is free and provided as it is. I work to keep it running and its numbers right, but I can&apos;t
+          promise it will always be available or free of errors, so don&apos;t rely on it alone for decisions that matter.
+        </p>
+        <p>
+          As far as the law allows, I&apos;m not liable for losses from using it. Nothing in these terms limits a liability
+          the law doesn&apos;t allow to be limited.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Governing law">
+        <p>
+          These terms are governed by the law of Ethiopia, and the courts of Addis Ababa decide disputes. If you are a
+          consumer, you also keep the protection of the mandatory law where you live, and you can bring a claim in your
+          local courts. Before going to court, write to me and we&apos;ll try to settle it.
         </p>
       </LegalSection>
 
       <LegalSection title="Questions">
         <p>
-          <a href={contactHref} target="_blank" rel="noopener noreferrer" className="link text-foreground">
-            Message me on LinkedIn
-          </a>
-          .
+          For anything about the dashboard or these terms, <ContactLink />.
         </p>
       </LegalSection>
     </LegalPage>
