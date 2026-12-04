@@ -7,6 +7,7 @@ import type { ChatMessage, RetrievedSource } from '@/types/chat';
 import type { AssistantMode } from './chat-events';
 import DiscoveryFlow from './DiscoveryFlow';
 import { PLANNER_NOTE } from '@/lib/site';
+import { PANEL_CLOSE, PANEL_ENTRANCE, PANEL_FRAME, trapFocus } from './panel-frame';
 
 interface DisplayMessage {
   role: 'user' | 'assistant';
@@ -23,6 +24,8 @@ interface ChatPanelProps {
   seed?: { build: string; nonce: number } | null;
   /** A question to place in the chat box; a new nonce places it again. */
   prompt?: { text: string; nonce: number } | null;
+  /** False when the loading shell already played the entrance in this opening. */
+  animate?: boolean;
 }
 
 const MODES: Array<{ id: AssistantMode; label: string }> = [
@@ -32,29 +35,6 @@ const MODES: Array<{ id: AssistantMode; label: string }> = [
 
 // Each suggestion maps to a knowledge-base source (server/src/modules/ai-chat/
 // knowledge-base.content.ts), so a first click always gets a grounded answer.
-// Each one is answered by the seeded knowledge base
-// (server/src/modules/ai-chat/knowledge-base.content.ts).
-const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-/** Wraps Tab and Shift+Tab at the panel's first and last focusable elements. */
-function trapFocus(e: { shiftKey: boolean; preventDefault: () => void }, panel: HTMLElement | null) {
-  if (!panel) return;
-  const focusables = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length > 0);
-  if (focusables.length === 0) return;
-  const first = focusables[0];
-  const last = focusables[focusables.length - 1];
-  const active = document.activeElement;
-  // Focus on a non-tabbable spot inside (the scrolling log) moves on naturally.
-  const outside = !panel.contains(active);
-  if (e.shiftKey && (active === first || outside)) {
-    e.preventDefault();
-    last.focus();
-  } else if (!e.shiftKey && (active === last || outside)) {
-    e.preventDefault();
-    first.focus();
-  }
-}
-
 const SUGGESTIONS = ['What have you shipped?', 'How do you handle payments?', 'What is your background?'];
 
 /**
@@ -62,7 +42,7 @@ const SUGGESTIONS = ['What have you shipped?', 'How do you handle payments?', 'W
  * in localStorage, history on first open, streamed answers with retrieved
  * sources) and project discovery (DiscoveryFlow).
  */
-export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, prompt }: ChatPanelProps) {
+export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, prompt, animate = true }: ChatPanelProps) {
   // The panel is only ever mounted in the browser, after the visitor opens
   // it, so reading localStorage during the first render is safe.
   const [sessionId] = useState(getOrCreateSessionId);
@@ -189,10 +169,7 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
         // close button leave, and focus returns to the opener (ChatLauncher).
         if (e.key === 'Tab') trapFocus(e, panelRef.current);
       }}
-      // Phones: from just under the header to 12px above Netlify's badge
-      // (--badge-h), so the brief and its form have room. From 640px: a 26rem
-      // panel at the bottom right, 24px in from the edge and above the badge.
-      className="fixed bottom-[calc(max(var(--badge-h),env(safe-area-inset-bottom))+0.75rem)] right-3 top-[calc(var(--header-h)+0.5rem)] z-40 flex w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-panel bg-surface text-foreground shadow-pop motion-safe:animate-fade-in sm:bottom-[calc(var(--badge-h)+1.5rem)] sm:right-6 sm:top-auto sm:h-[min(36rem,calc(100dvh-var(--header-h)-var(--badge-h)-2.5rem))] sm:w-[26rem]"
+      className={`${PANEL_FRAME} ${animate ? PANEL_ENTRANCE : ''}`}
     >
       {/* The title carries the header button's sparkle, so the panel reads as
           what that button opened; the modes are marked like the header's
@@ -207,7 +184,7 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
             type="button"
             onClick={onClose}
             aria-label="Close assistant"
-            className="-mr-3 grid size-11 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-subtle hover:text-foreground"
+            className={PANEL_CLOSE}
           >
             <X aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
           </button>

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { requestOpenChat, type AssistantMode } from './chat-events';
-import { loadPanel } from './load-panel';
+import { preloadPanel } from './load-panel';
 
 interface OpenChatButtonProps {
   id?: string;
@@ -26,8 +26,9 @@ export default function OpenChatButton({ id, className = '', mode, build, questi
       id={id}
       type="button"
       aria-haspopup="dialog"
-      onPointerEnter={loadPanel}
-      onFocus={loadPanel}
+      onPointerEnter={preloadPanel}
+      onPointerDown={preloadPanel}
+      onFocus={preloadPanel}
       onClick={() => requestOpenChat(mode, { build, question })}
       className={className}
     >
