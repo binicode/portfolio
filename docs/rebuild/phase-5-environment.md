@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-02
 - **Branch:** `rebuild/phase-5-redesign`, from `rebuild/phase-5-handover` at `636900f` (`main` at `9565978` plus the handover)
-- **Brief:** `PORTFOLIO-REDESIGN-HANDOVER.md`, step 8.1
+- **Brief:** `phase-5-handover.md`, step 8.1
 
 ## Toolchain and baseline
 

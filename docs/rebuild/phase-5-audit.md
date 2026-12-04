@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-02
 - **Branch:** `rebuild/phase-5-redesign`
-- **Brief:** `PORTFOLIO-REDESIGN-HANDOVER.md` step 8.5, with the user's instructions of 2026-12-02 (`phase-5-standards.md`, first section): Claude decides the direction; the user approves completed work.
+- **Brief:** `phase-5-handover.md` step 8.5, with the user's instructions of 2026-12-02 (`phase-5-standards.md`, first section): Claude decides the direction; the user approves completed work.
 - **Measured against:** `phase-5-standards.md` (bars) and `phase-5-research.md` (evidence). No code was changed for this audit.
 
 ## 1. Summary

@@ -503,7 +503,7 @@ browser).
 
 **Status:** work done 2026-12-03 on `rebuild/phase-5-handover`
 (continued from `rebuild/phase-5-redesign`), following
-`PORTFOLIO-REDESIGN-HANDOVER.md` section 8; not yet merged. The launch is
+`docs/rebuild/phase-5-handover.md` section 8; not yet merged. The launch is
 the user's decision: checklist and leftovers in
 `docs/rebuild/phase-5-progress.md`, "8.8.5". Records:
 `docs/rebuild/phase-5-*.md`; the maintained design reference is

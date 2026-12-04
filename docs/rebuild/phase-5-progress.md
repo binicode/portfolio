@@ -165,7 +165,7 @@ SEO is only `is-crawlable`: the deliberate pre-launch `noindex`. The hero image 
 ## Step 5: work index, `/projects` (2026-12-02)
 
 **Status:** built and verified locally on `rebuild/phase-5-handover`.
-**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the identity of the approved home redesign; the AI assistant stays the main action; no commerce project added.
+**Brief:** the next page in the order of `phase-5-handover.md` 8.7, in the identity of the approved home redesign; the AI assistant stays the main action; no commerce project added.
 
 ### What changed
 
@@ -213,7 +213,7 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The first product screens
 ## Step 6: case study, `/projects/[slug]` (2026-12-02)
 
 **Status:** built and verified locally on `rebuild/phase-5-handover`.
-**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the approved identity. No case study is published yet, so the page was built and checked with the e2e fixtures and, for the reading layout, a longer sample write-up in a scratch copy of the mock API (never in the repository).
+**Brief:** the next page in the order of `phase-5-handover.md` 8.7, in the approved identity. No case study is published yet, so the page was built and checked with the e2e fixtures and, for the reading layout, a longer sample write-up in a scratch copy of the mock API (never in the repository).
 
 ### What changed
 
@@ -259,7 +259,7 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The page has no image, so
 ## Step 7: Creator Dashboard page, `/saas` (2026-12-02)
 
 **Status:** built and verified locally on `rebuild/phase-5-handover`.
-**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the approved identity. The copy, the demo, the steps, the engineering list and both closing actions are kept; the dashboard itself (inside the demo) is restyled with the dashboard in step 9.
+**Brief:** the next page in the order of `phase-5-handover.md` 8.7, in the approved identity. The copy, the demo, the steps, the engineering list and both closing actions are kept; the dashboard itself (inside the demo) is restyled with the dashboard in step 9.
 
 ### What changed
 
@@ -307,7 +307,7 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The LCP element is the he
 ## Step 8: Creator Dashboard sign-in pages (2026-12-02)
 
 **Status:** built and verified locally on `rebuild/phase-5-handover`.
-**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/saas/signup`, `/saas/login`, `/saas/forgot-password`, `/saas/reset-password`, `/saas/verify-email` and `/saas/account-deleted`, in the approved identity. Forms, copy, validation and the sign-in flows are unchanged.
+**Brief:** the next pages in the order of `phase-5-handover.md` 8.7: `/saas/signup`, `/saas/login`, `/saas/forgot-password`, `/saas/reset-password`, `/saas/verify-email` and `/saas/account-deleted`, in the approved identity. Forms, copy, validation and the sign-in flows are unchanged.
 
 ### What changed
 
@@ -351,7 +351,7 @@ SEO is only `is-crawlable`: these screens are `noindex` by design, not only befo
 
 ## Step 9: Creator Dashboard and settings
 
-**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/saas/dashboard` (before subscribing, after checkout, and subscribed) and `/saas/dashboard/settings`, in the approved identity. The data, the API calls, the subscription check and the account actions are unchanged.
+**Brief:** the next pages in the order of `phase-5-handover.md` 8.7: `/saas/dashboard` (before subscribing, after checkout, and subscribed) and `/saas/dashboard/settings`, in the approved identity. The data, the API calls, the subscription check and the account actions are unchanged.
 
 ### What changed
 
@@ -404,7 +404,7 @@ SEO is only `is-crawlable`: the dashboard is private and `noindex` by design.
 
 ## Step 10: portfolio admin
 
-**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: the admin sign-in (`/login`), the project list (`/dashboard`), new and edit project, and the planner's inquiries (`/dashboard/inquiries`), in the approved identity. The API calls, the session check (`requireAdminSession` in the layout and every data function) and the admin cookie are unchanged.
+**Brief:** the next pages in the order of `phase-5-handover.md` 8.7: the admin sign-in (`/login`), the project list (`/dashboard`), new and edit project, and the planner's inquiries (`/dashboard/inquiries`), in the approved identity. The API calls, the session check (`requireAdminSession` in the layout and every data function) and the admin cookie are unchanged.
 
 ### What changed
 
@@ -454,7 +454,7 @@ SEO is only `is-crawlable`: the admin is `noindex` by design.
 
 ## Step 11: privacy, terms and not-found
 
-**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/privacy`, `/terms` and the not-found page, with the error screens that share its layout, in the approved identity. The wording of the privacy and terms pages is unchanged.
+**Brief:** the next pages in the order of `phase-5-handover.md` 8.7: `/privacy`, `/terms` and the not-found page, with the error screens that share its layout, in the approved identity. The wording of the privacy and terms pages is unchanged.
 
 ### What changed
 
@@ -501,7 +501,7 @@ SEO is only `is-crawlable`, the pre-launch `noindex`. Lighthouse does not score 
 
 ## Step 12: the assistant panel
 
-**Brief:** the last section in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: the assistant panel's look, with its behaviour unchanged. It opens from every "Talk to my AI" and planner button (`requestOpenChat`), so it is the site's main action. Its copy, the planner's questions, the enquiry form's two fields and privacy line, the focus handling and the ARIA are unchanged.
+**Brief:** the last section in the order of `phase-5-handover.md` 8.7: the assistant panel's look, with its behaviour unchanged. It opens from every "Talk to my AI" and planner button (`requestOpenChat`), so it is the site's main action. Its copy, the planner's questions, the enquiry form's two fields and privacy line, the focus handling and the ARIA are unchanged.
 
 ### What changed
 
