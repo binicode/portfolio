@@ -33,14 +33,14 @@ test('terms: its sections in order, and the link to the privacy page', async ({ 
   await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText([
     'The service',
     'Your account',
-    'Subscription and payment',
-    'Cancelling and refunds',
+    'The subscription',
+    'Cancelling',
     'Ending and changes',
     'Liability',
     'Governing law',
     'Questions',
   ]);
-  await expect(page.getByRole('region', { name: 'Cancelling and refunds' })).toContainText('within 14 days of your first payment');
+  await expect(page.getByRole('region', { name: 'The subscription' })).toContainText('no real payment is taken');
   const privacy = page.getByRole('main').getByRole('link', { name: 'privacy page' });
   await (isMobile ? privacy.tap() : privacy.click());
   await expect(page).toHaveURL(/\/privacy$/);

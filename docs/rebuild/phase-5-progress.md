@@ -921,7 +921,7 @@ In order. Each step says who does it.
    - User, on a phone: open the assistant, type a question and send it (the on-screen keyboard was not testable in emulation); plan a project to the brief. In a browser with an inbox: sign up, confirm the email, log in, Stripe test checkout, Manage billing, cancel, delete the account; password reset. Optional and recommended: a short pass with VoiceOver (iPhone) or NVDA (Windows).
 4. **Before live payments (user).** Finish the terms and privacy drafts: refunds, governing law, and where privacy requests go (an email address instead of LinkedIn). Then `docs/deploy.md`, "Launch":
    - 0. Move the domain: `CLIENT_ORIGIN` to `https://www.biniyam.com` on Render; `www.biniyam.com` as Netlify's primary domain; Namecheap `ALIAS @` to `apex-loadbalancer.netlify.com` and `CNAME www` to `portfolio-dser.netlify.app`; remove `biniyam.com` from Vercel; afterwards remove `new.biniyam.com`.
-   - 1. Stripe live keys, live price, webhook and portal settings.
+   - 1. Stripe live keys, live price, webhook and portal settings. *(Superseded 2026-12-04: Stripe stays in test mode, no real payments; see the last section.)*
    - 2. `SITE_INDEXING=on` in Netlify (all scopes), redeploy; `robots.txt` ends with the `Sitemap:` line, pages send no `X-Robots-Tag`, and `/projects` reloaded a minute later still has no `noindex`.
    - 3. Search Console: add the site and submit the sitemap.
    - 4. and 5. Paid options (always-on API, backups): the user's choice, not needed to launch.
@@ -933,7 +933,7 @@ In order. Each step says who does it.
 | 1 | `GITHUB_API_TOKEN` on Render | Open. Without it the dashboard's GitHub numbers share GitHub's 60 requests an hour | User: a GitHub token with no scopes, in Render's Environment |
 | 2 | Admin password reset | Not built; the proposal is in the handover (finding 29). Recovery today: a new bcrypt hash in Render's `ADMIN_PASSWORD_HASH` | User decision: build it or not. Not needed to launch |
 | 3 | No published projects | The site works without them: the work page shows the live products and hides the case-study section; case studies were checked with fixtures | User: publish in the admin when ready |
-| 4 | Privacy and terms | Finished 2026-12-04 (last section): refunds, governing law, liability and the privacy contact. The contact address comes from `NEXT_PUBLIC_CONTACT_EMAIL` | User: set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify before live payments; a lawyer's review is advised |
+| 4 | Privacy and terms | Finished 2026-12-04 (last section) for a dashboard that takes no real payment: test mode, cancelling, liability, governing law and the privacy contact. The contact address comes from `NEXT_PUBLIC_CONTACT_EMAIL` | User: set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify; a lawyer's review is advised |
 | 5 | Netlify badge | Locked on; the site keeps the corner clear (below) | Done |
 | 6 | Knowledge-base wording | Optional re-seed (`npm run seed:kb` from `server/`, `docs/deploy.md` step 7.2) | User |
 | 7 | Gemini model order | Provisional order kept (Flash-Lite first) | User, optional: a Gemini key through the session's secure form |
@@ -941,9 +941,9 @@ In order. Each step says who does it.
 | 9 | QA suite `e2e/qa/saas.qa.ts` assumes sign-up signs in | Still open; the suite is not part of CI and needs a database | Claude, when the QA suite next runs |
 | 10 | Launch | The checklist above | User |
 | 11 | `cross-spawn` alerts | Fixed on this branch (7.1.2 in both lockfiles); the alerts close when it merges | Done |
-| 12 | `YOUTUBE_API_KEY` on Render | Open. Not set on the live API, so a dashboard that adds a YouTube channel shows "YouTube didn't respond" (seen 2026-12-04 with a demo account). Needed before live payments: the product sells YouTube numbers | User: a YouTube Data API v3 key, in Render's Environment (`docs/deploy.md`, "Launch", step 1) |
-| 13 | Stripe product names | The sandbox's product is "Brand Monitor Pro sandbox" with a "Pro Plan" price and a description of features the dashboard doesn't have; Checkout and the customer portal show them. The live product needs the right name and description | User, in Stripe (`docs/deploy.md`, "Launch", step 1) |
-| 14 | Test-mode subscribers at the switch to live keys | Access is read from the database, so an account subscribed in test mode stays active after the switch with no live subscription, and its "Manage billing" fails. The demo account from the 2026-12-04 recordings is one | User: delete such accounts from their settings before switching (`docs/deploy.md`, "Launch", step 1) |
+| 12 | `YOUTUBE_API_KEY` on Render | Open. Not set on the live API, so a dashboard that adds a YouTube channel shows "YouTube didn't respond" (seen 2026-12-04 with a demo account) | User: a YouTube Data API v3 key, in Render's Environment (`docs/deploy.md`, "Launch", step 1) |
+| 13 | Stripe product name | The sandbox's product is "Brand Monitor Pro sandbox" with a "Pro Plan" price and a description of features the dashboard doesn't have; Checkout and the customer portal show them | User, in the Stripe sandbox (`docs/deploy.md`, "Launch", step 1) |
+| 14 | Test-mode subscribers at the switch to live keys | Moot: Stripe stays in test mode (owner's decision, 2026-12-04) | Nobody |
 
 **From Phase 5:** the footer's Email link appears once `NEXT_PUBLIC_CONTACT_EMAIL` is set in Netlify (optional); an unknown project's 404 page needs JavaScript to show its content (Next.js behaviour, revisit on a later release); the CSP allows inline scripts (older than Phase 5, for after launch); the JavaScript budget is not met on `/saas`, the sign-in screens and the dashboard (the framework's own share), and mobile Lighthouse 95+ is not met on every run for the home page and `/projects` (re-measured on the host in step 3).
 
@@ -1039,36 +1039,71 @@ Lint, types, 44 unit tests, build; full e2e on both projects on the final build:
 - **Rate limit, not too low:** from two networks (a phone on mobile data and a computer), check each gets its own count (`docs/deploy.md` step 7.3). Requests from this container leave through several addresses, so it could not show this.
 - **On a phone:** the assistant with the on-screen keyboard (type and send a question; plan a project to the brief); a short pass with VoiceOver or TalkBack.
 - **In a browser with an inbox:** sign up, confirm the email, log in, Stripe test checkout, Manage billing, cancel, delete the account; password reset.
-- **Launch:** `docs/deploy.md`, "Launch" (domain move, Stripe live, `SITE_INDEXING=on`, Search Console), after the terms and privacy drafts are finished (launch checklist step 4 above).
+- **Launch:** `docs/deploy.md`, "Launch" (domain move, `SITE_INDEXING=on`, Search Console). Stripe stays in test mode (last section).
 
 ## After the merge: the terms and privacy drafts finished (2026-12-04)
 
-**Brief (user):** finish the terms and privacy drafts. Open since Phase 4: refunds, governing law, and where privacy requests go.
+**Brief (user):** finish the terms and privacy drafts. Open since Phase 4: refunds, governing law, and where privacy requests go. Then, from the owner: **the app will not take real payments from users.** Stripe stays in test mode. The pages describe a free, working demonstration, and the launch steps no longer switch to live keys.
 
-### What the pages now say
+### What the site now says
 
 - **Terms** (`/terms`, updated 4 December 2026):
-  - **Cancelling and refunds** (new): cancel any time in Manage billing and keep the dashboard to the end of the paid period. A full refund on request within 14 days of the first payment, after which the subscription ends. Later periods are not refunded, except a payment taken by mistake (a double charge, one after cancelling), which is refunded in full. Refunds take 5 to 10 business days to show. Deleting the account cancels at once without a refund, apart from the 14-day one. Consumer rights where the customer lives are not limited.
-  - **Ending and changes:** an account that breaks the terms can be suspended or closed. If the dashboard closes, subscribers get 30 days' notice by email and a refund for any period paid for but not provided. A change to what customers pay or get is emailed before it applies.
-  - **Liability** (new): provided as it is; no liability for indirect losses; total liability capped at what the customer paid in the previous 12 months, except where the law does not allow a limit.
-  - **Governing law** (new): the law of Ethiopia and the courts of Addis Ababa. Consumers keep the mandatory law where they live and can sue locally. Writing first, to settle it, is asked for.
+  - The dashboard is a working demonstration of a subscription product.
+  - **The subscription** (was "Subscription and payment"): it runs in Stripe's test mode. No real payment is taken and a real card is declined. Subscribe with Stripe's test card 4242 4242 4242 4242, any future expiry date and any CVC.
+  - **Cancelling:** cancel any time in Manage billing and keep the dashboard to the end of the current period. Deleting the account cancels at once. Nothing is paid, so nothing is refunded.
+  - **Ending and changes:** an account that breaks the terms can be suspended or closed, and the dashboard can change or close. Account holders get an email before it closes.
+  - **Liability** (new): the dashboard is free and provided as it is, with no liability for losses from using it, as far as the law allows.
+  - **Governing law** (new): the law of Ethiopia and the courts of Addis Ababa. Consumers keep the mandatory law where they live and can sue locally. They are asked to write first, to settle it.
   - **Questions:** the contact address.
-- **Privacy** (`/privacy`, updated 4 December 2026): the intro names who is responsible for the data (Biniyam Abera, Addis Ababa). **Your rights** (was "Your choices") covers a copy of the data, correction, deletion and objection, an answer within 30 days, and a complaint to the data protection authority where the person lives, or in Ethiopia the Ethiopian Communications Authority.
-- **Contact:** `ContactLink` (`components/site`) gives "email <address>" when `NEXT_PUBLIC_CONTACT_EMAIL` is set and "message me on LinkedIn" when it is not. The address stays out of the repository.
+- **Privacy** (`/privacy`, updated 4 December 2026):
+  - The intro names who is responsible for the data: Biniyam Abera, Addis Ababa.
+  - Checkout is Stripe's, in test mode.
+  - **Your rights** (was "Your choices"):
+    - a copy of the data, correction, deletion and objection, answered within 30 days;
+    - a complaint to the data protection authority where the person lives, or in Ethiopia to the Ethiopian Communications Authority.
+- **The app:**
+  - `/saas` says the subscription runs in Stripe's test mode with no real payment.
+  - The dashboard's subscribe screen gives the test card.
+  - The assistant's notes on the Creator Dashboard say the same (`knowledge-base.content.ts`; live after a re-seed).
+- **Contact:** `ContactLink` (`components/site`) shows "email <address>" when `NEXT_PUBLIC_CONTACT_EMAIL` is set, and "message me on LinkedIn" when it is not. The address stays out of the repository.
+- **`docs/deploy.md`:**
+  - Launch step 1 now keeps Stripe in test mode. It covers the sandbox product's name, the portal's end-of-period cancellation, the contact address, the YouTube key and the knowledge-base re-seed.
+  - The sandbox setup (step 5) now sets the portal to cancel at the end of the period, with no prorations.
 
 ### Why these choices
 
-- **Refunds:** Stripe asks every business site for its refund and cancellation conditions and a customer-service contact ([Stripe's website checklist](https://docs.stripe.com/get-started/checklist/website)). EU consumers have 14 days to withdraw from a digital service, and the EU Court of Justice held on 9 July 2026 (C-234/25, Sky Österreich) that a continuously provided streaming service cannot remove that right through an immediate-access waiver. A full refund on request within 14 days of the first payment meets that right without a consent step at checkout. It also heads off disputes, which cost a fee each. Cancelling at the period's end matches Stripe's customer portal, which can cancel `at_period_end` with no prorations ([Stripe API: portal configuration](https://docs.stripe.com/api/customer_portal/configurations/create)). `docs/deploy.md` now sets that explicitly in the sandbox and for live mode.
-- **Governing law:** the operator lives and works in Addis Ababa, as the site says. The consumer clause keeps the terms within EU and similar consumer rules, which a choice of law cannot override for consumers.
-- **Contact by email:** a privacy or refund request should not need a LinkedIn account, and Stripe asks for a customer-service contact.
+- **Say "test mode" plainly.** Visitors who reach Stripe Checkout without a test card would try a real card and be declined.
+- **Accept "test mode" on the subscribe screen.** Stripe's sandbox stays honest about what the product is, and the whole flow still works end to end.
+- **Pages that promise refunds or payment terms for money never taken would be inaccurate.** A free service still needs:
+  - what an account may and may not do;
+  - a limit on liability;
+  - the governing law;
+  - a contact.
+- **Cancelling at the end of the period matches Stripe's customer portal.** Its `at_period_end` mode applies no prorations ([Stripe API: portal configuration](https://docs.stripe.com/api/customer_portal/configurations/create)).
+- **Governing law:** the operator lives and works in Addis Ababa, as the site says.
+- **The consumer clause** keeps the terms within EU and similar consumer rules, which a choice of law cannot override for consumers.
+- **Contact by email:** a privacy request should not need a LinkedIn account.
 
 ### Verification
 
-Lint, types and 44 unit tests pass, and the build succeeds. The e2e specs for legal, pages, axe and badge pass on both projects: 83 passed, 9 skipped. `legal.spec.ts` checks the new sections, the 14-day line, and that requests link to an email address or LinkedIn. A build with a sample address (`hello@example.com`) renders "To ask, email hello@example.com." as a `mailto:` link on both pages, at 1440px and on a Pixel 7.
+- Lint, types, 44 client unit tests and the server tests pass.
+- The build succeeds.
+- The e2e specs for legal, pages, axe, SaaS and journeys pass on both projects: 110 passed, 8 skipped. On the first version, the badge spec passed too.
+- `legal.spec.ts` checks:
+  - the sections;
+  - the test-mode line;
+  - that requests link to an email address or LinkedIn.
+- A build with a sample address (`hello@example.com`) renders "email hello@example.com" as a `mailto:` link on both pages, at 1440px and on a Pixel 7.
 
 ### Left for the user
 
-- **Before live payments:** set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify and redeploy (`docs/deploy.md`, "Launch", step 1).
-- **Who sells:** if the live Stripe account belongs to a company or is registered in another country, the terms must name that business and its law.
-- **Ethiopian data protection law:** Personal Data Protection Proclamation No. 1321/2024 has been in force since 24 July 2024. Law-firm summaries say controllers established in Ethiopia must register with the Ethiopian Communications Authority before processing personal data, and some describe limits on keeping data outside Ethiopia; this site's data sits with US providers (Render, MongoDB Atlas, Netlify, Google, Voyage AI, Resend, Stripe). The proclamation's text could not be read from this container. Check registration and transfers with the Authority or a lawyer.
-- **Review:** these are plain-language drafts, not legal advice; a lawyer's read before live payments is advised.
+- **Contact address:** set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify and redeploy.
+- **Stripe sandbox:** rename the product to Creator Dashboard, with an accurate description. Set the portal to cancel at the end of the period.
+- **Assistant's notes:** re-seed the knowledge base (`npm run seed:kb` from `server/`).
+- **Ethiopian data protection law:**
+  - Personal Data Protection Proclamation No. 1321/2024 has been in force since 24 July 2024.
+  - Law-firm summaries say controllers established in Ethiopia must register with the Ethiopian Communications Authority before processing personal data. Some also describe limits on keeping data outside Ethiopia.
+  - This site's data sits with US providers: Render, MongoDB Atlas, Netlify, Google, Voyage AI, Resend and Stripe.
+  - The proclamation's text could not be read from this container.
+  - Check registration and transfers with the Authority or a lawyer.
+- **Review:** these are plain-language drafts, not legal advice. A lawyer's read is advised.

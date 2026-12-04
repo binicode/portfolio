@@ -358,40 +358,29 @@ reports.
    - **Vercel:** remove `biniyam.com` from the old project.
    - **Afterwards:** remove `new.biniyam.com` from Netlify and its `CNAME`
      from Namecheap.
-1. **Stripe:** switch to live keys, then create a live price, webhook and
-   portal settings (the same as the sandbox's, step 5: cancel at the end of
-   the billing period, no prorations).
+1. **Stripe stays in test mode.** The owner's decision (2026-12-04): the
+   Creator Dashboard takes no real payment. Don't switch to live keys. The
+   site says so: the terms, the privacy page, `/saas`, the dashboard's
+   subscribe screen (with Stripe's test card) and the assistant's notes.
+   Live keys would need new terms first (refunds, who sells, liability).
+   - **Product name.** Checkout and the customer portal show the sandbox
+     product's name and description. It is still called "Brand Monitor Pro
+     sandbox" with a "Pro Plan" price, and its description lists features
+     the dashboard doesn't have (seen 2026-12-04). Rename it Creator
+     Dashboard and describe only what the dashboard does.
+   - **Portal settings** as in step 5: cancel at the end of the billing
+     period, no prorations.
    - **Contact address.** Set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify (all
      scopes) and redeploy: it is read at build time. The terms and privacy
-     pages then give it for refunds and privacy requests instead of
-     LinkedIn, and the footer shows an Email link. Stripe asks for a
-     customer-service contact on the site.
-   - **Who sells.** The terms name Biniyam Abera in Addis Ababa and the law
-     of Ethiopia. If the live Stripe account belongs to a company, or is
-     registered in another country, the terms must name that business and
-     its law before the first live payment.
-   - **Refunds** are by hand. The terms promise a full refund on request
-     within 14 days of the first payment, and of any payment taken by
-     mistake. In Stripe: **Payments**, the payment, **Refund**. For the
-     14-day refund also cancel the subscription **immediately** (the
-     customer's subscription, **Cancel**), so access ends; the webhook
-     records it.
-   - **Product name.** Name the live product for what it sells (Creator
-     Dashboard) and describe only what the dashboard does: Checkout and the
-     customer portal show both. The sandbox's product is still called "Brand
-     Monitor Pro sandbox" with a "Pro Plan" price, and its description lists
-     features the dashboard doesn't have (seen 2026-12-04).
-   - **Test-mode subscribers.** Before switching the keys, delete every account
-     subscribed in test mode from its own settings page (this cancels its
-     test subscription). Access is read from the database, and no live
-     webhook will ever change a test subscription, so such an account would
-     keep the dashboard without paying, and its "Manage billing" would fail:
-     its test customer doesn't exist in live mode. The demo account used for
-     the recordings on 2026-12-04 is one.
-   - **YouTube key.** Add `YOUTUBE_API_KEY` on Render before taking payments:
-     without it every YouTube channel a subscriber adds shows "YouTube didn't
-     respond" (seen 2026-12-04). A YouTube Data API v3 key from Google Cloud,
-     restricted to that API.
+     pages then give it for questions and privacy requests instead of
+     LinkedIn, and the footer shows an Email link.
+   - **YouTube key.** Add `YOUTUBE_API_KEY` on Render: without it every
+     YouTube channel a subscriber adds shows "YouTube didn't respond" (seen
+     2026-12-04). A YouTube Data API v3 key from Google Cloud, restricted to
+     that API.
+   - **Assistant notes.** After the knowledge base's wording changes, re-seed
+     it (`npm run seed:kb` from `server/`, step 7.2), so the assistant says
+     that checkout is in test mode.
 2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
    check that `robots.txt` ends with the `Sitemap:` line and that a page's
    response has no `X-Robots-Tag` header. A minute later, reload `/projects`

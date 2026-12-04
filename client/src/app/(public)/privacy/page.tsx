@@ -58,12 +58,12 @@ export default function PrivacyPage() {
           <li>The GitHub, YouTube and Hacker News names you enter, so the dashboard can fetch their public numbers.</li>
         </ul>
         <p>
-          Payments are handled by Stripe: card details never reach this site. Confirmation and password-reset emails are
-          sent through Resend.
+          Checkout is handled by Stripe, in test mode, so no real payment is taken; card details never reach this site.
+          Confirmation and password-reset emails are sent through Resend.
         </p>
         <p>
           All of this is kept until you delete your account (Settings, then Delete account). Deleting it cancels any
-          subscription at once and removes the account. Stripe keeps its own records of past payments.
+          subscription at once and removes the account. Stripe keeps its own records of the test subscription.
         </p>
       </LegalSection>
 
