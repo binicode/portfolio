@@ -124,7 +124,8 @@ DNS is last: three of its values come from the accounts made before it.
 6. **Optional, later:** under the service's **Environment** you can add
    `GITHUB_API_TOKEN` and `YOUTUBE_API_KEY` (the dashboard's data sources) and
    `AI_DAILY_COST_CAP_USD` (default `1`: the most Gemini may cost per UTC day
-   before the assistant pauses until midnight).
+   before the assistant pauses until midnight). `YOUTUBE_API_KEY` stops being
+   optional at launch: see "Launch", step 1.
 
 | Secret | Where it comes from |
 | --- | --- |
@@ -353,6 +354,22 @@ reports.
      from Namecheap.
 1. **Stripe:** switch to live keys, then create a live price, webhook and
    portal settings.
+   - **Product name.** Name the live product for what it sells (Creator
+     Dashboard) and describe only what the dashboard does: Checkout and the
+     customer portal show both. The sandbox's product is still called "Brand
+     Monitor Pro sandbox" with a "Pro Plan" price, and its description lists
+     features the dashboard doesn't have (seen 2026-12-04).
+   - **Test-mode subscribers.** Before switching the keys, delete every account
+     subscribed in test mode from its own settings page (this cancels its
+     test subscription). Access is read from the database, and no live
+     webhook will ever change a test subscription, so such an account would
+     keep the dashboard without paying, and its "Manage billing" would fail:
+     its test customer doesn't exist in live mode. The demo account used for
+     the recordings on 2026-12-04 is one.
+   - **YouTube key.** Add `YOUTUBE_API_KEY` on Render before taking payments:
+     without it every YouTube channel a subscriber adds shows "YouTube didn't
+     respond" (seen 2026-12-04). A YouTube Data API v3 key from Google Cloud,
+     restricted to that API.
 2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
    check that `robots.txt` ends with the `Sitemap:` line and that a page's
    response has no `X-Robots-Tag` header. A minute later, reload `/projects`

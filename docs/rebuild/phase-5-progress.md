@@ -941,6 +941,9 @@ In order. Each step says who does it.
 | 9 | QA suite `e2e/qa/saas.qa.ts` assumes sign-up signs in | Still open; the suite is not part of CI and needs a database | Claude, when the QA suite next runs |
 | 10 | Launch | The checklist above | User |
 | 11 | `cross-spawn` alerts | Fixed on this branch (7.1.2 in both lockfiles); the alerts close when it merges | Done |
+| 12 | `YOUTUBE_API_KEY` on Render | Open. Not set on the live API, so a dashboard that adds a YouTube channel shows "YouTube didn't respond" (seen 2026-12-04 with a demo account). Needed before live payments: the product sells YouTube numbers | User: a YouTube Data API v3 key, in Render's Environment (`docs/deploy.md`, "Launch", step 1) |
+| 13 | Stripe product names | The sandbox's product is "Brand Monitor Pro sandbox" with a "Pro Plan" price and a description of features the dashboard doesn't have; Checkout and the customer portal show them. The live product needs the right name and description | User, in Stripe (`docs/deploy.md`, "Launch", step 1) |
+| 14 | Test-mode subscribers at the switch to live keys | Access is read from the database, so an account subscribed in test mode stays active after the switch with no live subscription, and its "Manage billing" fails. The demo account from the 2026-12-04 recordings is one | User: delete such accounts from their settings before switching (`docs/deploy.md`, "Launch", step 1) |
 
 **From Phase 5:** the footer's Email link appears once `NEXT_PUBLIC_CONTACT_EMAIL` is set in Netlify (optional); an unknown project's 404 page needs JavaScript to show its content (Next.js behaviour, revisit on a later release); the CSP allows inline scripts (older than Phase 5, for after launch); the JavaScript budget is not met on `/saas`, the sign-in screens and the dashboard (the framework's own share), and mobile Lighthouse 95+ is not met on every run for the home page and `/projects` (re-measured on the host in step 3).
 
