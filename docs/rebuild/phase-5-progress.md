@@ -933,7 +933,7 @@ In order. Each step says who does it.
 | 1 | `GITHUB_API_TOKEN` on Render | Open. Without it the dashboard's GitHub numbers share GitHub's 60 requests an hour | User: a GitHub token with no scopes, in Render's Environment |
 | 2 | Admin password reset | Not built; the proposal is in the handover (finding 29). Recovery today: a new bcrypt hash in Render's `ADMIN_PASSWORD_HASH` | User decision: build it or not. Not needed to launch |
 | 3 | No published projects | The site works without them: the work page shows the live products and hides the case-study section; case studies were checked with fixtures | User: publish in the admin when ready |
-| 4 | Privacy and terms | Drafts live; refunds, governing law and the privacy contact are open | User, before live payments (checklist step 4) |
+| 4 | Privacy and terms | Finished 2026-12-04 (last section): refunds, governing law, liability and the privacy contact. The contact address comes from `NEXT_PUBLIC_CONTACT_EMAIL` | User: set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify before live payments; a lawyer's review is advised |
 | 5 | Netlify badge | Locked on; the site keeps the corner clear (below) | Done |
 | 6 | Knowledge-base wording | Optional re-seed (`npm run seed:kb` from `server/`, `docs/deploy.md` step 7.2) | User |
 | 7 | Gemini model order | Provisional order kept (Flash-Lite first) | User, optional: a Gemini key through the session's secure form |
@@ -1040,3 +1040,35 @@ Lint, types, 44 unit tests, build; full e2e on both projects on the final build:
 - **On a phone:** the assistant with the on-screen keyboard (type and send a question; plan a project to the brief); a short pass with VoiceOver or TalkBack.
 - **In a browser with an inbox:** sign up, confirm the email, log in, Stripe test checkout, Manage billing, cancel, delete the account; password reset.
 - **Launch:** `docs/deploy.md`, "Launch" (domain move, Stripe live, `SITE_INDEXING=on`, Search Console), after the terms and privacy drafts are finished (launch checklist step 4 above).
+
+## After the merge: the terms and privacy drafts finished (2026-12-04)
+
+**Brief (user):** finish the terms and privacy drafts. Open since Phase 4: refunds, governing law, and where privacy requests go.
+
+### What the pages now say
+
+- **Terms** (`/terms`, updated 4 December 2026):
+  - **Cancelling and refunds** (new): cancel any time in Manage billing and keep the dashboard to the end of the paid period. A full refund on request within 14 days of the first payment, after which the subscription ends. Later periods are not refunded, except a payment taken by mistake (a double charge, one after cancelling), which is refunded in full. Refunds take 5 to 10 business days to show. Deleting the account cancels at once without a refund, apart from the 14-day one. Consumer rights where the customer lives are not limited.
+  - **Ending and changes:** an account that breaks the terms can be suspended or closed. If the dashboard closes, subscribers get 30 days' notice by email and a refund for any period paid for but not provided. A change to what customers pay or get is emailed before it applies.
+  - **Liability** (new): provided as it is; no liability for indirect losses; total liability capped at what the customer paid in the previous 12 months, except where the law does not allow a limit.
+  - **Governing law** (new): the law of Ethiopia and the courts of Addis Ababa. Consumers keep the mandatory law where they live and can sue locally. Writing first, to settle it, is asked for.
+  - **Questions:** the contact address.
+- **Privacy** (`/privacy`, updated 4 December 2026): the intro names who is responsible for the data (Biniyam Abera, Addis Ababa). **Your rights** (was "Your choices") covers a copy of the data, correction, deletion and objection, an answer within 30 days, and a complaint to the data protection authority where the person lives, or in Ethiopia the Ethiopian Communications Authority.
+- **Contact:** `ContactLink` (`components/site`) gives "email <address>" when `NEXT_PUBLIC_CONTACT_EMAIL` is set and "message me on LinkedIn" when it is not. The address stays out of the repository.
+
+### Why these choices
+
+- **Refunds:** Stripe asks every business site for its refund and cancellation conditions and a customer-service contact ([Stripe's website checklist](https://docs.stripe.com/get-started/checklist/website)). EU consumers have 14 days to withdraw from a digital service, and the EU Court of Justice held on 9 July 2026 (C-234/25, Sky Österreich) that a continuously provided streaming service cannot remove that right through an immediate-access waiver. A full refund on request within 14 days of the first payment meets that right without a consent step at checkout. It also heads off disputes, which cost a fee each. Cancelling at the period's end matches Stripe's customer portal, which can cancel `at_period_end` with no prorations ([Stripe API: portal configuration](https://docs.stripe.com/api/customer_portal/configurations/create)). `docs/deploy.md` now sets that explicitly in the sandbox and for live mode.
+- **Governing law:** the operator lives and works in Addis Ababa, as the site says. The consumer clause keeps the terms within EU and similar consumer rules, which a choice of law cannot override for consumers.
+- **Contact by email:** a privacy or refund request should not need a LinkedIn account, and Stripe asks for a customer-service contact.
+
+### Verification
+
+Lint, types and 44 unit tests pass, and the build succeeds. The e2e specs for legal, pages, axe and badge pass on both projects: 83 passed, 9 skipped. `legal.spec.ts` checks the new sections, the 14-day line, and that requests link to an email address or LinkedIn. A build with a sample address (`hello@example.com`) renders "To ask, email hello@example.com." as a `mailto:` link on both pages, at 1440px and on a Pixel 7.
+
+### Left for the user
+
+- **Before live payments:** set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify and redeploy (`docs/deploy.md`, "Launch", step 1).
+- **Who sells:** if the live Stripe account belongs to a company or is registered in another country, the terms must name that business and its law.
+- **Ethiopian data protection law:** Personal Data Protection Proclamation No. 1321/2024 has been in force since 24 July 2024. Law-firm summaries say controllers established in Ethiopia must register with the Ethiopian Communications Authority before processing personal data, and some describe limits on keeping data outside Ethiopia; this site's data sits with US providers (Render, MongoDB Atlas, Netlify, Google, Voyage AI, Resend, Stripe). The proclamation's text could not be read from this container. Check registration and transfers with the Authority or a lawyer.
+- **Review:** these are plain-language drafts, not legal advice; a lawyer's read before live payments is advised.

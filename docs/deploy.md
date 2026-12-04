@@ -224,7 +224,9 @@ Render sets `PORT` itself.
    - The endpoint's signing secret is `STRIPE_WEBHOOK_SECRET`.
 3. **Customer portal settings** (`dashboard.stripe.com/settings/billing/portal`,
    in the sandbox): allow updating payment methods, viewing invoices and
-   cancelling subscriptions, then save.
+   cancelling subscriptions. Set cancellations to take effect **at the end of
+   the billing period**, with no prorations: the terms promise access until
+   the end of the paid period. Then save.
 4. The sandbox's secret key is `STRIPE_SECRET_KEY`.
 5. Add the three Stripe values to the Render service's **Environment**.
 
@@ -357,7 +359,23 @@ reports.
    - **Afterwards:** remove `new.biniyam.com` from Netlify and its `CNAME`
      from Namecheap.
 1. **Stripe:** switch to live keys, then create a live price, webhook and
-   portal settings.
+   portal settings (the same as the sandbox's, step 5: cancel at the end of
+   the billing period, no prorations).
+   - **Contact address.** Set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify (all
+     scopes) and redeploy: it is read at build time. The terms and privacy
+     pages then give it for refunds and privacy requests instead of
+     LinkedIn, and the footer shows an Email link. Stripe asks for a
+     customer-service contact on the site.
+   - **Who sells.** The terms name Biniyam Abera in Addis Ababa and the law
+     of Ethiopia. If the live Stripe account belongs to a company, or is
+     registered in another country, the terms must name that business and
+     its law before the first live payment.
+   - **Refunds** are by hand. The terms promise a full refund on request
+     within 14 days of the first payment, and of any payment taken by
+     mistake. In Stripe: **Payments**, the payment, **Refund**. For the
+     14-day refund also cancel the subscription **immediately** (the
+     customer's subscription, **Cancel**), so access ends; the webhook
+     records it.
    - **Product name.** Name the live product for what it sells (Creator
      Dashboard) and describe only what the dashboard does: Checkout and the
      customer portal show both. The sandbox's product is still called "Brand
