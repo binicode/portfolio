@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import LegalPage, { LegalSection } from '@/components/site/LegalPage';
-import { contactHref, site } from '@/lib/site';
+import ContactLink from '@/components/site/ContactLink';
+import { site } from '@/lib/site';
 import { pageOpenGraph } from '@/lib/open-graph';
 
 export const metadata: Metadata = {
@@ -17,11 +18,11 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy"
-      updated="23 November 2026"
+      updated="4 December 2026"
       intro={
         <p>
-          This site is run by {site.name}. It collects only what its features need, uses no analytics or advertising, and sets
-          no tracking cookies.
+          This site is run by {site.name} in Addis Ababa, Ethiopia, who is responsible for the personal data it handles. It
+          collects only what its features need, uses no analytics or advertising, and sets no tracking cookies.
         </p>
       }
     >
@@ -81,14 +82,15 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Your choices">
+      <LegalSection title="Your rights">
         <p>
-          You can delete a dashboard account yourself at any time. To ask what I hold about you, or to have a brief or a
-          conversation deleted sooner,{' '}
-          <a href={contactHref} target="_blank" rel="noopener noreferrer" className="link text-foreground">
-            message me on LinkedIn
-          </a>
-          .
+          You can delete a dashboard account yourself at any time. You can also ask for a copy of what I hold about you,
+          have it corrected or deleted (a brief or a conversation sooner than its date), or object to a use of it. To ask,{' '}
+          <ContactLink />; I&apos;ll answer within 30 days.
+        </p>
+        <p>
+          If you think your data has been mishandled, you can complain to the data protection authority where you live, or
+          in Ethiopia to the Ethiopian Communications Authority. If this page changes, the date at the top shows when.
         </p>
       </LegalSection>
     </LegalPage>

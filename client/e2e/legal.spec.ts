@@ -13,8 +13,10 @@ test('privacy: its sections in order, each one linkable', async ({ page }) => {
     'Creator Dashboard accounts',
     'Cookies and local storage',
     'Logs and hosting',
-    'Your choices',
+    'Your rights',
   ]);
+  // Requests go to the public contact address, or to LinkedIn without one.
+  await expect(page.getByRole('region', { name: 'Your rights' }).getByRole('link')).toHaveAttribute('href', /^(mailto:|https:\/\/linkedin\.com\/)/);
   await expect(page.getByRole('region', { name: 'Cookies and local storage' })).toContainText('up to 7 days');
 
   // A link to one part lands on its heading, clear of the sticky header.
@@ -32,9 +34,13 @@ test('terms: its sections in order, and the link to the privacy page', async ({ 
     'The service',
     'Your account',
     'Subscription and payment',
+    'Cancelling and refunds',
     'Ending and changes',
+    'Liability',
+    'Governing law',
     'Questions',
   ]);
+  await expect(page.getByRole('region', { name: 'Cancelling and refunds' })).toContainText('within 14 days of your first payment');
   const privacy = page.getByRole('main').getByRole('link', { name: 'privacy page' });
   await (isMobile ? privacy.tap() : privacy.click());
   await expect(page).toHaveURL(/\/privacy$/);
