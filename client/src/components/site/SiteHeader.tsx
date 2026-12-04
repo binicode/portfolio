@@ -40,7 +40,7 @@ export default function SiteHeader() {
           <OpenChatButton
             id={ASSISTANT_ENTRY_ID}
             mode="chat"
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-primary/70 px-3.5 text-[0.875rem] font-semibold transition-[background-color,border-color] duration-150 hover:border-primary hover:bg-primary/10 md:h-10 md:px-4"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-primary/70 px-3.5 text-[0.875rem] font-semibold transition-[background-color,border-color] duration-150 hover:border-primary hover:bg-primary/10 active:border-primary active:bg-primary/10 md:h-10 md:px-4"
           >
             <Sparkles aria-hidden="true" className="hidden h-4 w-4 text-primary md:block" strokeWidth={1.75} />
             Talk to my AI
