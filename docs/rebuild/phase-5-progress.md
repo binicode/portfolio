@@ -997,3 +997,46 @@ In order. Each step says who does it.
 Lint, types, 44 unit tests, build; full e2e on both projects on the final build: 217 passed, 33 skipped (tests with their own sizes run on the desktop project only). New specs: `password.spec.ts` (each public field, by touch on the phone, hidden on submit, keyboard), `nav.spec.ts` (marking on scroll and across pages, desktop and phone), `tablet.spec.ts` (iPad Mini and Galaxy Tab S4: dialog within a second, focus inside, no stuck hover, cards, chart tap) and a load-failure test in `home.spec.ts`; the account-deletion journey toggles its field. axe (WCAG 2.2 AA) on the failure shell and the log-in form: no violations. Screenshots at 1440px, iPad Mini and Pixel 7 checked by eye.
 
 **Not tested:** real iOS Safari and Android Chrome on hardware (emulated Chromium profiles only; WebKit is not installed). iOS applies `:active` only when a touch listener is on the element or an ancestor; React's root listener covers it, unverified on a device.
+
+## After the merge: launch checks on the live site (2026-12-04)
+
+**Brief (user):** after the merge, run the launch checks on the live site. These are the checks the launch checklist gives Claude (step 3 above), run once `new.biniyam.com` served the merged build (pull request 39, merge commit `d8c7463`), plus a live pass over the 2026-12-04 fixes. Everything ran from this container against `new.biniyam.com` and `api.biniyam.com`; nothing was submitted, and no account or data was changed.
+
+### Passed
+
+- **API:** `/health` answers `{"status":"ok","database":"connected"}`.
+- **Rate limit, not too high:** requests with a forged `X-Forwarded-For` (a new `198.18.0.N` each time) keep counting down `RateLimit-Remaining`, so a visitor cannot reset their count with the header (`TRUST_PROXY=3` holds).
+- **Status codes:** 200 on `/`, `/projects`, `/saas`, `/login`; 404 on an unmatched URL and an unknown project; `/saas/dashboard` signed out answers 307 to `/saas/login`.
+- **Headers** on pages, the 404, `robots.txt`, the sitemap and the Open Graph image: the CSP, HSTS (`max-age=31536000; includeSubDomains`), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `X-Robots-Tag: noindex, nofollow`. Pages also carry the `noindex, nofollow` robots tag. `robots.txt` allows crawling, keeps out `/dashboard` and `/saas/dashboard`, and has no `Sitemap:` line.
+- **Netlify's badge** (201×64px, fixed bottom right) covers nothing at the end of eight pages at 390, 768 and 1440px, and nothing in the assistant (chat and planner) at 768 and 1440px.
+- **Lighthouse 13.6.0** on the host (HTTP/2, Netlify's CDN), the setup and method of the performance pass: three runs per page and form factor, medians, benchmark index 1349 to 1690.
+
+  | Page | Mobile perf (runs) | LCP | TBT | CLS | Desktop perf | A11y | Best practices |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | `/` | 96 (92, 97, 96) | 2.1 s | 194 ms | 0.003 | 100 | 100 | 100 |
+  | `/projects` | 98 (96, 98, 99) | 2.0 s | 111 ms | 0.003 | 100 | 100 | 100 |
+  | `/saas` | 99 (98, 99, 99) | 1.0 s | 146 ms | 0.003 | 100 | 100 | 100 |
+  | `/saas/signup` | 98 (98, 97, 99) | 1.0 s | 154 ms | 0.003 | 100 | 100 | 100 |
+
+  Every median meets the 95+ mobile target; one home run scored 92 (LCP and TBT, the run-to-run spread noted in the performance pass). SEO scores 63 to 69 because the only failing audit is "Page is blocked from indexing": the pre-launch `noindex`, as intended. It reaches 100 once `SITE_INDEXING=on`.
+- **The 2026-12-04 fixes, live:**
+  - Tablets (iPad Mini portrait and landscape, iPad Pro 11, Galaxy Tab S4 portrait and landscape): every call to action, card and header link on `/`, `/projects` and `/saas` does what it says by touch; each assistant button shows a dialog 67 to 102 ms after the tap. On the Tab S4 in portrait (712px, the phone menu), Work, About and Contact go to their places and the menu closes.
+  - Throttled (150 ms latency, 200 KB/s, 4× CPU), first opening with nothing cached: the dialog shows 209 to 316 ms after the tap, and the panel is ready, focus inside, at 610 to 690 ms.
+  - A tapped call to action does not stay lit; a tap on a chart point shows its readout and a tap elsewhere hides it; the `/saas` caption says "Hover or tap the charts."
+  - Navigation marking: About while its section is in view, Contact at the foot, Work as the page on `/projects`, nothing on `/privacy`, at 1440px, on an iPad Mini in landscape and in the phone menu (Pixel 7).
+  - Password toggles on `/saas/login`, `/saas/signup` and `/login`, desktop and Pixel 7: the field switches to text, `aria-pressed` is true, the typed value stays, the button is 48×46px.
+
+### Found
+
+| Finding | Risk | Action |
+| --- | --- | --- |
+| `X-Robots-Tag` does not reach public files (`llms.txt`), `/_next/static` or `/_next/image` on Netlify: Next.js header rules apply to pages and the app's route files only. The comment in `next.config.ts` and `docs/deploy.md` said "every response, files included". | Low, and only until launch: none of them is linked as a page, and `SITE_INDEXING=on` ends the noindex. | Comment and `docs/deploy.md` corrected. No behaviour change. |
+| On a 390×664px screen (iPhone 13 size) the badge sits over the end of the hero's location line ("Addis Ababa, Ethiopia · Working globally") at first load, and over the page behind the assistant panel there. | None to act on: the badge is fixed, so it always sits over whatever is at the bottom of the window. The line already runs past the fold on that screen and scrolls clear. Page ends, controls and the panel stay clear. Pixel 7 and iPhone SE are clear at load. | No change. |
+| `/projects` loads 0.5 KB of JavaScript over the 141 KB budget (recorded above). | Low: its mobile median is 98. | No change. |
+
+### Left for the user
+
+- **Rate limit, not too low:** from two networks (a phone on mobile data and a computer), check each gets its own count (`docs/deploy.md` step 7.3). Requests from this container leave through several addresses, so it could not show this.
+- **On a phone:** the assistant with the on-screen keyboard (type and send a question; plan a project to the brief); a short pass with VoiceOver or TalkBack.
+- **In a browser with an inbox:** sign up, confirm the email, log in, Stripe test checkout, Manage billing, cancel, delete the account; password reset.
+- **Launch:** `docs/deploy.md`, "Launch" (domain move, Stripe live, `SITE_INDEXING=on`, Search Console), after the terms and privacy drafts are finished (launch checklist step 4 above).
