@@ -4,7 +4,7 @@ import { useState, type SubmitEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { deleteSaasAccount } from '@/lib/saas-client';
 import { ApiError } from '@/lib/api-client';
-import Input from '@/components/ui/Input';
+import PasswordInput from '@/components/ui/PasswordInput';
 import Button from '@/components/ui/Button';
 import Alert from '@/components/ui/Alert';
 
@@ -39,10 +39,9 @@ export default function DeleteAccountForm({ hasSubscription }: { hasSubscription
           : 'Your account and settings are deleted. This can’t be undone.'}
       </p>
       {error && <Alert variant="error">{error}</Alert>}
-      <Input
+      <PasswordInput
         label="Your password"
         id="delete-account-password"
-        type="password"
         autoComplete="current-password"
         required
         value={password}

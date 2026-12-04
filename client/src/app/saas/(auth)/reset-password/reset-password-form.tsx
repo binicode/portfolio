@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { resetSaasPassword } from '@/lib/saas-client';
 import { ApiError } from '@/lib/api-client';
 import { useLinkToken } from '@/lib/link-token';
-import Input from '@/components/ui/Input';
+import PasswordInput from '@/components/ui/PasswordInput';
 import Button from '@/components/ui/Button';
 import Alert from '@/components/ui/Alert';
 
@@ -50,9 +50,8 @@ export default function ResetPasswordForm() {
       )}
       {error && <Alert variant="error">{error}</Alert>}
 
-      <Input
+      <PasswordInput
         label="New password"
-        type="password"
         autoComplete="new-password"
         required
         minLength={8}
