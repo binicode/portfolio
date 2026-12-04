@@ -971,3 +971,29 @@ In order. Each step says who does it.
 - **Not changed:** the phone menu is a native popover in the top layer, above the badge, so it isn't covered. Putting the panel in the top layer too would cover the badge instead, which the plan keeps on, so the panel moves.
 
 **Checked:** after the change the badge test passes at all four widths (8 tests). Lint, types, 44 unit tests, build, and the full e2e suite on both projects: 188 passed, 24 skipped (tests that set their own sizes run on the desktop project only). Compiled CSS checked for the new `calc()` values. Screenshots at 390 and 1440px with a stand-in badge: the panel's message box and the footer's legal line sit clear above it.
+
+## After Phase 5: the 2026-12-04 audit and fixes
+
+**Brief (user, 2026-12-04):** remove development footprints; add show/hide toggles to every password field; fix the About and Contact links' marking and make the navigation consistent; fix calls to action and touch on tablets; find and fix any other significant usability, responsiveness, accessibility, security or performance issue. No redesign, no architecture change.
+
+### Findings and fixes
+
+| Area | Found | Fix |
+| --- | --- | --- |
+| Footprints | The public footer linked to the admin sign-in on every page. A case study without a write-up said "Full write-up coming soon." The redesign brief sat at the repository root. | Footer link removed (`/login` unchanged, noindex). The case study shows its summary and the planner. Brief moved to `docs/rebuild/phase-5-handover.md`; references updated. No Claude or AI-tool reference is served by the site; `CLAUDE.md`, `.claude/` and `client/AGENTS.md` stay, as they run the workflow (the user's call). |
+| Passwords | Six password fields, none could be shown. | `PasswordInput` (`components/ui`): an eye toggle (48px, `aria-pressed`, `aria-controls`, named "Show password"); spell check, autocorrect and capitalisation off while shown; hidden again on submit. Used by sign-up, log-in, email confirmation, new password, account deletion and the admin sign-in. |
+| Navigation | Only page links were ever marked: About and Contact point to sections, so they never were, and Work kept its line on `/projects` while the contact section was on screen. | One link marked at a time: the section in view (`aria-current="location"`), or else the page (`aria-current="page"`). A section counts while it spans a line 35% down the window; at the page's end the last section showing counts. Same in the phone menu. |
+| Tablets | No overlay blocked any control (hit-tested every control on five tablet profiles). Three causes made taps feel dead: no press state anywhere (`hover:` needs a hovering pointer, so touch showed no change); the pill's and links' raw `:hover` CSS stayed lit after a tap; the assistant's code loaded only on the tap and Suspense held the reveal, 0.4 to 0.9 s of nothing on a throttled tablet. Chart readouts needed a hover. | `:active` steps on buttons, the pill, links, the header's AI button and cards; raw `:hover` only under `(hover: hover)`. The assistant opens at once: the panel if its code is in (now also fetched on press), else a shell in its frame ("Opening the assistant…", focus inside, close works), replaced by the panel without a second entrance; a failed load says so and offers "Try again", and the next opening retries. A tap on a chart point shows its readout. The `/saas` caption says "Hover or tap the charts." |
+
+### Measured
+
+- Throttled tablets (150 ms latency, 200 KB/s, 4× CPU; iPad Mini portrait and landscape, iPad Pro 11, Galaxy Tab S4 portrait and landscape): every opening button shows a dialog 150 to 330 ms after the tap; the panel is ready, message box focused, at about 450 ms. Every CTA and nav link on `/`, `/projects` and `/saas` does what it says.
+- Sideways scrolling and controls under 24px: none on 11 pages at 320, 375, 600, 768, 820, 1024, 1180, 1366 and 1440px (the skip link is 1px until focused, by design).
+- JavaScript (gzip, all scripts before interaction, same local build method for both): home 138.8 → 140.7 KB, `/projects` 139.6 → 141.5, a case study 138.8 → 140.7, `/saas` 149.7 → 153.0. The shell and the section marking cost about 1.9 KB; `/projects` is 0.5 KB over the 141 KB budget. lucide's icon component is a client module (`"use client"` in lucide-react 1.31), so server-rendered icons bring 0.4 KB of it to every page; not worth a change.
+- `npm audit --omit=dev`: 0 in both packages.
+
+### Verification
+
+Lint, types, 44 unit tests, build; full e2e on both projects on the final build: 217 passed, 33 skipped (tests with their own sizes run on the desktop project only). New specs: `password.spec.ts` (each public field, by touch on the phone, hidden on submit, keyboard), `nav.spec.ts` (marking on scroll and across pages, desktop and phone), `tablet.spec.ts` (iPad Mini and Galaxy Tab S4: dialog within a second, focus inside, no stuck hover, cards, chart tap) and a load-failure test in `home.spec.ts`; the account-deletion journey toggles its field. axe (WCAG 2.2 AA) on the failure shell and the log-in form: no violations. Screenshots at 1440px, iPad Mini and Pixel 7 checked by eye.
+
+**Not tested:** real iOS Safari and Android Chrome on hardware (emulated Chromium profiles only; WebKit is not installed). iOS applies `:active` only when a touch listener is on the element or an ancestor; React's root listener covers it, unverified on a device.
