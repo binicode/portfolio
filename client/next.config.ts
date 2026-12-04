@@ -20,9 +20,11 @@ const nextConfig: NextConfig = {
       apiUrl: process.env.NEXT_PUBLIC_API_URL ?? '',
       siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? '',
     });
-    // Before launch (src/lib/indexing.ts) every response says noindex,
-    // files included: the pages' robots meta tag does not cover llms.txt or
-    // the images, and robots.txt lets crawlers in so they can see it.
+    // Before launch (src/lib/indexing.ts) responses say noindex: the pages'
+    // robots meta tag does not cover files, and robots.txt lets crawlers in
+    // so they can see it. On Netlify this reaches pages and the app's route
+    // files (icons, Open Graph image, robots.txt, sitemap), not public files
+    // (llms.txt), /_next/static or /_next/image (checked 2026-12-04).
     if (!indexingAllowed) {
       rules.push({ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
     }

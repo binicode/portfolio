@@ -332,10 +332,14 @@ reports.
        the right value is 3. If the count keeps falling, vary the middle
        entry instead: a new count each time means 2. Then set the result.
    - **Keep-awake:** after 20 quiet minutes the API still answers at once.
-   - **Search engines:** until launch every response, files included, sends
-     `X-Robots-Tag: noindex, nofollow` and pages also say `noindex`.
-     `robots.txt` lets crawlers in, so they can see that, and lists no
-     sitemap.
+   - **Search engines:** until launch pages and the app's own files (icons,
+     the Open Graph image, `robots.txt`, the sitemap) send
+     `X-Robots-Tag: noindex, nofollow`, and pages also say `noindex`. On
+     Netlify, public files (`llms.txt`), scripts and styles under
+     `/_next/static`, and images through `/_next/image` do not get the
+     header (checked 2026-12-04); nothing links to them as pages, and
+     `SITE_INDEXING=on` ends the noindex at launch anyway. `robots.txt` lets
+     crawlers in, so they can see that, and lists no sitemap.
 4. Record the results in `docs/rebuild/phase-4-mvp.md`.
 
 ## Launch (end of Phase 5)
