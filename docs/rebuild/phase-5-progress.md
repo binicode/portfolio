@@ -165,7 +165,7 @@ SEO is only `is-crawlable`: the deliberate pre-launch `noindex`. The hero image 
 ## Step 5: work index, `/projects` (2026-12-02)
 
 **Status:** built and verified locally on `rebuild/phase-5-handover`.
-**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the identity of the approved home redesign; the AI assistant stays the main action; no commerce project added.
+**Brief:** the next page in the order of `phase-5-handover.md` 8.7, in the identity of the approved home redesign; the AI assistant stays the main action; no commerce project added.
 
 ### What changed
 
@@ -213,7 +213,7 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The first product screens
 ## Step 6: case study, `/projects/[slug]` (2026-12-02)
 
 **Status:** built and verified locally on `rebuild/phase-5-handover`.
-**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the approved identity. No case study is published yet, so the page was built and checked with the e2e fixtures and, for the reading layout, a longer sample write-up in a scratch copy of the mock API (never in the repository).
+**Brief:** the next page in the order of `phase-5-handover.md` 8.7, in the approved identity. No case study is published yet, so the page was built and checked with the e2e fixtures and, for the reading layout, a longer sample write-up in a scratch copy of the mock API (never in the repository).
 
 ### What changed
 
@@ -259,7 +259,7 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The page has no image, so
 ## Step 7: Creator Dashboard page, `/saas` (2026-12-02)
 
 **Status:** built and verified locally on `rebuild/phase-5-handover`.
-**Brief:** the next page in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7, in the approved identity. The copy, the demo, the steps, the engineering list and both closing actions are kept; the dashboard itself (inside the demo) is restyled with the dashboard in step 9.
+**Brief:** the next page in the order of `phase-5-handover.md` 8.7, in the approved identity. The copy, the demo, the steps, the engineering list and both closing actions are kept; the dashboard itself (inside the demo) is restyled with the dashboard in step 9.
 
 ### What changed
 
@@ -307,7 +307,7 @@ SEO is only `is-crawlable` (the pre-launch `noindex`). The LCP element is the he
 ## Step 8: Creator Dashboard sign-in pages (2026-12-02)
 
 **Status:** built and verified locally on `rebuild/phase-5-handover`.
-**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/saas/signup`, `/saas/login`, `/saas/forgot-password`, `/saas/reset-password`, `/saas/verify-email` and `/saas/account-deleted`, in the approved identity. Forms, copy, validation and the sign-in flows are unchanged.
+**Brief:** the next pages in the order of `phase-5-handover.md` 8.7: `/saas/signup`, `/saas/login`, `/saas/forgot-password`, `/saas/reset-password`, `/saas/verify-email` and `/saas/account-deleted`, in the approved identity. Forms, copy, validation and the sign-in flows are unchanged.
 
 ### What changed
 
@@ -351,7 +351,7 @@ SEO is only `is-crawlable`: these screens are `noindex` by design, not only befo
 
 ## Step 9: Creator Dashboard and settings
 
-**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/saas/dashboard` (before subscribing, after checkout, and subscribed) and `/saas/dashboard/settings`, in the approved identity. The data, the API calls, the subscription check and the account actions are unchanged.
+**Brief:** the next pages in the order of `phase-5-handover.md` 8.7: `/saas/dashboard` (before subscribing, after checkout, and subscribed) and `/saas/dashboard/settings`, in the approved identity. The data, the API calls, the subscription check and the account actions are unchanged.
 
 ### What changed
 
@@ -404,7 +404,7 @@ SEO is only `is-crawlable`: the dashboard is private and `noindex` by design.
 
 ## Step 10: portfolio admin
 
-**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: the admin sign-in (`/login`), the project list (`/dashboard`), new and edit project, and the planner's inquiries (`/dashboard/inquiries`), in the approved identity. The API calls, the session check (`requireAdminSession` in the layout and every data function) and the admin cookie are unchanged.
+**Brief:** the next pages in the order of `phase-5-handover.md` 8.7: the admin sign-in (`/login`), the project list (`/dashboard`), new and edit project, and the planner's inquiries (`/dashboard/inquiries`), in the approved identity. The API calls, the session check (`requireAdminSession` in the layout and every data function) and the admin cookie are unchanged.
 
 ### What changed
 
@@ -454,7 +454,7 @@ SEO is only `is-crawlable`: the admin is `noindex` by design.
 
 ## Step 11: privacy, terms and not-found
 
-**Brief:** the next pages in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: `/privacy`, `/terms` and the not-found page, with the error screens that share its layout, in the approved identity. The wording of the privacy and terms pages is unchanged.
+**Brief:** the next pages in the order of `phase-5-handover.md` 8.7: `/privacy`, `/terms` and the not-found page, with the error screens that share its layout, in the approved identity. The wording of the privacy and terms pages is unchanged.
 
 ### What changed
 
@@ -501,7 +501,7 @@ SEO is only `is-crawlable`, the pre-launch `noindex`. Lighthouse does not score 
 
 ## Step 12: the assistant panel
 
-**Brief:** the last section in the order of `PORTFOLIO-REDESIGN-HANDOVER.md` 8.7: the assistant panel's look, with its behaviour unchanged. It opens from every "Talk to my AI" and planner button (`requestOpenChat`), so it is the site's main action. Its copy, the planner's questions, the enquiry form's two fields and privacy line, the focus handling and the ARIA are unchanged.
+**Brief:** the last section in the order of `phase-5-handover.md` 8.7: the assistant panel's look, with its behaviour unchanged. It opens from every "Talk to my AI" and planner button (`requestOpenChat`), so it is the site's main action. Its copy, the planner's questions, the enquiry form's two fields and privacy line, the focus handling and the ARIA are unchanged.
 
 ### What changed
 
@@ -941,6 +941,9 @@ In order. Each step says who does it.
 | 9 | QA suite `e2e/qa/saas.qa.ts` assumes sign-up signs in | Still open; the suite is not part of CI and needs a database | Claude, when the QA suite next runs |
 | 10 | Launch | The checklist above | User |
 | 11 | `cross-spawn` alerts | Fixed on this branch (7.1.2 in both lockfiles); the alerts close when it merges | Done |
+| 12 | `YOUTUBE_API_KEY` on Render | Open. Not set on the live API, so a dashboard that adds a YouTube channel shows "YouTube didn't respond" (seen 2026-12-04 with a demo account). Needed before live payments: the product sells YouTube numbers | User: a YouTube Data API v3 key, in Render's Environment (`docs/deploy.md`, "Launch", step 1) |
+| 13 | Stripe product names | The sandbox's product is "Brand Monitor Pro sandbox" with a "Pro Plan" price and a description of features the dashboard doesn't have; Checkout and the customer portal show them. The live product needs the right name and description | User, in Stripe (`docs/deploy.md`, "Launch", step 1) |
+| 14 | Test-mode subscribers at the switch to live keys | Access is read from the database, so an account subscribed in test mode stays active after the switch with no live subscription, and its "Manage billing" fails. The demo account from the 2026-12-04 recordings is one | User: delete such accounts from their settings before switching (`docs/deploy.md`, "Launch", step 1) |
 
 **From Phase 5:** the footer's Email link appears once `NEXT_PUBLIC_CONTACT_EMAIL` is set in Netlify (optional); an unknown project's 404 page needs JavaScript to show its content (Next.js behaviour, revisit on a later release); the CSP allows inline scripts (older than Phase 5, for after launch); the JavaScript budget is not met on `/saas`, the sign-in screens and the dashboard (the framework's own share), and mobile Lighthouse 95+ is not met on every run for the home page and `/projects` (re-measured on the host in step 3).
 
@@ -968,3 +971,29 @@ In order. Each step says who does it.
 - **Not changed:** the phone menu is a native popover in the top layer, above the badge, so it isn't covered. Putting the panel in the top layer too would cover the badge instead, which the plan keeps on, so the panel moves.
 
 **Checked:** after the change the badge test passes at all four widths (8 tests). Lint, types, 44 unit tests, build, and the full e2e suite on both projects: 188 passed, 24 skipped (tests that set their own sizes run on the desktop project only). Compiled CSS checked for the new `calc()` values. Screenshots at 390 and 1440px with a stand-in badge: the panel's message box and the footer's legal line sit clear above it.
+
+## After Phase 5: the 2026-12-04 audit and fixes
+
+**Brief (user, 2026-12-04):** remove development footprints; add show/hide toggles to every password field; fix the About and Contact links' marking and make the navigation consistent; fix calls to action and touch on tablets; find and fix any other significant usability, responsiveness, accessibility, security or performance issue. No redesign, no architecture change.
+
+### Findings and fixes
+
+| Area | Found | Fix |
+| --- | --- | --- |
+| Footprints | The public footer linked to the admin sign-in on every page. A case study without a write-up said "Full write-up coming soon." The redesign brief sat at the repository root. | Footer link removed (`/login` unchanged, noindex). The case study shows its summary and the planner. Brief moved to `docs/rebuild/phase-5-handover.md`; references updated. No Claude or AI-tool reference is served by the site. At the user's request, `CLAUDE.md`, `client/CLAUDE.md`, `client/AGENTS.md` and `.claude/` (settings and the `ui-ux-pro-max` skill) were then removed from the repository and are ignored by git; they remain in its history. |
+| Passwords | Six password fields, none could be shown. | `PasswordInput` (`components/ui`): an eye toggle (48px, `aria-pressed`, `aria-controls`, named "Show password"); spell check, autocorrect and capitalisation off while shown; hidden again on submit. Used by sign-up, log-in, email confirmation, new password, account deletion and the admin sign-in. |
+| Navigation | Only page links were ever marked: About and Contact point to sections, so they never were, and Work kept its line on `/projects` while the contact section was on screen. | One link marked at a time: the section in view (`aria-current="location"`), or else the page (`aria-current="page"`). A section counts while it spans a line 35% down the window; at the page's end the last section showing counts. Same in the phone menu. |
+| Tablets | No overlay blocked any control (hit-tested every control on five tablet profiles). Three causes made taps feel dead: no press state anywhere (`hover:` needs a hovering pointer, so touch showed no change); the pill's and links' raw `:hover` CSS stayed lit after a tap; the assistant's code loaded only on the tap and Suspense held the reveal, 0.4 to 0.9 s of nothing on a throttled tablet. Chart readouts needed a hover. | `:active` steps on buttons, the pill, links, the header's AI button and cards; raw `:hover` only under `(hover: hover)`. The assistant opens at once: the panel if its code is in (now also fetched on press), else a shell in its frame ("Opening the assistant…", focus inside, close works), replaced by the panel without a second entrance; a failed load says so and offers "Try again", and the next opening retries. A tap on a chart point shows its readout. The `/saas` caption says "Hover or tap the charts." |
+
+### Measured
+
+- Throttled tablets (150 ms latency, 200 KB/s, 4× CPU; iPad Mini portrait and landscape, iPad Pro 11, Galaxy Tab S4 portrait and landscape): every opening button shows a dialog 150 to 330 ms after the tap; the panel is ready, message box focused, at about 450 ms. Every CTA and nav link on `/`, `/projects` and `/saas` does what it says.
+- Sideways scrolling and controls under 24px: none on 11 pages at 320, 375, 600, 768, 820, 1024, 1180, 1366 and 1440px (the skip link is 1px until focused, by design).
+- JavaScript (gzip, all scripts before interaction, same local build method for both): home 138.8 → 140.7 KB, `/projects` 139.6 → 141.5, a case study 138.8 → 140.7, `/saas` 149.7 → 153.0. The shell and the section marking cost about 1.9 KB; `/projects` is 0.5 KB over the 141 KB budget. lucide's icon component is a client module (`"use client"` in lucide-react 1.31), so server-rendered icons bring 0.4 KB of it to every page; not worth a change.
+- `npm audit --omit=dev`: 0 in both packages.
+
+### Verification
+
+Lint, types, 44 unit tests, build; full e2e on both projects on the final build: 217 passed, 33 skipped (tests with their own sizes run on the desktop project only). New specs: `password.spec.ts` (each public field, by touch on the phone, hidden on submit, keyboard), `nav.spec.ts` (marking on scroll and across pages, desktop and phone), `tablet.spec.ts` (iPad Mini and Galaxy Tab S4: dialog within a second, focus inside, no stuck hover, cards, chart tap) and a load-failure test in `home.spec.ts`; the account-deletion journey toggles its field. axe (WCAG 2.2 AA) on the failure shell and the log-in form: no violations. Screenshots at 1440px, iPad Mini and Pixel 7 checked by eye.
+
+**Not tested:** real iOS Safari and Android Chrome on hardware (emulated Chromium profiles only; WebKit is not installed). iOS applies `:active` only when a touch listener is on the element or an ancestor; React's root listener covers it, unverified on a device.

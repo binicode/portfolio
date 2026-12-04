@@ -139,10 +139,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </header>
 
       <div className="container-page py-section">
-        {/* The write-up comes first in the source, so it is read before the planner; from 1280px the planner sits on the left, sticky. */}
-        <div className="grid gap-12 xl:grid-cols-12 xl:gap-8">
-          <div className="xl:col-span-7 xl:col-start-6 xl:row-start-1">
-            {blocks.length > 0 ? (
+        {blocks.length > 0 ? (
+          // The write-up comes first in the source, so it is read before the planner; from 1280px the planner sits on the left, sticky.
+          <div className="grid gap-12 xl:grid-cols-12 xl:gap-8">
+            <div className="xl:col-span-7 xl:col-start-6 xl:row-start-1">
               <div className="case-study">
                 {blocks.map((block, i) => {
                   if (block.type === 'heading') {
@@ -165,14 +165,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   return <p key={i}>{block.text}</p>;
                 })}
               </div>
-            ) : (
-              <p className="max-w-[36rem] text-foreground/80">Full write-up coming soon.</p>
-            )}
+            </div>
+            <div className="xl:col-span-4 xl:row-start-1">
+              <ProjectCta techStack={project.techStack} className="max-w-[38rem] xl:sticky xl:top-[calc(var(--header-h)+2rem)]" />
+            </div>
           </div>
-          <div className="xl:col-span-4 xl:row-start-1">
-            <ProjectCta techStack={project.techStack} className="max-w-[38rem] xl:sticky xl:top-[calc(var(--header-h)+2rem)]" />
-          </div>
-        </div>
+        ) : (
+          // No write-up yet: the summary above says what it is, and the planner follows.
+          <ProjectCta techStack={project.techStack} className="max-w-[38rem]" />
+        )}
 
         {next && (
           <nav aria-label="Next case study" className="mt-[var(--section)]">

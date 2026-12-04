@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Route } from '@playwright/test';
 import { expectHitTarget } from './support';
 
 const HEADLINE = 'Ideas into intelligent digital products.';
@@ -104,4 +104,23 @@ test('each capability asks the assistant about it', async ({ page, isMobile }) =
   const tile = capabilities.getByRole('button', { name: /^AI engineering/ });
   await (isMobile ? tile.tap() : tile.click());
   await expect(message(page)).toHaveValue('How does your AI knowledge assistant work?');
+});
+
+test("if the assistant's code cannot load, the panel says so and loads when asked again", async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const scripts = '**/_next/static/chunks/*.js';
+  const offline = (route: Route) => route.abort('internetdisconnected');
+  await page.route(scripts, offline);
+  const entry = page.locator('#assistant-entry');
+  await entry.click();
+  const shell = page.getByRole('dialog', { name: 'Portfolio assistant' });
+  await expect(shell.getByRole('alert')).toContainText('did not load');
+  // Closing and opening again tries again; so does "Try again".
+  await shell.getByRole('button', { name: 'Close assistant' }).click();
+  await expect(entry).toBeFocused();
+  await entry.click();
+  await expect(shell.getByRole('alert')).toContainText('did not load');
+  await page.unroute(scripts, offline);
+  await shell.getByRole('button', { name: 'Try again' }).click();
+  await expect(message(page)).toBeFocused();
 });

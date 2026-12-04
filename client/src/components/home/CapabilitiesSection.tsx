@@ -47,7 +47,7 @@ export default function CapabilitiesSection() {
               <OpenChatButton
                 mode="chat"
                 question={question}
-                className="glass group flex h-full min-h-[8.5rem] w-full flex-col items-center justify-center gap-4 rounded-panel px-3 py-5 text-center transition-[border-color] duration-200 hover:border-primary/45"
+                className="glass group flex h-full min-h-[8.5rem] w-full flex-col items-center justify-center gap-4 rounded-panel px-3 py-5 text-center transition-[border-color] duration-200 hover:border-primary/45 active:border-primary/45"
               >
                 <Icon
                   aria-hidden="true"

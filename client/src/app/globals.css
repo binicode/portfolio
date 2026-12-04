@@ -232,7 +232,9 @@
 }
 
 /* Text link: the text keeps its colour and contrast; the underline turns
-   to the path colour and thickens on hover. */
+   to the path colour and thickens on hover, or while pressed on a touch
+   screen (hover only where a pointer can hover, so a tap leaves no stuck
+   state). */
 @utility link {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -240,7 +242,14 @@
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   transition: text-decoration-color 150ms var(--ease-out);
 
-  &:hover {
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: var(--path);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  &:active {
     text-decoration-color: var(--path);
     text-decoration-thickness: 2px;
   }
@@ -279,7 +288,10 @@
 }
 
 /* The pill call to action: the label, then an aqua disc holding an icon.
-   Hover brightens the edge and adds an aqua glow; the icon nudges along. */
+   Hover brightens the edge and adds an aqua glow; the icon nudges along.
+   Hover applies only where a pointer can hover; a press shows the same edge
+   and glow, so a tap on a touch screen answers at once and leaves nothing
+   stuck on. */
 @layer components {
   .cta-pill {
     display: inline-flex;
@@ -303,11 +315,24 @@
       box-shadow 200ms var(--ease-out);
   }
 
-  .cta-pill:hover {
+  .cta-pill:active {
     border-color: var(--primary);
     box-shadow:
-      0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent),
+      0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent),
       0 12px 40px -12px color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+
+  @media (hover: hover) {
+    .cta-pill:hover {
+      border-color: var(--primary);
+      box-shadow:
+        0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent),
+        0 12px 40px -12px color-mix(in srgb, var(--primary) 60%, transparent);
+    }
+
+    .cta-pill:hover .cta-disc > svg {
+      transform: translateX(2px);
+    }
   }
 
   .cta-disc {
@@ -324,10 +349,6 @@
 
   .cta-disc > svg {
     transition: transform 200ms var(--ease-out);
-  }
-
-  .cta-pill:hover .cta-disc > svg {
-    transform: translateX(2px);
   }
 
   /* The main action: the assistant. Filled with a soft aqua light, so it

@@ -23,7 +23,7 @@ export default function DashboardPreview({
         <DashboardBody stats={SAMPLE_STATS} account={SAMPLE_ACCOUNT} variant="demo" demoCta={cta} />
       </PreviewWindow>
       <figcaption className="mt-3 text-caption text-muted-foreground">
-        Live demo, sample data. Hover the charts.
+        Live demo, sample data. Hover or tap the charts.
       </figcaption>
     </figure>
   );

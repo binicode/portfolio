@@ -98,9 +98,6 @@ export default function SiteFooter() {
             <Link href="/terms" className="inline-flex min-h-11 items-center transition-colors hover:text-foreground">
               Terms
             </Link>
-            <Link href="/login" className="inline-flex min-h-11 items-center transition-colors hover:text-foreground" rel="nofollow">
-              Admin
-            </Link>
           </div>
         </div>
       </div>

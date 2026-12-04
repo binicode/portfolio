@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { loginSaasUser } from '@/lib/saas-client';
 import { ApiError } from '@/lib/api-client';
 import Input from '@/components/ui/Input';
+import PasswordInput from '@/components/ui/PasswordInput';
 import Button from '@/components/ui/Button';
 import Alert from '@/components/ui/Alert';
 
@@ -49,9 +50,8 @@ export default function SaasLoginForm() {
         onChange={(e) => setEmail(e.target.value)}
       />
 
-      <Input
+      <PasswordInput
         label="Password"
-        type="password"
         autoComplete="current-password"
         required
         value={password}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { registerSaasUser } from '@/lib/saas-client';
 import { ApiError } from '@/lib/api-client';
 import Input from '@/components/ui/Input';
+import PasswordInput from '@/components/ui/PasswordInput';
 import Button from '@/components/ui/Button';
 import Alert from '@/components/ui/Alert';
 
@@ -69,9 +70,8 @@ export default function SaasSignupForm() {
         onChange={(e) => setEmail(e.target.value)}
       />
 
-      <Input
+      <PasswordInput
         label="Password"
-        type="password"
         autoComplete="new-password"
         required
         minLength={8}

@@ -295,8 +295,12 @@ test('deleting the account from settings', async ({ page }) => {
 
   const password = page.getByLabel('Your password');
   await password.fill('wrong-password');
+  // Its show/hide toggle, like every password field's (password.spec.ts).
+  await page.getByRole('button', { name: 'Show password' }).click();
+  await expect(password).toHaveAttribute('type', 'text');
   await page.getByRole('button', { name: 'Delete my account' }).click();
   await expect(page.getByText('That password is not right.')).toBeVisible();
+  await expect(password).toHaveAttribute('type', 'password');
 
   await password.fill('fixture-password-1');
   await page.getByRole('button', { name: 'Delete my account' }).click();

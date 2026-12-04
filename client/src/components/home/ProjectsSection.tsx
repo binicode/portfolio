@@ -42,7 +42,7 @@ export default function ProjectsSection() {
             return (
               <li
                 key={project.name}
-                className="glass group relative flex flex-col overflow-hidden rounded-panel transition-[border-color] duration-200 hover:border-primary/40"
+                className="glass group relative flex flex-col overflow-hidden rounded-panel transition-[border-color] duration-200 hover:border-primary/40 active:border-primary/40"
               >
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-subtle">
                   <StaticImage

@@ -16,7 +16,7 @@ export interface ChartFrameProps {
  * Makes a server-rendered chart keyboard-readable. Focus it, then use the
  * arrow keys (Home/End to jump, Escape to leave): the active point gets
  * `data-active`, which shows the same readout as hovering, and its value is
- * announced. The plot itself stays server-rendered; this island only moves
+ * announced. On a touch screen a tap on a point does the same. The plot itself stays server-rendered; this island only moves
  * attributes and owns the live region.
  */
 export default function ChartFrame({ label, readouts, className = '', children }: ChartFrameProps) {
@@ -52,14 +52,26 @@ export default function ChartFrame({ label, readouts, className = '', children }
       frame.removeAttribute('data-tips-hidden');
       document.removeEventListener('keydown', onKey);
     };
+    // A touch screen has no hover: a tap on a point shows its readout, as the
+    // arrow keys do, until another point is tapped or the tap lands elsewhere
+    // (the frame loses focus).
+    const onDown = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') return;
+      const slot = (event.target as Element).closest('[data-slot]');
+      const slots = [...frame.querySelectorAll('[data-slot]')];
+      const index = slot ? slots.indexOf(slot) : -1;
+      setActive(index < 0 ? null : index);
+    };
     frame.addEventListener('pointerenter', onEnter);
     frame.addEventListener('pointerover', onOver);
     frame.addEventListener('pointerleave', onLeave);
+    frame.addEventListener('pointerdown', onDown);
     return () => {
       document.removeEventListener('keydown', onKey);
       frame.removeEventListener('pointerenter', onEnter);
       frame.removeEventListener('pointerover', onOver);
       frame.removeEventListener('pointerleave', onLeave);
+      frame.removeEventListener('pointerdown', onDown);
     };
   }, []);
 
