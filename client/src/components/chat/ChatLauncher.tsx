@@ -47,6 +47,8 @@ export default function ChatLauncher() {
   const close = useCallback(() => {
     setIsOpen(false);
     setShellShown(false);
+    // A failed load is tried again on the next opening.
+    setLoadFailed(false);
     const opener = openerRef.current;
     openerRef.current = null;
     opener?.focus();
@@ -69,9 +71,10 @@ export default function ChatLauncher() {
     return () => window.removeEventListener(OPEN_CHAT_EVENT, onRequest);
   }, [open]);
 
-  // Opened before the code was in: fetch it (again, after "Try again").
+  // Open before the code is in: fetch it (again after "Try again", or on
+  // the next opening after a failure).
   useEffect(() => {
-    if (!hasOpened || Panel) return;
+    if (!isOpen || Panel) return;
     let cancelled = false;
     loadPanel().then(
       (module) => {
@@ -84,7 +87,7 @@ export default function ChatLauncher() {
     return () => {
       cancelled = true;
     };
-  }, [hasOpened, Panel, attempt]);
+  }, [isOpen, Panel, attempt]);
 
   if (!hasOpened) return null;
 
