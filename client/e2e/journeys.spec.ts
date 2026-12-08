@@ -120,6 +120,36 @@ test('the assistant keeps keyboard focus inside while open', async ({ page, isMo
   await expect(talk).toBeFocused();
 });
 
+test('a question sent before the earlier thread has loaded keeps its answer', async ({ page }) => {
+  // The earlier thread (GET .../chat/:id) arrives only once the question has
+  // been sent, just before its answer streams in: as on a slow network or a
+  // waking API. It used to replace the thread, and the answer then crashed the page.
+  const errors = collectPageErrors(page);
+  let releaseHistory!: () => void;
+  const historyHeld = new Promise<void>((resolve) => (releaseHistory = resolve));
+  await page.route(/\/api\/ai-chat\/chat\/[^/?]+$/, async (route) => {
+    await historyHeld;
+    await route.fulfill({ response: await route.fetch() });
+  });
+  await page.route(/\/api\/ai-chat\/chat$/, async (route) => {
+    const history = page.waitForResponse(/\/api\/ai-chat\/chat\/[^/?]+$/);
+    releaseHistory();
+    await history;
+    await page.waitForTimeout(200);
+    await route.continue();
+  });
+
+  await page.goto('/');
+  await page.getByRole('banner').getByRole('button', { name: 'Talk to my AI' }).click();
+  const dialog = assistant(page);
+  await dialog.getByRole('textbox', { name: 'Message' }).fill('What have you shipped?');
+  await dialog.getByRole('button', { name: 'Send message' }).click();
+
+  await expect(dialog.getByText('Fixture answer: two live products run on this site.')).toBeVisible();
+  await expect(dialog.getByText('What have you shipped?')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('phone: the header opens the assistant, and closing it returns there', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'touch journey');
   await page.goto('/');

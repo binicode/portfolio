@@ -65,17 +65,20 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
   }
 
   // Load the visitor's previous thread once, when the panel first mounts.
+  // It can arrive after the visitor has already asked something (a slow
+  // network, or the API waking up): then the new exchange stays and the
+  // earlier thread isn't shown, since replacing it would drop the answer
+  // being written. The API still has the earlier thread as context.
   useEffect(() => {
     let cancelled = false;
     getChatHistory(sessionId)
       .then((history) => {
         if (cancelled) return;
-        setMessages(
-          history.messages.map((message: ChatMessage) => ({
-            role: message.role,
-            content: message.content,
-          })),
-        );
+        const earlier = history.messages.map((message: ChatMessage) => ({
+          role: message.role,
+          content: message.content,
+        }));
+        setMessages((current) => (current.length > 0 ? current : earlier));
       })
       .catch(() => {
         // No history yet, or the API is unreachable: start with an empty thread.
@@ -117,11 +120,12 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
     setInput('');
     setIsStreaming(true);
 
+    // Updates the answer being written: the last message, if it is the assistant's.
     const updateLast = (fn: (last: DisplayMessage) => DisplayMessage) =>
       setMessages((prev) => {
-        const next = [...prev];
-        next[next.length - 1] = fn(next[next.length - 1]);
-        return next;
+        const last = prev.at(-1);
+        if (last?.role !== 'assistant') return prev;
+        return [...prev.slice(0, -1), fn(last)];
       });
 
     try {
