@@ -1187,14 +1187,14 @@ Lint, types, 44 unit tests, build; full e2e on both projects on the final build:
 ### Checked on the live site
 
 - `https://biniyam.com` and `https://www.biniyam.com` are served by Netlify over HTTPS. `http://` redirects to `https://`, keeping the path and query.
-- `www` redirects to the bare domain: Netlify's primary domain is `biniyam.com`. The site's canonical address is `https://www.biniyam.com`; see "Left for the owner".
+- At first `www` redirected to the bare domain (Netlify's primary was `biniyam.com`). The owner then made `www.biniyam.com` the primary, the site's canonical address: `https://biniyam.com/projects?x=1` now redirects (301) to `https://www.biniyam.com/projects?x=1`.
 - Some DNS resolvers still returned the old Vercel records about 15 minutes after the switch (the old `www` record had a 30-minute TTL), so a few requests still reached the old site.
-- `new.biniyam.com` no longer answers: Netlify's certificate no longer covers it, but its `CNAME` remains.
+- `new.biniyam.com` no longer answers, and its `CNAME` is gone from DNS (the owner deleted it).
 - Search engines are still asked not to index the site: responses carry `X-Robots-Tag: noindex, nofollow`, and `robots.txt` has no `Sitemap:` line. The build that is live doesn't have `SITE_INDEXING=on`.
 
 ### Left for the owner
 
-- **Netlify:** set `www.biniyam.com` as the primary domain, so the bare domain redirects to `www`, matching the site's canonical address. Then make sure `SITE_INDEXING=on` is set for production, and trigger a deploy.
-- **Namecheap:** delete the `new` `CNAME` record. It points at the Netlify site, which no longer claims the name.
+- **Netlify:** ~~set `www.biniyam.com` as the primary domain~~ (done). Make sure `SITE_INDEXING=on` is set for production, and trigger a deploy.
+- **Namecheap:** ~~delete the `new` `CNAME` record~~ (done).
 - **Vercel:** remove `biniyam.com` and `www.biniyam.com` from the old project `biniyam-portfolio` (Settings > Domains), an hour or so after the switch. Vercel's tools available here can't remove a domain.
 - **Search Console:** add the site once indexing is on.

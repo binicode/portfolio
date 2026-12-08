@@ -241,16 +241,16 @@ Render sets `PORT` itself.
 
 **Domain List > Manage > Advanced DNS.**
 
-**Until launch.** `biniyam.com` and `www.biniyam.com` keep pointing at the old
-site on Vercel (an `A` record on `@` and a `CNAME` on `www`). Leave both
-alone: the new site runs on `new.biniyam.com` until launch, so search engines
-keep the old site, and accounts can still be tested on a `biniyam.com`
-address (the API's cookies and CORS need one). At launch, the **Launch**
-section replaces those two records.
+**Since launch (2026-12-08)** `@` and `www` point at Netlify (the first two
+rows below). Until then they pointed at the old site on Vercel, and the new
+site ran on `new.biniyam.com` (a `CNAME` to `portfolio-dser.netlify.app`,
+deleted after the switch), so search engines kept the old site while
+accounts could still be tested on a `biniyam.com` address (the API's cookies
+and CORS need one).
 
 **Before adding anything:**
 
-- Remove any `AAAA` record on `@`, `www`, `new` or `api`: neither Netlify
+- Remove any `AAAA` record on `@`, `www` or `api`: neither Netlify
   nor Render supports IPv6.
 - **Check Mail Settings.** If it is set to Email Forwarding or Gmail and you
   receive mail at `@biniyam.com`, switching it to **Custom MX** (needed only
@@ -261,7 +261,8 @@ section replaces those two records.
 
 | Type | Host | Value | TTL | For |
 | --- | --- | --- | --- | --- |
-| CNAME | `new` | `portfolio-dser.netlify.app` | Automatic | the new site, until launch |
+| ALIAS | `@` | `apex-loadbalancer.netlify.com` | 5 min | `biniyam.com`, which redirects to `www` |
+| CNAME | `www` | `portfolio-dser.netlify.app` | Automatic | the site |
 | CNAME | `api` | `biniyam-api.onrender.com` | 1 min | the API |
 | *as shown by Resend* | e.g. `send.mail`, `resend._domainkey.mail` | exactly as shown in Resend's **Records** tab | Automatic | sending email |
 | TXT | `_dmarc.mail` | `v=DMARC1; p=none;` | Automatic | email authentication policy for `mail.biniyam.com`, the sending domain; add once Resend shows the domain as verified |
@@ -312,8 +313,8 @@ reports.
 
    Until then the assistant answers from the whole built-in knowledge base,
    matched by keyword instead of meaning.
-3. **Check in a real browser** on `https://new.biniyam.com` (`www` from
-   launch):
+3. **Check in a real browser** on `https://www.biniyam.com`
+   (`new.biniyam.com` before launch):
    - `https://api.biniyam.com/health` answers `"database":"connected"`.
    - **Sign-up:** the confirmation email arrives from `mail.biniyam.com`, and
      its link with your password signs in.
@@ -373,20 +374,18 @@ reports.
    - **Render:** `CLIENT_ORIGIN` is `https://www.biniyam.com,https://biniyam.com`,
      set through Render's API and in `render.yaml`. Both addresses pass the
      API's CORS check; any other origin is refused.
-   - **Netlify's primary domain is `biniyam.com`:** `www` redirects to it.
-     The site's own address (`NEXT_PUBLIC_SITE_URL`, its canonical links,
-     sitemap and Open Graph URLs) is `https://www.biniyam.com`, and Netlify
-     recommends a subdomain as the primary domain with external DNS. Set
-     `www.biniyam.com` as the primary domain (Domain management, its
-     **Options**), so that `biniyam.com` redirects to `www`.
-   - **`new.biniyam.com`** is no longer on Netlify (its certificate no
-     longer covers it), but its `CNAME` still points at the site. Delete
-     the `new` record in Namecheap: a record left pointing at a host that
-     doesn't claim the name can be taken over by whoever adds the name to
-     their own site there.
+   - **Netlify's primary domain is `www.biniyam.com`,** the site's own
+     address (`NEXT_PUBLIC_SITE_URL`, its canonical links, sitemap and Open
+     Graph URLs). `https://biniyam.com` redirects to it (301), keeping the
+     path and query. At first the bare domain was the primary, with `www`
+     redirecting to it; the owner swapped them the same day.
+   - **`new.biniyam.com`** is gone: off Netlify, and its `CNAME` deleted in
+     Namecheap (a record left pointing at a host that no longer claims the
+     name can be taken over by whoever adds the name there).
    - **Vercel:** `biniyam.com` and `www.biniyam.com` are still on the old
-     project (`biniyam-portfolio`). Remove them (Settings > Domains) once
-     DNS caches have expired, an hour or so after the switch.
+     project (`biniyam-portfolio`), though DNS no longer sends anyone
+     there. Remove them (the project's Settings > Domains): Vercel's tools
+     available to Claude can't remove a domain.
 1. **Stripe stays in test mode.** The owner's decision (2026-12-04): the
    Creator Dashboard takes no real payment. Don't switch to live keys: the
    API refuses them (step 5.4). The site says so in one note, "Test mode"
