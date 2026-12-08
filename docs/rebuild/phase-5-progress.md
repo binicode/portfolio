@@ -1107,3 +1107,63 @@ Lint, types, 44 unit tests, build; full e2e on both projects on the final build:
   - The proclamation's text could not be read from this container.
   - Check registration and transfers with the Authority or a lawyer.
 - **Review:** these are plain-language drafts, not legal advice. A lawyer's read is advised.
+
+## After the merge: test mode, data and privacy notices (2026-12-08)
+
+**Brief (user):** label the test flows clearly (Stripe test mode, livemode: false, no real money, use test or non-sensitive details); collect and keep less; publish a short plain-language privacy and data notice; warn visitors not to put sensitive or confidential data into the AI chat. Then merge and make the final deploy.
+
+### What changed
+
+- **No real payment, enforced.** The API refuses a live Stripe key (`sk_live_`, `rk_live_`): billing answers 503 and logs why. A live-mode webhook event never grants access (`stripe-events.ts`, `stripe.service.ts`).
+- **Checkout says it is a test.** The Checkout Session carries `custom_text.submit`: Stripe test mode (livemode: false), no real money, the test card, no real card or sensitive details.
+- **One "Test mode" note** (`components/saas/TestModeNotice.tsx`), with what to enter on each screen:
+  - `/saas`, under the hero's buttons;
+  - sign-up, which now also links the terms and the privacy notice (the terms say "by creating an account you agree", and the form never linked them);
+  - the dashboard's subscribe screen;
+  - Settings > Billing.
+- **The chat.** Under the message box: don't share sensitive personal data or confidential client details; chats are kept 30 days and sent to AI providers; a link to how chats are handled. The box points at the note (`aria-describedby`), so screen readers hear it too. The planner's opening line asks for general details, without confidential client information.
+- **Keeping less, for less time.** The API deletes Creator Dashboard accounts on its own, at start and every 6 hours (`account-retention.ts`):
+  - an unconfirmed account 7 days after its last sign-up (its link lasts 24 hours);
+  - a confirmed account after 6 months without a sign-in, with its Stripe test customer. Accounts confirmed before sign-ins were recorded start counting at the first sweep.
+  - Sign-ins are recorded (`lastSignInAt`) on log-in, email confirmation and password reset. A session lasts at most 7 days, so an account in use signs in again long before.
+  - An account Stripe can't remove stays, and the next sweep tries again. Only counts are logged.
+  - Account deletion in Settings and the sweep share one function (`removeAccount`).
+- **What is collected was already minimal:** sign-up asks for an email and a password; the planner for a name and an email or LinkedIn profile; the chat for nothing. Nothing was removed.
+- **Privacy page** (updated 8 December 2026):
+  - A new first section, **In short**: what is collected, why, how it is protected, how long it is kept, what not to share, and how to ask for a copy, a correction or deletion.
+  - **The assistant:** depending on the plan in use, Google and Voyage AI may keep what they receive and use it to improve their services, which can include people reviewing it; so don't type sensitive or confidential details.
+  - **Creator Dashboard accounts:** the last sign-in is listed; test mode (livemode: false); the 7-day and 6-month deletions.
+- **Terms** (updated 8 December 2026): livemode: false and no real money in The subscription; no sensitive personal data in Your account; the automatic deletions in Ending and changes.
+- **My demo account** from the 2026-12-04 recordings was deleted through the live API's own Delete account (it had an active test subscription; its Stripe test customer went with it). Its local credentials were removed.
+- **`docs/deploy.md`:** step 5.4 describes the live-key refusal and the Checkout note. Launch step 1 lists where the note appears, and adds test-data cleanup and the AI providers' data use.
+
+### Why these choices
+
+- **A refusal in code, not only a rule in the docs.** A live key pasted by mistake would otherwise charge real cards, which the owner ruled out.
+- **The note at each step where data or a card is entered,** because visitors reach the sign-up and Checkout from different places.
+- **Checkout's own text,** because the payment page is Stripe's and the site's notes don't show there.
+- **The Gemini wording says "depending on the plan".** Google's terms say content sent to the unpaid Gemini API can be used to improve its products and read by human reviewers, and ask that no sensitive, confidential or personal information be sent there. Which tier the key uses is the owner's to check.
+- **6 months for unused accounts** balances a demo people come back to with not keeping accounts forever. **7 days for unconfirmed ones,** since they can't be used once their 24-hour link has passed.
+- **A sweep in the API, not a TTL index:** an account also has a Stripe customer and links to delete, and MongoDB's TTL can't skip confirmed accounts.
+
+### Verification
+
+- Lint and types pass in both packages. 44 client unit tests and 153 server tests pass, including the new `account-retention.db.test.ts`:
+  - an unconfirmed account goes after 7 days with its link, and a recent one stays;
+  - log-in and email confirmation record the sign-in;
+  - a confirmed account goes after 6 months without a sign-in, and one confirmed before sign-ins were recorded starts counting now;
+  - an account Stripe can't remove stays.
+- `stripe-events.test.ts` checks the live-key test and that live-mode events grant nothing. `billing.db.test.ts` checks that Checkout is created with the test-mode note.
+- The build succeeds. E2E for axe, home, journeys, legal, pages, the sign-in frame and SaaS, on both projects: 142 passed, 8 skipped. New checks:
+  - the "Test mode" note on `/saas`, sign-up and the subscribe screen;
+  - sign-up's links to the terms and the privacy notice;
+  - the chat box's description and its link;
+  - the privacy summary's six points.
+- Screenshots of the notes at 1280px and on a Pixel 7 were checked by eye.
+- On the live API, my demo account's log-in answered 200, the delete 200, and a log-in afterwards 401.
+
+### Left for the user
+
+- **Test data:** delete any test briefs in the admin's Inquiries, and any other test accounts in Settings > Delete account.
+- **AI providers:** check whether the Gemini key is on the paid tier; turn off training on your data in Voyage AI if it is offered.
+- The items from 2026-12-04 still apply: the contact address, the Stripe product name and portal setting, the knowledge-base re-seed, and the Ethiopian data-protection check.

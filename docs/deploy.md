@@ -16,7 +16,7 @@ where a provider pushes one, the step says so.
 | API (Express, `server/`) | Render free web service, Virginia (`render.yaml`) | `https://api.biniyam.com` |
 | Database | MongoDB Atlas M0 (free), AWS N. Virginia (`us-east-1`) | — |
 | Email | Resend Free, region `us-east-1` | sent from `mail.biniyam.com` |
-| Payments | Stripe, test mode (a sandbox) until launch | — |
+| Payments | Stripe, test mode only: no real payment is taken | — |
 
 **Why these choices:**
 
@@ -227,7 +227,12 @@ Render sets `PORT` itself.
    cancelling subscriptions. Set cancellations to take effect **at the end of
    the billing period**, with no prorations: the terms promise access until
    the end of the paid period. Then save.
-4. The sandbox's secret key is `STRIPE_SECRET_KEY`.
+4. The sandbox's secret key (`sk_test_…`) is `STRIPE_SECRET_KEY`. A live
+   key (`sk_live_…` or `rk_live_…`) turns billing off: the API refuses to
+   use it and logs why, and live-mode webhook events never grant access
+   (`stripe.service.ts`, `stripe-events.ts`). Checkout itself shows a note
+   above the pay button: test mode (livemode: false), no real money, the
+   test card, no real card or sensitive details.
 5. Add the three Stripe values to the Render service's **Environment**.
 
 ### 6. DNS at Namecheap
@@ -359,10 +364,12 @@ reports.
    - **Afterwards:** remove `new.biniyam.com` from Netlify and its `CNAME`
      from Namecheap.
 1. **Stripe stays in test mode.** The owner's decision (2026-12-04): the
-   Creator Dashboard takes no real payment. Don't switch to live keys. The
-   site says so: the terms, the privacy page, `/saas`, the dashboard's
-   subscribe screen (with Stripe's test card) and the assistant's notes.
-   Live keys would need new terms first (refunds, who sells, liability).
+   Creator Dashboard takes no real payment. Don't switch to live keys: the
+   API refuses them (step 5.4). The site says so in one note, "Test mode"
+   (`TestModeNotice`), on `/saas`, sign-up, the dashboard's subscribe
+   screen and Settings > Billing, and also in Checkout, the terms, the
+   privacy page and the assistant's notes. Live keys would need new terms
+   first (refunds, who sells, liability).
    - **Product name.** Checkout and the customer portal show the sandbox
      product's name and description. It is still called "Brand Monitor Pro
      sandbox" with a "Pro Plan" price, and its description lists features
@@ -381,6 +388,20 @@ reports.
    - **Assistant notes.** After the knowledge base's wording changes, re-seed
      it (`npm run seed:kb` from `server/`, step 7.2), so the assistant says
      that checkout is in test mode.
+   - **Test data.** Delete what testing left behind once it is done:
+     test accounts in the dashboard's Settings > Delete account (this also
+     deletes their Stripe test customers), and test briefs in the admin's
+     Inquiries. Conversations delete themselves after 30 days. The API also
+     deletes accounts on its own, at start and every 6 hours
+     (`account-retention.ts`): unconfirmed 7 days after sign-up, and
+     confirmed ones after 6 months without a sign-in.
+   - **AI providers.** The privacy page says that, depending on the plan,
+     Google (Gemini) and Voyage AI may keep what they receive and use it to
+     improve their services, with people possibly reviewing it, and the
+     chat asks visitors not to share sensitive or confidential details.
+     Google's unpaid Gemini API quota works this way; its paid tier
+     doesn't. In Voyage AI's dashboard, turn off the use of your data for
+     training if it is offered.
 2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
    check that `robots.txt` ends with the `Sitemap:` line and that a page's
    response has no `X-Robots-Tag` header. A minute later, reload `/projects`
