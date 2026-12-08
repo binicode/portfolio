@@ -140,8 +140,10 @@ DNS is last: three of its values come from the accounts made before it.
 Set in `render.yaml` already:
 
 - `NODE_ENV=production`;
-- `CLIENT_ORIGIN=https://new.biniyam.com`: the new site's address until
-  launch (see **Until launch** below); `https://www.biniyam.com` from launch;
+- `CLIENT_ORIGIN=https://www.biniyam.com,https://biniyam.com`: the sites
+  that may call the API. The first, the primary domain, is where email
+  links and Stripe send people back. Before launch it was
+  `https://new.biniyam.com` (see **Until launch** below);
 - `COOKIE_DOMAIN=biniyam.com`;
 - `EMAIL_FROM=Biniyam <hello@mail.biniyam.com>`;
 - `TRUST_PROXY=3`: the number of proxies in front of the API on Render
@@ -351,7 +353,8 @@ reports.
 
 ## Launch (end of Phase 5)
 
-0. **Move the domain to the new site**, in this order:
+0. **Move the domain to the new site** (done 2026-12-08; state below), in
+   this order:
    - **Render:** set `CLIENT_ORIGIN` to `https://www.biniyam.com` in
      `render.yaml` (merged, so the Blueprint applies it) or in the
      service's **Environment**.
@@ -363,6 +366,27 @@ reports.
    - **Vercel:** remove `biniyam.com` from the old project.
    - **Afterwards:** remove `new.biniyam.com` from Netlify and its `CNAME`
      from Namecheap.
+
+   **State on 2026-12-08, after the switch:**
+   - DNS points `@` and `www` at Netlify, which serves both over HTTPS.
+     `http://` redirects to `https://`, keeping the path and query.
+   - **Render:** `CLIENT_ORIGIN` is `https://www.biniyam.com,https://biniyam.com`,
+     set through Render's API and in `render.yaml`. Both addresses pass the
+     API's CORS check; any other origin is refused.
+   - **Netlify's primary domain is `biniyam.com`:** `www` redirects to it.
+     The site's own address (`NEXT_PUBLIC_SITE_URL`, its canonical links,
+     sitemap and Open Graph URLs) is `https://www.biniyam.com`, and Netlify
+     recommends a subdomain as the primary domain with external DNS. Set
+     `www.biniyam.com` as the primary domain (Domain management, its
+     **Options**), so that `biniyam.com` redirects to `www`.
+   - **`new.biniyam.com`** is no longer on Netlify (its certificate no
+     longer covers it), but its `CNAME` still points at the site. Delete
+     the `new` record in Namecheap: a record left pointing at a host that
+     doesn't claim the name can be taken over by whoever adds the name to
+     their own site there.
+   - **Vercel:** `biniyam.com` and `www.biniyam.com` are still on the old
+     project (`biniyam-portfolio`). Remove them (Settings > Domains) once
+     DNS caches have expired, an hour or so after the switch.
 1. **Stripe stays in test mode.** The owner's decision (2026-12-04): the
    Creator Dashboard takes no real payment. Don't switch to live keys: the
    API refuses them (step 5.4). The site says so in one note, "Test mode"
