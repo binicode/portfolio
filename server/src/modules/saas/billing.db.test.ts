@@ -97,6 +97,7 @@ test('checkout creates the Stripe customer once, with an idempotency key, then r
   assert.equal(checkout?.body.get('mode'), 'subscription');
   assert.equal(checkout?.body.get('line_items[0][price]'), 'price_test_pro');
   assert.equal(checkout?.body.get('success_url'), 'http://localhost:3000/saas/dashboard?checkout=success');
+  assert.match(checkout?.body.get('custom_text[submit][message]') ?? '', /^Stripe test mode \(livemode: false\): no real money is charged\./);
 
   assert.equal((await app.post('/api/saas/billing/checkout', {}, session)).status, 200);
   assert.equal(calls.filter((c) => c.path === '/v1/customers').length, 1, 'the stored customer is reused');

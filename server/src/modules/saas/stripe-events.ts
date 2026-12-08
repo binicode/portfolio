@@ -25,6 +25,24 @@ import type { SubscriptionStatus } from './saas.types.js';
  */
 export const STRIPE_API_VERSION = '2026-11-18.endive';
 
+/**
+ * True for a live-mode secret or restricted key. The Creator Dashboard is a
+ * demo that takes no real payment (the owner's decision, 2026-12-04), so
+ * billing refuses to run with one (stripe.service.ts) and live-mode events
+ * never grant access (subscriptionUpdateFromEvent).
+ */
+export function isLiveStripeKey(key: string): boolean {
+  return /^(sk|rk)_live_/.test(key.trim());
+}
+
+/**
+ * Shown on Stripe Checkout next to the pay button (custom_text.submit,
+ * 1,200 characters at most), so the payment page itself says it is a test.
+ */
+export const CHECKOUT_TEST_MODE_NOTE =
+  'Stripe test mode (livemode: false): no real money is charged. Pay with the test card 4242 4242 4242 4242, ' +
+  'any future expiry date and any CVC. Do not enter a real card or other sensitive details.';
+
 export interface SubscriptionUpdate {
   stripeCustomerId: string;
   status: SubscriptionStatus;
@@ -48,6 +66,8 @@ const customerId = (customer: string | { id: string } | null): string | null =>
 
 /** The change an event makes, or null for events this app ignores. */
 export function subscriptionUpdateFromEvent(event: Stripe.Event): SubscriptionUpdate | null {
+  // Billing runs in test mode only: a live-mode event never grants access.
+  if (event.livemode) return null;
   const eventAt = new Date(event.created * 1000);
 
   switch (event.type) {
