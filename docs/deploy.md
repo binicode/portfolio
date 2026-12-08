@@ -405,8 +405,9 @@ is in `docs/rebuild/phase-5-progress.md` ("Launch complete").
      period, no prorations.
    - **Contact address** (done: the footer shows the Email link)**.** Set
      `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify (all scopes) and redeploy: it
-     is read at build time. The terms and privacy pages then give it for questions and privacy requests instead of
-     LinkedIn, and the footer shows an Email link.
+     is read at build time. The terms and privacy pages then give it for
+     questions and privacy requests instead of LinkedIn, and the footer
+     shows an Email link.
    - **YouTube key.** Add `YOUTUBE_API_KEY` on Render: without it every
      YouTube channel a subscriber adds shows "YouTube didn't respond" (seen
      2026-12-04). A YouTube Data API v3 key from Google Cloud, restricted to
