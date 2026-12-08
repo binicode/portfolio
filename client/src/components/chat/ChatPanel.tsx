@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import Link from 'next/link';
 import { ArrowRight, ArrowUp, Sparkles, X } from 'lucide-react';
 import { getChatHistory, getOrCreateSessionId, streamChatMessage } from '@/lib/ai-chat-client';
 import type { ChatMessage, RetrievedSource } from '@/types/chat';
@@ -306,31 +307,43 @@ export default function ChatPanel({ isOpen, onClose, mode, onModeChange, seed, p
           e.preventDefault();
           void send(input);
         }}
-        className="flex items-end gap-2 border-t border-border p-3"
+        className="border-t border-border p-3"
       >
-        <label htmlFor="assistant-input" className="sr-only">
-          Message
-        </label>
-        <textarea
-          ref={inputRef}
-          id="assistant-input"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          rows={1}
-          placeholder="Ask a question"
-          disabled={isStreaming}
-          className="max-h-32 min-h-11 flex-1 resize-none rounded-control border border-input bg-subtle px-3.5 py-2.5 text-body-sm leading-6 text-foreground transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-foreground/60 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/25 disabled:opacity-60 pointer-coarse:py-2 pointer-coarse:text-base"
-        />
-        {/* The send button is the site's aqua disc. */}
-        <button
-          type="submit"
-          disabled={isStreaming || !input.trim()}
-          aria-label="Send message"
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-[background-color,opacity] duration-150 hover:bg-primary-hover disabled:opacity-40"
-        >
-          <ArrowUp aria-hidden="true" className="size-4.5" strokeWidth={2} />
-        </button>
+        <div className="flex items-end gap-2">
+          <label htmlFor="assistant-input" className="sr-only">
+            Message
+          </label>
+          <textarea
+            ref={inputRef}
+            id="assistant-input"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            rows={1}
+            placeholder="Ask a question"
+            aria-describedby="assistant-note"
+            disabled={isStreaming}
+            className="max-h-32 min-h-11 flex-1 resize-none rounded-control border border-input bg-subtle px-3.5 py-2.5 text-body-sm leading-6 text-foreground transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-foreground/60 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/25 disabled:opacity-60 pointer-coarse:py-2 pointer-coarse:text-base"
+          />
+          {/* The send button is the site's aqua disc. */}
+          <button
+            type="submit"
+            disabled={isStreaming || !input.trim()}
+            aria-label="Send message"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-[background-color,opacity] duration-150 hover:bg-primary-hover disabled:opacity-40"
+          >
+            <ArrowUp aria-hidden="true" className="size-4.5" strokeWidth={2} />
+          </button>
+        </div>
+        {/* Messages are stored and sent to the AI providers (privacy page),
+            so the box says what not to type before anything is sent. */}
+        <p id="assistant-note" className="mt-2 px-1 text-caption text-muted-foreground">
+          Please don&apos;t share sensitive personal data or confidential client details: chats are kept for 30 days
+          and sent to AI providers.{' '}
+          <Link href="/privacy#section-the-assistant" onClick={onClose} className="link text-foreground">
+            How chats are handled
+          </Link>
+        </p>
       </form>
         </>
       )}
