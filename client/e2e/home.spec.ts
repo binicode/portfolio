@@ -34,6 +34,11 @@ test.describe('the hero', () => {
     await (isMobile ? talk.tap() : talk.click());
     await expect(assistant(page)).toBeVisible();
     await expect(assistant(page).getByRole('button', { name: 'Ask a question' })).toHaveAttribute('aria-pressed', 'true');
+    // Before anything is typed, the box says what not to share, and links how chats are handled.
+    await expect(assistant(page).getByRole('textbox', { name: 'Message' })).toHaveAccessibleDescription(
+      /don't share sensitive personal data or confidential client details: chats are kept for 30 days/,
+    );
+    await expect(assistant(page).getByRole('link', { name: 'How chats are handled' })).toHaveAttribute('href', '/privacy#section-the-assistant');
   });
 
   test('"Explore my work" opens the work index', async ({ page, isMobile }) => {

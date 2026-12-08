@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import ButtonLink from '@/components/ui/ButtonLink';
 import OpenChatButton from '@/components/chat/OpenChatButton';
+import TestModeNotice from '@/components/saas/TestModeNotice';
 import DashboardPreview from '@/components/saas/DashboardPreview';
 import { PLANNER_NOTE } from '@/lib/site';
 import { pageOpenGraph } from '@/lib/open-graph';
@@ -64,9 +65,11 @@ export default function SaasPage() {
                 Log in
               </ButtonLink>
             </div>
-            <p className="mt-4 text-body-sm text-foreground/70">
-              Free to sign up. The subscription runs in Stripe&apos;s test mode: no real payment is taken.
-            </p>
+            <p className="mt-4 text-body-sm text-foreground/70">Free to sign up. A working demo.</p>
+            <TestModeNotice className="mt-4 max-w-xl">
+              Subscribe with the test card 4242 4242 4242 4242, and use test or non-sensitive details, not a real card
+              or sensitive personal data.
+            </TestModeNotice>
           </div>
 
           <DashboardPreview className="mt-14 lg:mt-20" />

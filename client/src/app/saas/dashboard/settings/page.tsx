@@ -3,6 +3,7 @@ import { requireSaasSession } from '@/lib/saas-server';
 import SettingsForm from './settings-form';
 import BillingPortalButton from './billing-portal-button';
 import DeleteAccountForm from './delete-account-form';
+import TestModeNotice from '@/components/saas/TestModeNotice';
 
 export const metadata: Metadata = {
   title: 'Settings',
@@ -33,7 +34,8 @@ export default async function SettingsPage() {
             <h2 id="billing-heading" className="text-h3 font-semibold">
               Billing
             </h2>
-            <p className="mt-2 mb-5 text-sm text-muted-foreground">Change your card, download invoices or cancel, on Stripe.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Cancel, change the test card or see invoices, on Stripe.</p>
+            <TestModeNotice className="mt-4 mb-5">Use only test cards here, never a real one.</TestModeNotice>
             <BillingPortalButton />
           </section>
         )}

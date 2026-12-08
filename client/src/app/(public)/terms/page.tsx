@@ -21,7 +21,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms"
-      updated="4 December 2026"
+      updated="8 December 2026"
       intro={
         <p>
           These terms cover the Creator Dashboard, a working demonstration of a subscription product, run by {site.name} in
@@ -40,16 +40,17 @@ export default function TermsPage() {
       <LegalSection title="Your account">
         <p>
           Use an email address you can receive mail at: confirmation, password resets and receipts go there. Keep your
-          password to yourself. Don&apos;t use the dashboard to break the law or the terms of the services it reads from,
-          or to overload or attack it.
+          password to yourself, and don&apos;t enter sensitive personal data: the dashboard needs only your address and
+          the public names you want to track. Don&apos;t use the dashboard to break the law or the terms of the services
+          it reads from, or to overload or attack it.
         </p>
       </LegalSection>
 
       <LegalSection title="The subscription">
         <p>
-          The subscription runs in Stripe&apos;s test mode: no real payment is taken, and a real card is declined. To
-          subscribe, use Stripe&apos;s test card 4242 4242 4242 4242 with any future expiry date and any CVC. The
-          subscription renews each period until you cancel it.
+          The subscription runs in Stripe&apos;s test mode (livemode: false): no real payment is taken, no real money is
+          charged, and a real card is declined. To subscribe, use Stripe&apos;s test card 4242 4242 4242 4242 with any
+          future expiry date and any CVC, never a real card. The subscription renews each period until you cancel it.
         </p>
       </LegalSection>
 
@@ -63,10 +64,11 @@ export default function TermsPage() {
 
       <LegalSection title="Ending and changes">
         <p>
-          You can delete your account at any time; the <Link href="/privacy" className="link text-foreground">privacy page</Link>{' '}
-          says what that removes. I may suspend or close an account that breaks these terms, and I may change or close the
-          dashboard; if I close it, I&apos;ll email account holders first. These terms may change; the date at the top shows
-          when they last did.
+          You can delete your account at any time. An account whose address is never confirmed is deleted after 7 days,
+          and one nobody signs in to for 6 months is deleted; the{' '}
+          <Link href="/privacy" className="link text-foreground">privacy page</Link> says what that removes. I may suspend
+          or close an account that breaks these terms, and I may change or close the dashboard; if I close it, I&apos;ll
+          email account holders first. These terms may change; the date at the top shows when they last did.
         </p>
       </LegalSection>
 

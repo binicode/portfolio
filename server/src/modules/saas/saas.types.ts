@@ -14,6 +14,8 @@ export interface SaasUserDocument {
   tokenVersion?: number;
   /** When Stripe created the last subscription event applied (stripe-events.ts). */
   subscriptionEventAt?: Date;
+  /** Last sign-in (log in, email confirmation or password reset). */
+  lastSignInAt?: Date;
   githubUsername?: string;
   youtubeChannelId?: string;
   brandSearchQuery?: string;

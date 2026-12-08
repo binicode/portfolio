@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 import { env } from '../../core/config/env.js';
 import { AppError } from '../../core/middleware/errorHandler.js';
-import { STRIPE_API_VERSION, verifyStripeEvent } from './stripe-events.js';
+import { CHECKOUT_TEST_MODE_NOTE, STRIPE_API_VERSION, isLiveStripeKey, verifyStripeEvent } from './stripe-events.js';
 import { errorFields, log } from '../../core/logger.js';
 
 // What a visitor sees when Stripe fails. Stripe's own message (which can
@@ -29,6 +29,12 @@ function stripe(): Stripe {
   if (testClient) return testClient;
   if (!env.STRIPE_SECRET_KEY) {
     log.error('Stripe: STRIPE_SECRET_KEY is not set; billing is off');
+    throw new AppError(BILLING_UNAVAILABLE, 503);
+  }
+  // No real payment is taken here (docs/deploy.md, "Launch"): a live key
+  // turns billing off rather than charge anyone.
+  if (isLiveStripeKey(env.STRIPE_SECRET_KEY)) {
+    log.error('Stripe: STRIPE_SECRET_KEY is a live-mode key; billing runs in test mode only, so it is off');
     throw new AppError(BILLING_UNAVAILABLE, 503);
   }
   client ??= new Stripe(env.STRIPE_SECRET_KEY, { apiVersion: STRIPE_API_VERSION });
@@ -80,6 +86,7 @@ export async function createSubscriptionCheckoutSession(
       line_items: [{ price: env.STRIPE_PRO_PRICE_ID, quantity: 1 }],
       success_url: successUrl,
       cancel_url: cancelUrl,
+      custom_text: { submit: { message: CHECKOUT_TEST_MODE_NOTE } },
     });
 
     if (!session.url) {

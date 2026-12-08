@@ -8,6 +8,7 @@ test('privacy: its sections in order, each one linkable', async ({ page }) => {
   await page.goto('/privacy');
   // The page's own sections; the footer's contact section has an h2 too.
   await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText([
+    'In short',
     'The assistant',
     'The project planner',
     'Creator Dashboard accounts',
@@ -18,6 +19,12 @@ test('privacy: its sections in order, each one linkable', async ({ page }) => {
   // Requests go to the public contact address, or to LinkedIn without one.
   await expect(page.getByRole('region', { name: 'Your rights' }).getByRole('link')).toHaveAttribute('href', /^(mailto:|https:\/\/linkedin\.com\/)/);
   await expect(page.getByRole('region', { name: 'Cookies and local storage' })).toContainText('up to 7 days');
+  // The plain-language summary: what, why, how it is protected, how long, what not to share, how to ask.
+  const summary = page.getByRole('region', { name: 'In short' });
+  for (const lead of ['What is collected:', 'Why:', 'How it is protected:', 'How long:', "Please don't share", 'Your say:']) {
+    await expect(summary.getByText(lead, { exact: true })).toBeVisible();
+  }
+  await expect(summary.getByRole('link')).toHaveAttribute('href', /^(mailto:|https:\/\/linkedin\.com\/)/);
 
   // A link to one part lands on its heading, clear of the sticky header.
   await page.goto('/privacy#section-cookies-and-local-storage');
@@ -40,7 +47,8 @@ test('terms: its sections in order, and the link to the privacy page', async ({ 
     'Governing law',
     'Questions',
   ]);
-  await expect(page.getByRole('region', { name: 'The subscription' })).toContainText('no real payment is taken');
+  await expect(page.getByRole('region', { name: 'The subscription' })).toContainText('livemode: false');
+  await expect(page.getByRole('region', { name: 'The subscription' })).toContainText('no real money is charged');
   const privacy = page.getByRole('main').getByRole('link', { name: 'privacy page' });
   await (isMobile ? privacy.tap() : privacy.click());
   await expect(page).toHaveURL(/\/privacy$/);

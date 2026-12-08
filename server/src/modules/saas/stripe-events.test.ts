@@ -4,8 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
 import {
+  CHECKOUT_TEST_MODE_NOTE,
   STRIPE_API_VERSION,
   checkoutReturnUrls,
+  isLiveStripeKey,
   handleStripeEvent,
   subscriptionUpdateFromEvent,
   verifyStripeEvent,
@@ -149,4 +151,23 @@ test('the pinned API version is the one this SDK was built for', () => {
   // When this fails after an SDK update: read the new version's changelog,
   // then move the pin and the webhook endpoint to it together.
   assert.equal(STRIPE_API_VERSION, Stripe.API_VERSION);
+});
+
+test('billing runs in test mode only: live keys are recognised, live events grant nothing', () => {
+  assert.equal(isLiveStripeKey('sk_live_abc'), true);
+  assert.equal(isLiveStripeKey(' rk_live_abc'), true);
+  assert.equal(isLiveStripeKey('sk_test_abc'), false);
+  assert.equal(isLiveStripeKey('rk_test_abc'), false);
+
+  const live = { ...event('checkout.session.completed', checkout('paid'), 100), livemode: true } as Stripe.Event;
+  assert.equal(subscriptionUpdateFromEvent(live), null);
+  const liveSubscription = { ...event('customer.subscription.updated', subscription('active'), 100), livemode: true } as Stripe.Event;
+  assert.equal(subscriptionUpdateFromEvent(liveSubscription), null);
+});
+
+test('Checkout says it is a test, within Stripe’s 1,200 characters', () => {
+  assert.match(CHECKOUT_TEST_MODE_NOTE, /livemode: false/);
+  assert.match(CHECKOUT_TEST_MODE_NOTE, /no real money is charged/);
+  assert.match(CHECKOUT_TEST_MODE_NOTE, /4242 4242 4242 4242/);
+  assert.ok(CHECKOUT_TEST_MODE_NOTE.length <= 1200);
 });
