@@ -44,6 +44,20 @@ test('"Create an account" and "Log in" lead to their pages', async ({ page, isMo
   await expect(page).toHaveURL(/\/saas\/login$/);
 });
 
+test('the demo says it runs in Stripe test mode, on the page and at sign-up', async ({ page }) => {
+  await page.goto('/saas');
+  const note = hero(page).getByRole('note');
+  await expect(note).toContainText("Stripe's test mode (livemode: false): no real money is charged.");
+  await expect(note).toContainText('not a real card or sensitive personal data');
+
+  await page.goto('/saas/signup');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('note')).toContainText('no real money is charged');
+  await expect(main.getByRole('note')).toContainText('Please don\'t enter sensitive personal data.');
+  await expect(main.getByRole('link', { name: 'terms', exact: true })).toHaveAttribute('href', '/terms');
+  await expect(main.getByRole('link', { name: 'privacy notice' })).toHaveAttribute('href', '/privacy#section-creator-dashboard-accounts');
+});
+
 test('the demo shows the dashboard on sample data, and its charts read out by keyboard', async ({ page, isMobile }) => {
   test.skip(isMobile, 'keyboard journey');
   await page.goto('/saas');

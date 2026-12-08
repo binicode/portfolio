@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { requireSaasSession, getAggregatorStats } from '@/lib/saas-server';
 import SubscribeButton from './subscribe-button';
 import DashboardPreview from '@/components/saas/DashboardPreview';
+import TestModeNotice from '@/components/saas/TestModeNotice';
 import DashboardBody from '@/components/saas/DashboardBody';
 import DashboardHeader, { displayName } from '@/components/saas/DashboardHeader';
 import DashboardSkeleton from '@/components/saas/DashboardSkeleton';
@@ -40,10 +41,11 @@ export default async function SaasDashboardPage({
         <div className="glass grid gap-10 rounded-panel p-6 sm:p-10 lg:grid-cols-12 lg:items-end lg:gap-8 lg:p-12">
           <div className="lg:col-span-8">
             <h1 className="text-h2 font-light">Unlock your dashboard</h1>
-            <p className="mt-5 max-w-[36rem] text-lead text-foreground/80">
-              Subscribe to see your reach. Checkout runs in Stripe&apos;s test mode, so no real payment is taken: use the
-              card 4242 4242 4242 4242 with any future date and any CVC.
-            </p>
+            <p className="mt-5 max-w-[36rem] text-lead text-foreground/80">Subscribe to see your reach.</p>
+            <TestModeNotice className="mt-5 max-w-[36rem]">
+              At checkout, pay with the test card 4242 4242 4242 4242, any future date and any CVC. Don&apos;t enter a
+              real card or other sensitive details.
+            </TestModeNotice>
           </div>
           <div className="lg:col-span-4 lg:justify-self-end">
             <SubscribeButton />

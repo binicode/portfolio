@@ -173,8 +173,10 @@ test('sign up, confirm the email, log out, log back in', async ({ page }) => {
   await signUp(page, email, password);
   await confirmEmail(page, email, password);
 
-  // A new account has no subscription yet: the dashboard asks for one.
+  // A new account has no subscription yet: the dashboard asks for one, in test mode.
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Unlock your dashboard');
+  await expect(page.getByRole('main').getByRole('note')).toContainText('(livemode: false): no real money is charged');
+  await expect(page.getByRole('main').getByRole('note')).toContainText('4242 4242 4242 4242');
 
   await page.getByRole('button', { name: 'Log out' }).first().click();
   await expect(page).toHaveURL(/\/saas\/login/);

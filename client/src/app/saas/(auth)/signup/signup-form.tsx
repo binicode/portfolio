@@ -8,6 +8,7 @@ import Input from '@/components/ui/Input';
 import PasswordInput from '@/components/ui/PasswordInput';
 import Button from '@/components/ui/Button';
 import Alert from '@/components/ui/Alert';
+import TestModeNotice from '@/components/saas/TestModeNotice';
 
 export default function SaasSignupForm() {
   const [email, setEmail] = useState('');
@@ -59,6 +60,11 @@ export default function SaasSignupForm() {
         <p className="mt-2 text-muted-foreground">Free. Subscribe when you want your numbers.</p>
       </div>
 
+      <TestModeNotice>
+        Sign-up needs only an email address you can check and a password you don&apos;t use anywhere else. Please
+        don&apos;t enter sensitive personal data.
+      </TestModeNotice>
+
       {error && <Alert variant="error">{error}</Alert>}
 
       <Input
@@ -84,6 +90,18 @@ export default function SaasSignupForm() {
       <Button type="submit" isLoading={isSubmitting} loadingText="Creating account…" className="w-full">
         Create account
       </Button>
+
+      <p className="text-caption text-muted-foreground">
+        By creating an account you agree to the{' '}
+        <Link href="/terms" className="link text-foreground">
+          terms
+        </Link>
+        . The{' '}
+        <Link href="/privacy#section-creator-dashboard-accounts" className="link text-foreground">
+          privacy notice
+        </Link>{' '}
+        says what is kept and for how long.
+      </p>
 
       <p className="text-center text-sm text-muted-foreground">
         Already have an account?{' '}
