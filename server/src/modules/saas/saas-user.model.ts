@@ -27,6 +27,8 @@ const saasUserSchema = new Schema<SaasUserDocument>(
     tokenVersion: { type: Number, default: 0 },
     // Later Stripe events win; an older one arriving late is skipped.
     subscriptionEventAt: { type: Date },
+    // Inactive accounts are deleted after six months (account-retention.ts).
+    lastSignInAt: { type: Date },
     githubUsername: { type: String, trim: true },
     youtubeChannelId: { type: String, trim: true },
     brandSearchQuery: { type: String, trim: true },

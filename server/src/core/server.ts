@@ -4,6 +4,7 @@ import { env } from './config/env.js';
 import { errorFields, log } from './logger.js';
 import { ensureKnowledgeVectorIndex } from '../modules/ai-chat/ai-chat.model.js';
 import { checkAllModels } from '../modules/ai-chat/llm.service.js';
+import { startAccountRetention } from '../modules/saas/account-retention.js';
 
 // A deploy sends SIGTERM and usually waits about 10 to 30 seconds before
 // killing the process. In-flight requests (a streaming answer) get this
@@ -37,11 +38,16 @@ async function bootstrap(): Promise<void> {
     log.info('server listening', { port: env.PORT, env: env.NODE_ENV });
   });
 
+  // Unconfirmed and long-unused Creator Dashboard accounts are deleted
+  // (account-retention.ts).
+  const stopAccountRetention = startAccountRetention();
+
   let stopping = false;
   const shutdown = (signal: string) => {
     if (stopping) return;
     stopping = true;
     log.info('shutting down', { signal });
+    stopAccountRetention();
     const force = setTimeout(() => {
       log.warn('shutdown timed out; exiting with requests still open');
       process.exit(1);

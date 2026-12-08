@@ -5,9 +5,8 @@ import { env } from '../../core/config/env.js';
 import { clearSessionCookieOptions } from '../../core/config/session-cookie.js';
 import { SAAS_AUTH_COOKIE_NAME } from '../../core/middleware/auth.js';
 import { AppError } from '../../core/middleware/errorHandler.js';
-import { deleteAccountTokens } from './account-tokens.js';
+import { removeAccount } from './account-retention.js';
 import { SaasUserModel } from './saas-user.model.js';
-import { deleteStripeCustomer } from './stripe.service.js';
 
 const deleteBodySchema = z.object({ password: z.string().min(1, { error: 'Enter your password.' }) });
 
@@ -27,9 +26,7 @@ export const deleteAccount = async (req: Request, res: Response) => {
   if (!user) throw new AppError('User not found', 404);
   if (!(await bcrypt.compare(password, user.passwordHash))) throw new AppError('That password is not right.', 403);
 
-  if (user.stripeCustomerId) await deleteStripeCustomer(user.stripeCustomerId);
-  await deleteAccountTokens(user._id);
-  await SaasUserModel.deleteOne({ _id: user._id });
+  await removeAccount(user);
 
   res.clearCookie(
     SAAS_AUTH_COOKIE_NAME,

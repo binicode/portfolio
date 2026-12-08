@@ -57,7 +57,13 @@ function links() {
   };
 }
 
-function signIn(res: Response, user: SaasUserHydratedDocument): void {
+/**
+ * Sets the session cookie and records the sign-in: an account nobody signs
+ * in to for six months is deleted (account-retention.ts). A session lasts
+ * at most seven days, so an account in use signs in again well before.
+ */
+async function signIn(res: Response, user: SaasUserHydratedDocument): Promise<void> {
+  await SaasUserModel.updateOne({ _id: user._id }, { $set: { lastSignInAt: new Date() } }, { timestamps: false });
   const token = signAccessToken('customer', { sub: user._id.toString(), email: user.email, ver: user.tokenVersion ?? 0 });
   res.cookie(SAAS_AUTH_COOKIE_NAME, token, sessionCookieOptions(cookieSettings()));
 }
@@ -122,7 +128,7 @@ export const postLogin = async (req: Request, res: Response) => {
     throw new AppError(LOGIN_REFUSED, 401);
   }
 
-  signIn(res, user);
+  await signIn(res, user);
   const result: AuthResult = { success: true };
   res.status(200).json(result);
 };
@@ -148,7 +154,7 @@ export const postVerifyEmail = async (req: Request, res: Response) => {
   user.emailVerifiedAt ??= new Date();
   user.tokenVersion = (user.tokenVersion ?? 0) + 1;
   await user.save();
-  signIn(res, user);
+  await signIn(res, user);
   const result: AuthResult = { success: true };
   res.status(200).json(result);
 };
@@ -189,7 +195,7 @@ export const postResetPassword = async (req: Request, res: Response) => {
   await user.save();
   await deleteAccountTokens(user._id);
 
-  signIn(res, user);
+  await signIn(res, user);
   const result: AuthResult = { success: true };
   res.status(200).json(result);
 };
