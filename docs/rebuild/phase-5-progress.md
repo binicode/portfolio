@@ -1167,3 +1167,34 @@ Lint, types, 44 unit tests, build; full e2e on both projects on the final build:
 - **Test data:** delete any test briefs in the admin's Inquiries, and any other test accounts in Settings > Delete account.
 - **AI providers:** check whether the Gemini key is on the paid tier; turn off training on your data in Voyage AI if it is offered.
 - The items from 2026-12-04 still apply: the contact address, the Stripe product name and portal setting, the knowledge-base re-seed, and the Ethiopian data-protection check.
+
+## Launch: the domain moves to the new site (2026-12-08)
+
+**Brief (user):** make the launch. The owner changed the domain settings in Netlify and the DNS at Namecheap. Then: update the API origin, clean up the old Vercel domains, verify redirects and indexing, update the repository and docs, and prepare the final merge.
+
+### Done
+
+- **API origins.** Before the DNS switch, `www` was added to `CLIENT_ORIGIN` next to `new.biniyam.com`, so the switch had no gap. After it, the value became `https://www.biniyam.com,https://biniyam.com`, set through Render's API, redeployed, and now in `render.yaml` too.
+  - The bare domain is in the list because Netlify serves the site there. Without it, the site's calls to the API (the assistant, sign-in) were refused for a few minutes after the switch.
+  - Checked with a CORS preflight: both addresses are allowed, `new.biniyam.com` and any other origin are not.
+- **A crash in the assistant, found on the live site.**
+  - **What broke:** a question sent before the earlier thread had loaded crashed the whole page as soon as its answer started.
+  - **Why:** the thread loads when the panel opens (`GET /api/ai-chat/chat/:id`); arriving late, it replaced the new question and the answer's placeholder, and the first token of the answer then updated a message that no longer existed. On the live site the API answers slowly enough for this to happen to anyone who asks right away.
+  - **The fix:** a late thread no longer replaces a conversation the visitor has started (the API still has it as context), and updates go only to the assistant's answer in progress.
+  - **The test:** a new e2e test holds the thread until the question is sent. It fails on the old code (the answer never shows) and passes on the new.
+- **Docs:** `docs/deploy.md` records the state after the switch and what is left (Launch, step 0).
+
+### Checked on the live site
+
+- `https://biniyam.com` and `https://www.biniyam.com` are served by Netlify over HTTPS. `http://` redirects to `https://`, keeping the path and query.
+- `www` redirects to the bare domain: Netlify's primary domain is `biniyam.com`. The site's canonical address is `https://www.biniyam.com`; see "Left for the owner".
+- Some DNS resolvers still returned the old Vercel records about 15 minutes after the switch (the old `www` record had a 30-minute TTL), so a few requests still reached the old site.
+- `new.biniyam.com` no longer answers: Netlify's certificate no longer covers it, but its `CNAME` remains.
+- Search engines are still asked not to index the site: responses carry `X-Robots-Tag: noindex, nofollow`, and `robots.txt` has no `Sitemap:` line. The build that is live doesn't have `SITE_INDEXING=on`.
+
+### Left for the owner
+
+- **Netlify:** set `www.biniyam.com` as the primary domain, so the bare domain redirects to `www`, matching the site's canonical address. Then make sure `SITE_INDEXING=on` is set for production, and trigger a deploy.
+- **Namecheap:** delete the `new` `CNAME` record. It points at the Netlify site, which no longer claims the name.
+- **Vercel:** remove `biniyam.com` and `www.biniyam.com` from the old project `biniyam-portfolio` (Settings > Domains), an hour or so after the switch. Vercel's tools available here can't remove a domain.
+- **Search Console:** add the site once indexing is on.
