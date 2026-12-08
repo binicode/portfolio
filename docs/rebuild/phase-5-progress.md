@@ -1190,11 +1190,19 @@ Lint, types, 44 unit tests, build; full e2e on both projects on the final build:
 - At first `www` redirected to the bare domain (Netlify's primary was `biniyam.com`). The owner then made `www.biniyam.com` the primary, the site's canonical address: `https://biniyam.com/projects?x=1` now redirects (301) to `https://www.biniyam.com/projects?x=1`.
 - Some DNS resolvers still returned the old Vercel records about 15 minutes after the switch (the old `www` record had a 30-minute TTL), so a few requests still reached the old site.
 - `new.biniyam.com` no longer answers, and its `CNAME` is gone from DNS (the owner deleted it).
-- Search engines are still asked not to index the site: responses carry `X-Robots-Tag: noindex, nofollow`, and `robots.txt` has no `Sitemap:` line. The build that is live doesn't have `SITE_INDEXING=on`.
+- Before the owner set `SITE_INDEXING=on`, responses carried `X-Robots-Tag: noindex, nofollow` and `robots.txt` had no `Sitemap:` line.
+- **After it (checked 12:05 UTC, as Googlebot):**
+  - `robots.txt` allows crawling, keeps the dashboards out, and ends with `Sitemap: https://www.biniyam.com/sitemap.xml`.
+  - `sitemap.xml` (from `app/sitemap.ts`) is valid XML with 5 URLs: home, `/projects`, `/saas`, `/privacy`, `/terms`. No case study is published (the API's `/api/projects` returns `[]`), so none is listed.
+  - Each listed page answers 200 with no `X-Robots-Tag`, no robots meta tag, and a canonical link to its own `www` address. `/projects`, regenerated on the server after the deploy, stays indexable.
+  - `robots.txt`, the sitemap, `llms.txt`, the Open Graph image and the icon carry no `X-Robots-Tag`.
+  - Sign-in, sign-up, the dashboards, the admin and the 404 page stay `noindex`.
+  - `https://biniyam.com/sitemap.xml` and `http://www.biniyam.com/sitemap.xml` redirect (301) to `https://www.biniyam.com/sitemap.xml`.
+- The API allows `www` and the bare domain (CORS preflight). `/health` reports the database connected. Render didn't redeploy for the merge: its root directory is `server/`, and nothing there changed.
+- The assistant on `https://www.biniyam.com` answers a question sent straight after opening it (the crash fixed above), with both API calls at 200 and no page errors.
+- Vercel's old project keeps only its `vercel.app` address.
 
 ### Left for the owner
 
-- **Netlify:** ~~set `www.biniyam.com` as the primary domain~~ (done). Make sure `SITE_INDEXING=on` is set for production, and trigger a deploy.
-- **Namecheap:** ~~delete the `new` `CNAME` record~~ (done).
-- **Vercel:** remove `biniyam.com` and `www.biniyam.com` from the old project `biniyam-portfolio` (Settings > Domains), an hour or so after the switch. Vercel's tools available here can't remove a domain.
-- **Search Console:** add the site once indexing is on.
+- Done by the owner: `www.biniyam.com` as Netlify's primary domain, `SITE_INDEXING=on` in all scopes, the `new` record deleted, the domains removed from Vercel, and a Search Console domain property for `biniyam.com` (DNS `TXT` verification).
+- **Search Console:** submit `https://www.biniyam.com/sitemap.xml`.

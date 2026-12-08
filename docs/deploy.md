@@ -382,10 +382,9 @@ reports.
    - **`new.biniyam.com`** is gone: off Netlify, and its `CNAME` deleted in
      Namecheap (a record left pointing at a host that no longer claims the
      name can be taken over by whoever adds the name there).
-   - **Vercel:** `biniyam.com` and `www.biniyam.com` are still on the old
-     project (`biniyam-portfolio`), though DNS no longer sends anyone
-     there. Remove them (the project's Settings > Domains): Vercel's tools
-     available to Claude can't remove a domain.
+   - **Vercel:** the owner removed `biniyam.com` and `www.biniyam.com` from
+     the old project (`biniyam-portfolio`); only its `vercel.app` address
+     is left.
 1. **Stripe stays in test mode.** The owner's decision (2026-12-04): the
    Creator Dashboard takes no real payment. Don't switch to live keys: the
    API refuses them (step 5.4). The site says so in one note, "Test mode"
@@ -425,12 +424,18 @@ reports.
      Google's unpaid Gemini API quota works this way; its paid tier
      doesn't. In Voyage AI's dashboard, turn off the use of your data for
      training if it is offered.
-2. **Search engines:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
+2. **Search engines** (done 2026-12-08)**:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
    check that `robots.txt` ends with the `Sitemap:` line and that a page's
    response has no `X-Robots-Tag` header. A minute later, reload `/projects`
    twice and check its HTML still has no `noindex` (it regenerates on the
    server, which reads the setting again).
-3. **Search Console:** add the site.
+3. **Search Console** (domain property `biniyam.com`, verified by a DNS
+   `TXT` record kept in Namecheap, 2026-12-08)**:** submit
+   `https://www.biniyam.com/sitemap.xml`. `app/sitemap.ts` builds it: the
+   home page, `/projects`, `/saas`, `/privacy`, `/terms`, and each
+   published case study (none yet; it refreshes within the hour of one
+   being published). Sign-in screens, dashboards and the admin are
+   `noindex` and left out.
 4. **Always-on API:** consider Render's paid Starter instance (a paid choice,
    yours to make) instead of the free instance kept awake.
 5. **Backups:** consider Atlas Flex, about $30 a month at most, for daily
