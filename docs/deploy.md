@@ -354,6 +354,10 @@ reports.
 
 ## Launch (end of Phase 5)
 
+**Launched 2026-12-08.** `https://www.biniyam.com` serves the new site and
+search engines may index it. What is still open is marked below; the record
+is in `docs/rebuild/phase-5-progress.md` ("Launch complete").
+
 0. **Move the domain to the new site** (done 2026-12-08; state below), in
    this order:
    - **Render:** set `CLIENT_ORIGIN` to `https://www.biniyam.com` in
@@ -399,9 +403,9 @@ reports.
      Dashboard and describe only what the dashboard does.
    - **Portal settings** as in step 5: cancel at the end of the billing
      period, no prorations.
-   - **Contact address.** Set `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify (all
-     scopes) and redeploy: it is read at build time. The terms and privacy
-     pages then give it for questions and privacy requests instead of
+   - **Contact address** (done: the footer shows the Email link)**.** Set
+     `NEXT_PUBLIC_CONTACT_EMAIL` in Netlify (all scopes) and redeploy: it
+     is read at build time. The terms and privacy pages then give it for questions and privacy requests instead of
      LinkedIn, and the footer shows an Email link.
    - **YouTube key.** Add `YOUTUBE_API_KEY` on Render: without it every
      YouTube channel a subscriber adds shows "YouTube didn't respond" (seen
@@ -410,7 +414,8 @@ reports.
    - **Assistant notes.** After the knowledge base's wording changes, re-seed
      it (`npm run seed:kb` from `server/`, step 7.2), so the assistant says
      that checkout is in test mode.
-   - **Test data.** Delete what testing left behind once it is done:
+   - **Test data** (done by the owner, 2026-12-08)**.** Delete what
+     testing left behind once it is done:
      test accounts in the dashboard's Settings > Delete account (this also
      deletes their Stripe test customers), and test briefs in the admin's
      Inquiries. Conversations delete themselves after 30 days. The API also
@@ -422,8 +427,11 @@ reports.
      improve their services, with people possibly reviewing it, and the
      chat asks visitors not to share sensitive or confidential details.
      Google's unpaid Gemini API quota works this way; its paid tier
-     doesn't. In Voyage AI's dashboard, turn off the use of your data for
-     training if it is offered.
+     doesn't. The site calls Voyage's own API (`api.voyageai.com`), so
+     training is switched off in Voyage's dashboard, not Atlas:
+     Organization > Terms of Service, **Opted In** to **Opted Out** (needs
+     an organization Admin with a payment method on file; opting back in
+     takes an email to Voyage). The owner turned it off on 2026-12-08.
 2. **Search engines** (done 2026-12-08)**:** set `SITE_INDEXING=on` in Netlify and redeploy. Then
    check that `robots.txt` ends with the `Sitemap:` line and that a page's
    response has no `X-Robots-Tag` header. A minute later, reload `/projects`
@@ -431,11 +439,13 @@ reports.
    server, which reads the setting again).
 3. **Search Console** (domain property `biniyam.com`, verified by a DNS
    `TXT` record kept in Namecheap, 2026-12-08)**:** submit
-   `https://www.biniyam.com/sitemap.xml`. `app/sitemap.ts` builds it: the
-   home page, `/projects`, `/saas`, `/privacy`, `/terms`, and each
-   published case study (none yet; it refreshes within the hour of one
-   being published). Sign-in screens, dashboards and the admin are
-   `noindex` and left out.
+   `https://www.biniyam.com/sitemap.xml` once; Google reads it again on
+   its own. `app/sitemap.ts` builds it: the home page, `/projects`,
+   `/saas`, `/privacy`, `/terms`, and each published case study (two since
+   2026-12-08). It refreshes within the hour of a case study being
+   published or changed. Sign-in screens, dashboards and the admin are
+   `noindex` and left out. To have a new page crawled sooner, use **URL
+   Inspection > Request indexing** on it.
 4. **Always-on API:** consider Render's paid Starter instance (a paid choice,
    yours to make) instead of the free instance kept awake.
 5. **Backups:** consider Atlas Flex, about $30 a month at most, for daily
